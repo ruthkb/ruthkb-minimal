@@ -37,6 +37,7 @@
   grid-row: 2; max-width: 14em; text-align: center;
   font: 600 clamp(2.6rem, 7vw, 6.4rem)/1 var(--font); font-variation-settings: "wdth" 100; letter-spacing: -.035em; text-wrap: balance;
 }
+.t-lit > .wm:first-child { margin-right: .5em; } /* room for the pen loops round the first word */
 .t-lit em { font-style: normal; color: var(--pl-now); }
 /* the pen: once the words are in, the line circles the title a few times, as if by hand */
 .t-pen { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
