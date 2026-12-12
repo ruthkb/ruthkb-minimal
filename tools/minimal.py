@@ -14,7 +14,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from i18n import PAGES  # noqa: E402
 
 SKIP = {"index.html"}
-NO_THREAD = {"research/libras-action-recognition/live/index.html"}
+NO_THREAD = {"research/libras-action-recognition/live/index.html",
+             "research/index.html"}   # the Research page uses the fio layout (tools/fio_research.py)
 
 
 def one(fp, thread):

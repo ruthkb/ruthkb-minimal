@@ -31,12 +31,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/min.css">
+<link rel="stylesheet" href="../assets/fio.css">
 <script defer src="../assets/site.js"></script>
 <script defer src="../assets/menu.js"></script>
-<script defer src="../assets/thread-data.js"></script>
-<script defer src="../assets/thread.js"></script>
+<script defer src="../assets/fio.js"></script>
 </head>
-<body class="threaded">
+<body class="fio">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
@@ -53,127 +53,98 @@
 </header>
 
 <main id="main">
-<section class="p-hero plate bare" aria-labelledby="title">
-  <div class="wrap hero-grid index-hero">
-    <div>
-      <a class="crumb" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Home</a>
-      <h1 id="title">Research, <em class="then">then</em> and <em>now</em></h1>
-      <p class="sub">Before SAP architecture, I did computer vision and machine learning at UFMG. Most of that code and data did not survive, so I am rebuilding each project from what did, and running the original method next to today's tools on the same data. New research will be published here as well.</p>
-      <dl class="facts">
-        <div><dt>Where</dt><dd>UFMG, 2013–2015</dd></div>
-        <div><dt>Areas</dt><dd>Action recognition, sign language, social networks, art</dd></div>
-        <div><dt>Rule</dt><dd>The published number always stays next to the re-run</dd></div>
-        <div><dt>Code</dt><dd><a href="https://github.com/ruthkb">github.com/ruthkb</a></dd></div>
-      </dl>
-    </div>
-    <div class="lightbox" aria-label="Research in motion">
-      <a href="libras-action-recognition/">
-        <video src="../assets/video/libras/feliz.mp4" poster="../assets/img/libras/video/feliz.webp" width="520" height="540" muted playsinline preload="none" data-stop="4.6" aria-hidden="true"></video>
-        <span>2015 · Libras, live</span>
-      </a>
-      <a href="libras-action-recognition/">
-        <video class="word-left" src="../assets/video/libras/webcam-2026-office-short.mp4" poster="../assets/img/libras/video/webcam-2026-office-short.webp" width="640" height="360" muted playsinline preload="none" data-stop="9.7" aria-hidden="true"></video>
-        <span>2026 · Libras, webcam</span>
-      </a>
-      <a href="libras-action-recognition/">
-        <video src="../assets/video/libras/tld-debug.mp4" poster="../assets/img/libras/video/tld-debug.webp" width="680" height="566" muted playsinline preload="none" data-stop="4.6" aria-hidden="true"></video>
-        <span>2015 · TLD tracking</span>
-      </a>
-      <a href="libras-action-recognition/">
-        <video class="word-left" src="../assets/video/libras/webcam-2026-room-short.mp4" poster="../assets/img/libras/video/webcam-2026-room-short.webp" width="640" height="360" muted playsinline preload="none" data-stop="9" aria-hidden="true"></video>
-        <span>2026 · Libras, any room</span>
-      </a>
-      <a class="top" href="pet-action-recognition/">
-        <video src="../assets/video/pets/replay-2013.mp4" poster="../assets/img/pets/video/replay-2013.webp" width="720" height="480" muted playsinline preload="none" data-stop="8" aria-hidden="true"></video>
-        <span>2013 · labelled</span>
-      </a>
-      <a href="pet-action-recognition/">
-        <video src="../assets/video/pets/bgsub-2013.mp4" poster="../assets/img/pets/video/bgsub-2013.webp" width="720" height="480" muted playsinline preload="none" data-stop="8" aria-hidden="true"></video>
-        <span>2013 · silhouettes</span>
-      </a>
+<section class="thread" aria-labelledby="title">
+
+  <div class="t-intro"><div class="t-sticky">
+    <p class="t-kicker">Computer vision · machine learning</p>
+    <h1 class="t-lit" id="title"><span class="wm"><span class="w" style="--i:0">Research,</span></span> <em class="then"><span class="wm"><span class="w" style="--i:1">then</span></span></em> <span class="wm"><span class="w" style="--i:2">and</span></span> <em class="now"><span class="wm"><span class="w" style="--i:3">now</span></span></em></h1>
+    <p class="t-cue" aria-hidden="true"><span>Scroll</span><i><b></b></i></p>
+  </div></div>
+
+  <div class="t-body">
+    <article class="t-m left fact" data-label="Origin">
+      <div class="t-copy">
+        <p class="t-label">UFMG · 2013–2015</p>
+        <p class="t-say">Before SAP architecture, I did <em>computer vision</em> and machine learning.</p>
+        <p class="t-src">Most of that code and data did not survive. I rebuild each project from what did, and run the original method next to today’s tools on the same data.</p>
+      </div>
+    </article>
+    <article class="t-m left voice" data-label="Libras" data-sketch="hand|handV">
+      <div class="t-art"></div>
+      <div class="t-copy">
+        <p class="t-label">2015 · Undergraduate thesis</p>
+        <h2 class="t-title">Translating Brazilian Sign Language</h2>
+        <p class="t-by">A live prototype from 2015, built for controlled recordings. Its classifier is reproduced on the surviving trajectories; a modern pipeline reads 3-D hand landmarks from any video.</p>
+        <div class="t-nums"><div class="t-num then"><b>89.2%</b><small>2015 · as published</small></div><span class="to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="t-num now"><b>85.6%</b><small>2026 · same trajectories, rebuilt</small></div><div class="t-num now"><b>94.8%</b><small>2026 · modern pipeline, public video</small></div></div>
+        <div class="t-media" style="aspect-ratio:4 / 3"><video src="../assets/video/libras/feliz.mp4" poster="../assets/img/libras/video/feliz.webp" width="520" height="540" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <p class="t-meta"><a class="vlink" href="libras-action-recognition/">Open the project<span class="arrow-slide" aria-hidden="true"><span class="arrow-out"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="arrow-in"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></p>
+      </div>
+    </article>
+    <article class="t-m right voice" data-label="Live demo" data-sketch="eye|laptop">
+      <div class="t-art"></div>
+      <div class="t-copy">
+        <p class="t-label">2026 · Live demo</p>
+        <h2 class="t-title">Sign to your webcam</h2>
+        <p class="t-by">The 2026 pipeline, MediaPipe landmarks and a GRU with 219k parameters, reads ten Libras signs in your browser. Your video never leaves your device.</p>
+        <div class="t-media" style="aspect-ratio:16 / 9"><video src="../assets/video/libras/webcam-2026-office-short.mp4" poster="../assets/img/libras/video/webcam-2026-office-short.webp" width="640" height="360" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <p class="t-meta"><a class="vlink" href="libras-action-recognition/live/">Try it<span class="arrow-slide" aria-hidden="true"><span class="arrow-out"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="arrow-in"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></p>
+      </div>
+    </article>
+    <article class="t-m right voice" data-label="Art" data-sketch="frame|palette">
+      <div class="t-art"></div>
+      <div class="t-copy">
+        <p class="t-label">2015 · Machine learning + data visualization</p>
+        <h2 class="t-title">Research, feature extraction and analysis in fine arts</h2>
+        <p class="t-by">Colour and texture descriptors, an SVM ensemble across 25 movements, and a visualization of colour through art history. Rebuilt on licence-clear images and compared with SigLIP 2 on the same split.</p>
+        <div class="t-nums"><div class="t-num then"><b>66.4%</b><small>2015 · as reported, 25 movements</small></div><span class="to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="t-num now"><b>37.4%</b><small>2026 · 2015 method rebuilt, 18 movements</small></div><div class="t-num now"><b>78.9%</b><small>2026 · SigLIP 2 + linear probe</small></div></div>
+        <div class="t-media contain" style="aspect-ratio:1800 / 870"><picture><source srcset="../assets/img/art/scatter-2015.avif" type="image/avif"><img src="../assets/img/art/scatter-2015.webp" width="1800" height="870" alt="2015 scatterplot of thousands of painting thumbnails by luminance and red" loading="lazy" decoding="async"></picture></div>
+        <p class="t-meta"><a class="vlink" href="art-movement-recognition/">Open the project<span class="arrow-slide" aria-hidden="true"><span class="arrow-out"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="arrow-in"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></p>
+      </div>
+    </article>
+    <article class="t-m left voice" data-label="Pets" data-sketch="cat|catface">
+      <div class="t-art"></div>
+      <div class="t-copy">
+        <p class="t-label">2013 · Workshop de Visão Computacional</p>
+        <h2 class="t-title">Action recognition in pets</h2>
+        <p class="t-by">The original C++ code turned up in an old email. It now runs on OpenCV 4, next to vision-language models that need no training videos.</p>
+        <div class="t-nums"><div class="t-num then"><b>92.3%</b><small>2013 · as published, own test videos</small></div><span class="to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="t-num now"><b>54%</b><small>2026 · 2013 code, same clips</small></div><div class="t-num now"><b>78%</b><small>2026 · SigLIP 2 zero-shot, same clips</small></div></div>
+        <div class="t-media" style="aspect-ratio:3 / 2"><video src="../assets/video/pets/replay-2013.mp4" poster="../assets/img/pets/video/replay-2013.webp" width="720" height="480" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <p class="t-meta"><a class="vlink" href="pet-action-recognition/">Open the project<span class="arrow-slide" aria-hidden="true"><span class="arrow-out"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="arrow-in"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></p>
+      </div>
+    </article>
+    <article class="t-m left voice" data-label="Social network" data-sketch="graph|people">
+      <div class="t-art"></div>
+      <div class="t-copy">
+        <p class="t-label">2014 · Bioinformatics + machine learning</p>
+        <h2 class="t-title">Friend or foe in a social network</h2>
+        <p class="t-by">In 2014 I treated each user as a gene-like sequence and aligned them. The rebuild models the network as a signed graph, which my 2014 report had already suggested.</p>
+        <div class="t-nums"><div class="t-num then"><b>76.8%</b><small>2014 · accuracy, friend vs. foe</small></div><span class="to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="t-num now"><b>0.72</b><small>2026 · foe AUC, 2014 models</small></div><div class="t-num now"><b>0.918</b><small>2026 · foe AUC, triads and signed GCN</small></div></div>
+        <div class="t-media" style="aspect-ratio:780 / 650"><picture><source srcset="../assets/img/slashdot/mds.avif" type="image/avif"><img src="../assets/img/slashdot/mds.webp" width="780" height="650" alt="Classical MDS of 2,762 users’ relationship sequences: a dense core and a few outliers" loading="lazy" decoding="async"></picture></div>
+        <p class="t-meta"><a class="vlink" href="slashdot-zoo-signs/">Open the project<span class="arrow-slide" aria-hidden="true"><span class="arrow-out"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="arrow-in"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></p>
+      </div>
+    </article>
+    <article class="t-m right fact" data-label="The rule">
+      <div class="t-copy">
+        <p class="t-label">The rule</p>
+        <p class="t-say"><em class="then">The published number</em> always stays next to the re-run.</p>
+        <p class="t-src">Every page shows the original method with its own figures, the rebuild, a modern method on the same data, and why the numbers differ.</p>
+      </div>
+    </article>
+
+    <div class="t-end">
+      <svg class="t-mark" viewBox="12 14 52.6 36" role="img" aria-label="Ruth Keglevich">
+              <g class="fill"><path class="r" fill-rule="evenodd" d="M14 46V18h11.5c6.2 0 9.8 3.1 9.8 8.3 0 3.8-2 6.5-5.4 7.6L36.6 46h-6.9l-6.1-11.4h-3.4V46H14Zm6.2-16.6h4.9c2.6 0 4-1.2 4-3.3s-1.4-3.2-4-3.2h-4.9v6.5Z"/><path class="k" d="M39 46V18h6.2v11.6L54.6 18H62L51.8 30.3 62.6 46h-7.4l-7.6-11.6-2.4 2.9V46H39Z"/></g>
+              <path class="draw" d="M14 18h11.5c6.2 0 9.8 3.1 9.8 8.3 0 3.8-2 6.5-5.4 7.6L36.6 46h-6.9l-6.1-11.4h-3.4V46H14V18Z"/>
+              <path class="draw" d="M20.2 29.4h4.9c2.6 0 4-1.2 4-3.3s-1.4-3.2-4-3.2h-4.9v6.5Z"/>
+              <path class="draw" d="M39 18h6.2v11.6L54.6 18H62L51.8 30.3 62.6 46h-7.4l-7.6-11.6-2.4 2.9V46H39V18Z"/>
+            </svg>
+      <p class="t-close">New research will be published here as well.</p>
+      <p class="t-close-sub">The code is on GitHub.</p>
+      <p class="t-meta"><a class="vlink" href="https://github.com/ruthkb" rel="me">GitHub<span class="arrow-slide" aria-hidden="true"><span class="arrow-out"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="arrow-in"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><a class="vlink" href="../work/">Tools and client work<span class="arrow-slide" aria-hidden="true"><span class="arrow-out"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="arrow-in"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></p>
     </div>
   </div>
-</section>
 
-<section class="section" id="rebuilds" aria-labelledby="rebuilds-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="rebuilds-title">Rebuilt from 2013–2015</h2>
-      <p>Each page shows the original method with its own figures, the rebuild, a modern method on the same data, and why the numbers differ.</p>
-    </div>
-    <ol class="index">
-      <li>
-        <a class="row" href="../research/libras-action-recognition/">
-          <div class="shot duo"><picture><source srcset="../assets/img/libras/steps/trajectory-output.avif" type="image/avif"><img decoding="async" src="../assets/img/libras/steps/trajectory-output.webp" width="311" height="330" alt="2015 output frame: a woman signing with both hands outlined and a blue and a green path drawn beside them" loading="lazy"></picture><picture><source srcset="../assets/img/libras/video/webcam-2026-hands.avif" type="image/avif"><img decoding="async" src="../assets/img/libras/video/webcam-2026-hands.webp" width="480" height="600" alt="The 2026 live demo on a webcam: a man signs with both hands raised, the 21 landmarks of each hand drawn over them" loading="lazy"></picture></div>
-          <div>
-            <h3><span class="repo">2015 · Undergraduate thesis</span>Translating Brazilian Sign Language</h3>
-            <p>A live prototype from 2015, built for controlled recordings: background subtraction, hand tracking and an SVM on the path drawing. Its classifier is reproduced on the surviving trajectories; a modern pipeline reads 3-D hand landmarks from any video.</p>
-            <div class="tn three">
-              <div class="side then"><span class="label">2015 · as published</span><b>89.2%</b><small>own controlled recordings</small></div>
-              <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-              <div class="side now"><span class="label">2026 · re-run</span><b>85.6%</b><small>same 250 trajectories, classifier rebuilt</small></div>
-              <div class="sep" aria-hidden="true"></div>
-              <div class="side now modern"><span class="label">2026 · modern pipeline, public video</span><b>94.8%</b><small>signers it never saw, video from any source</small></div>
-            </div>
-          </div>
-          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-      </li>
-      <li>
-        <a class="row" href="../research/art-movement-recognition/">
-          <div class="shot contain fade"><picture><source srcset="../assets/img/art/scatter-2015.avif" type="image/avif"><img decoding="async" src="../assets/img/art/scatter-2015.webp" width="1800" height="870" alt="2015 scatterplot of thousands of painting thumbnails by luminance and red" loading="lazy"></picture><picture><source srcset="../assets/img/art/scatter-pairs-2015.avif" type="image/avif"><img decoding="async" src="../assets/img/art/scatter-pairs-2015.webp" width="470" height="222" alt="Two 2015 scatterplots: Baroque against Impressionism, and Cubism, Futurism and Abstract Expressionism" loading="lazy"></picture><picture><source srcset="../assets/img/art/streamgraph-2015.avif" type="image/avif"><img decoding="async" src="../assets/img/art/streamgraph-2015.webp" width="1322" height="626" alt="2015 streamgraph of the colours of paintings across art history, with a strip of painting swatches along the time axis" loading="lazy"></picture></div>
-          <div>
-            <h3><span class="repo">2015 · Machine learning + data visualization</span>Which art movement is this painting?</h3>
-            <p>Colour and texture descriptors, an SVM ensemble across 25 movements, and a visualization of colour through art history. Rebuilt on licence-clear images and compared with SigLIP 2 on the same split.</p>
-            <div class="tn three">
-              <div class="side then"><span class="label">2015 · as reported</span><b>66.4%</b><small>25 movements, weighted vote</small></div>
-              <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-              <div class="side now"><span class="label">2026 · 2015 method, rebuilt</span><b>37.4%</b><small>18 movements, new images</small></div>
-              <div class="sep" aria-hidden="true"></div>
-              <div class="side now modern"><span class="label">2026 · SigLIP 2 + linear probe</span><b>78.9%</b><small>same images and split</small></div>
-            </div>
-          </div>
-          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-      </li>
-      <li>
-        <a class="row" href="../research/pet-action-recognition/">
-          <div class="shot duo"><picture><source srcset="../assets/img/pets/paper/tp-tile-1.avif" type="image/avif"><img decoding="async" src="../assets/img/pets/paper/tp-tile-1.webp" width="234" height="157" alt="From the 2013 paper: the cat at its litter box, boxed in green and labelled Acao ENTERRAR" loading="lazy"></picture><picture><source srcset="../assets/img/pets/paper/tp-tile-2.avif" type="image/avif"><img decoding="async" src="../assets/img/pets/paper/tp-tile-2.webp" width="233" height="157" alt="From the 2013 paper: the cat burying in another scene, boxed in green and labelled" loading="lazy"></picture></div>
-          <div>
-            <h3><span class="repo">2013 · Workshop de Visão Computacional</span>Recognising what a pet is doing</h3>
-            <p>The original C++ code turned up in an old email. It now runs on OpenCV 4, next to vision-language models that need no training videos.</p>
-            <div class="tn">
-              <div class="side then"><span class="label">2013 · as published</span><b>92.3%</b><small>multi-class, own test videos</small></div>
-              <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-              <div class="side now"><span class="label">2026 · re-run, same clips</span><b>54% → 78%</b><small>2013 code vs. SigLIP 2 zero-shot</small></div>
-            </div>
-          </div>
-          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-      </li>
-      <li>
-        <a class="row" href="../research/slashdot-zoo-signs/">
-          <div class="shot contain"><picture><source srcset="../assets/img/slashdot/mds.avif" type="image/avif"><img decoding="async" src="../assets/img/slashdot/mds.webp" width="780" height="650" alt="Classical MDS of 2,762 users' relationship sequences: a dense core and a few outliers" loading="lazy"></picture></div>
-          <div>
-            <h3><span class="repo">2014 · Bioinformatics + machine learning</span>Friend or foe in a social network</h3>
-            <p>In 2014 I treated each user as a gene-like sequence and aligned them. The rebuild models the network as a signed graph, which my 2014 report had already suggested.</p>
-            <div class="tn">
-              <div class="side then"><span class="label">2014 · as reported</span><b>76.8%</b><small>accuracy, friend vs. foe</small></div>
-              <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-              <div class="side now"><span class="label">2026 · re-run, foe AUC</span><b>0.72 → 0.918</b><small>2014 models vs. triads / signed GCN</small></div>
-            </div>
-          </div>
-          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-      </li>
-    </ol>
-  </div>
 </section>
-
-<nav class="wrap pager" aria-label="More">
-  <a href="../"><small>← Back</small><b>Home</b></a>
-  <a href="../work/"><small>Also →</small><b>Tools and client work</b></a>
-</nav>
 </main>
 
 <footer class="plate" id="contact">
