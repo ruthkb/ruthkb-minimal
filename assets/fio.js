@@ -501,6 +501,7 @@
   const pen = intro && intro.querySelector(".t-pen path");
   if (pen) {
     const box = intro.querySelector(".t-sticky"), lit = intro.querySelector(".t-lit"), cueI = intro.querySelector(".t-cue i");
+    const penSeed = (Math.random() * 2 ** 31) | 0;
     const drawPen = () => {
       // circle the first word ("Research," / "Pesquisa,"); when the title wraps there is no room between
       // the lines, so the loops go round the whole title instead
@@ -512,14 +513,25 @@
       const W = Math.min(r.width / 2, (Math.min(cx, b.width - cx) - 8) / 1.19); // keep the loops on screen
       // one word: a squarer loop that stays inside the space before the next word
       const gap = one && words[1] ? Math.max(8, words[1].getBoundingClientRect().left - first.right) : 0;
-      const n = one ? 4 : 3.2, sp = (v) => Math.sign(v) * Math.abs(v) ** (2 / n), N = 30, a0 = (-132 * Math.PI) / 180;
-      const a1 = ((one ? 16 : 64) * Math.PI) / 180, turns = 2 + (a1 - a0) / (2 * Math.PI), P = [];
+      // a hand-drawn scribble: each quarter turn gets its own radius, the centre wanders, and the
+      // pen shakes a little; a new scribble on every visit (the same one on resize)
+      let sd = penSeed;
+      const rnd = () => { sd = (sd + 0x6d2b79f5) | 0; let q = Math.imul(sd ^ (sd >>> 15), 1 | sd); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; };
+      const n = one ? 3.6 : 3, sp = (v) => Math.sign(v) * Math.abs(v) ** (2 / n), N = 44, a0 = ((-150 + 40 * rnd()) * Math.PI) / 180;
+      const a1 = ((one ? 16 : 64) * Math.PI) / 180, turns = 3 + (a1 - a0) / (2 * Math.PI), P = [];
+      const keys = (lo, hi) => Array.from({ length: Math.ceil(turns * 4) + 3 }, () => lo + (hi - lo) * rnd());
+      const kx = keys(0, 1), ky = keys(0, 1), kl = keys(0, 1), kox = keys(-1, 1), koy = keys(-1, 1), ktl = keys(-1, 1);
+      const at = (k, u) => { const i = Math.floor(u), fr = u - i, e = (1 - Math.cos(fr * Math.PI)) / 2; return k[i] * (1 - e) + k[i + 1] * e; };
       for (let i = 0; i <= Math.round(N * turns); i++) {
-        const t = i / N, a = a0 + t * 2 * Math.PI;
-        const rx = one ? W + gap * (0.46 + 0.05 * Math.sin(t * 2.6 + 0.4)) : W * (1.133 + 0.047 * Math.sin(t * 2.6 + 0.4)), ry = Hh * ((one ? 1.62 : 1.92) + 0.11 * Math.sin(t * 2.0 + 1.1));
-        const tl = ((one ? 0.4 * Math.sin(t * 1.5) : -0.6 + 1.3 * Math.sin(t * 1.5)) * Math.PI) / 180, ox = (one ? gap * 0.06 : W * 0.02) * Math.sin(t * 2.4), oy = Hh * 0.06 * Math.cos(t * 1.9) * (1 - t / turns);
+        const t = i / N, a = a0 + t * 2 * Math.PI, u = t * 4;
+        const left = Math.cos(a) < 0 ? W * 0.12 * at(kl, u) : 0; // the left side has room to wander
+        const rx = (one ? W + gap * (0.4 + 0.34 * at(kx, u)) : W * (1.08 + 0.15 * at(kx, u))) + left;
+        const ry = Hh * ((one ? 1.42 : 1.75) + 0.75 * at(ky, u));
+        const tl = (((one ? 1.2 : 2.4) * at(ktl, u)) * Math.PI) / 180;
+        const ox = (one ? gap * 0.12 : W * 0.03) * at(kox, u), oy = Hh * 0.22 * at(koy, u);
+        const jx = (rnd() - 0.5) * Hh * 0.07, jy = (rnd() - 0.5) * Hh * 0.07; // the hand shakes
         const x = rx * sp(Math.cos(a)), y = ry * sp(Math.sin(a));
-        P.push([cx + ox + x * Math.cos(tl) - y * Math.sin(tl), cy + oy + x * Math.sin(tl) + y * Math.cos(tl)]);
+        P.push([cx + ox + jx + x * Math.cos(tl) - y * Math.sin(tl), cy + oy + jy + x * Math.sin(tl) + y * Math.cos(tl)]);
       }
       const f = (v) => v.toFixed(1);
       let d = `M${f(P[0][0])} ${f(P[0][1])}`;
