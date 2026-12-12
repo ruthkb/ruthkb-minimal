@@ -496,6 +496,42 @@
     clips.forEach((v) => io.observe(v));
   }
 
+  /* ---------- the pen: the line circles the title a few times, then runs down into the cue line,
+     which grows into the line of the page as you scroll ---------- */
+  const pen = intro && intro.querySelector(".t-pen path");
+  if (pen) {
+    const box = intro.querySelector(".t-sticky"), lit = intro.querySelector(".t-lit"), cueI = intro.querySelector(".t-cue i");
+    const drawPen = () => {
+      const rg = document.createRange(); rg.selectNodeContents(lit); // the words themselves, not the heading's box
+      const b = box.getBoundingClientRect(), r = rg.getBoundingClientRect(), c = cueI.getBoundingClientRect();
+      const cx = r.left - b.left + r.width / 2, cy = r.top - b.top + r.height / 2, Hh = r.height / 2;
+      const W = Math.min(r.width / 2, (Math.min(cx, b.width - cx) - 8) / 1.19); // keep the loops on screen
+      const n = 3.2, sp = (v) => Math.sign(v) * Math.abs(v) ** (2 / n), N = 30, a0 = (-132 * Math.PI) / 180;
+      const a1 = (64 * Math.PI) / 180, turns = 2 + (a1 - a0) / (2 * Math.PI), P = [];
+      for (let i = 0; i <= Math.round(N * turns); i++) {
+        const t = i / N, a = a0 + t * 2 * Math.PI;
+        const rx = W * (1.133 + 0.047 * Math.sin(t * 2.6 + 0.4)), ry = Hh * (1.92 + 0.11 * Math.sin(t * 2.0 + 1.1));
+        const tl = ((-0.6 + 1.3 * Math.sin(t * 1.5)) * Math.PI) / 180, ox = W * 0.02 * Math.sin(t * 2.4), oy = Hh * 0.06 * Math.cos(t * 1.9) * (1 - t / turns);
+        const x = rx * sp(Math.cos(a)), y = ry * sp(Math.sin(a));
+        P.push([cx + ox + x * Math.cos(tl) - y * Math.sin(tl), cy + oy + x * Math.sin(tl) + y * Math.cos(tl)]);
+      }
+      const f = (v) => v.toFixed(1);
+      let d = `M${f(P[0][0])} ${f(P[0][1])}`;
+      for (let i = 0; i < P.length - 1; i++) {
+        const p0 = P[Math.max(i - 1, 0)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(i + 2, P.length - 1)];
+        d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+      }
+      // the tail: from the last loop, curving down into the top of the cue line
+      const e = P[P.length - 1], q = P[P.length - 2], tx = c.left - b.left + c.width / 2, ty = c.top - b.top + 1;
+      const dx = e[0] - q[0], dy = e[1] - q[1], dl = Math.hypot(dx, dy) || 1, k = Math.min(60, (ty - e[1]) * 0.9 + 20);
+      d += `C${f(e[0] + (dx / dl) * k)} ${f(e[1] + (dy / dl) * k)} ${f(tx)} ${f(ty - Math.max(12, (ty - e[1]) * 0.6))} ${f(tx)} ${f(ty)}`;
+      pen.setAttribute("d", d);
+    };
+    drawPen();
+    addEventListener("resize", drawPen);
+    if (document.fonts) document.fonts.ready.then(drawPen);
+  }
+
   /* ---------- the header turns black while the black opening is under it ---------- */
   const head = document.querySelector(".site-header");
   if (head && intro) {
