@@ -37,7 +37,7 @@
   grid-row: 2; max-width: 14em; text-align: center;
   font: 600 clamp(2.6rem, 7vw, 6.4rem)/1 var(--font); font-variation-settings: "wdth" 100; letter-spacing: -.035em; text-wrap: balance;
 }
-.t-lit > .wm:first-child { margin-right: .5em; } /* room for the pen loops round the first word */
+.t-lit > .wm:first-child { margin-right: .28em; } /* room for the pen loops round the first word */
 .t-lit em { font-style: normal; color: var(--pl-now); }
 /* the pen: once the words are in, the line circles the title a few times, as if by hand */
 .t-pen { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
@@ -100,6 +100,16 @@
 .t-nums .to svg { width: 1.1rem; height: 1.1rem; display: block; }
 
 .t-media { margin-top: 1.8rem; border-radius: 14px; overflow: hidden; background: var(--surface); aspect-ratio: 16 / 9; }
+/* work: terminal snippets, lists of items, and a path of years */
+.t-media.t-term { aspect-ratio: auto; background: none; border-radius: 14px; }
+.t-term .term { border-radius: 14px; }
+.t-term .term pre { font-size: clamp(.78rem, 1vw, .9rem); padding: 1.1rem 1.25rem 1.4rem; }
+.t-items { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 1.05rem; }
+.t-items li { display: grid; gap: .3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.t-items li:first-child { border-top: 0; padding-top: 0; }
+.t-items span { font: 600 .68rem/1.3 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.t-nums.path { flex-wrap: wrap; gap: 1rem 1.3rem; }
+.t-nums.path .t-num small { max-width: 10em; }
 .t-media img, .t-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .t-media.contain { background: #000; }
 .t-media.contain img { object-fit: contain; }

@@ -1,8 +1,7 @@
-"""Research page prototype in the "fio condutor" layout (assets/fio.css + assets/fio.js).
+"""The Research and Work index pages in the "fio condutor" layout (assets/fio.css + assets/fio.js).
 
-Rewrites <main> of research/index.html and pt/research/index.html, swaps the hand line
-(thread.js) for fio.js, and sets <body class="fio">. Idempotent; run from the site root,
-then `python tools/i18n.py`.
+Rewrites <main> of research/index.html, work/index.html and their pt/ copies, adds fio.css and
+fio.js, and sets <body class="fio">. Idempotent; run from the site root, then `python tools/i18n.py`.
 """
 import re
 
@@ -20,7 +19,7 @@ MARK = '''<svg class="t-mark t-sig" viewBox="6 0 134 72" role="img" aria-label="
 
 SCRIB = '<svg class="t-pen" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>'
 
-T = {
+RESEARCH = {
     "en": dict(
         kicker="Computer vision · machine learning", cue="Scroll",
         h1=[("Research,", None), ("then", "then"), ("and", None), ("now", "now")],
@@ -99,12 +98,112 @@ T = {
     ),
 }
 
+WORK_TERM = {'cap': ('POST …/Loans', '<span class="c">// a second open loan</span>\n{"error":{\n "message":"This member\n  already has 1 open loans…",\n "code":<span class="k">"LOAN_LIMIT_REACHED"</span>}}'), 'mcp': ('npm run smoke', '<span class="c">odata_query</span>\n{"select":["ShipCountri"]}\n<span class="e">Invalid query for Orders:</span>\n- Unknown field "ShipCountri".\n  Did you mean <mark>"ShipCountry"</mark>?'), 'evals': ('baseline check', 'field_accuracy       <span class="k">✓</span>\nout_of_list_rate     <span class="k">✓</span>\ninvented_value_rate  <span class="k">✓</span>\ncost_usd.per_case    <span class="k">✓</span>\n<span class="k">Baseline check: PASSED</span>'), 'notes': ('tree-preconditions', '<span class="w">Note D</span>  <span class="c">← target</span>\n└─ Note C\n   ├─ Note A\n   └─ Note B\n<span class="k">order: A B C D</span>')}
+
+WORK = {
+    "en": dict(
+        kicker="SAP BTP · Business AI", cue="Scroll",
+        h1=[("Work,", None), ("SAP", "then"), ("and", None), ("AI agents", "now")],
+        open_label="Open the tool", try_label="Try it",
+        moments=[
+            dict(kind="fact", side="left", label="About", tag="About · Belo Horizonte, Brazil (UTC−3) · open to remote work",
+                 say='AI agents for ERP that you can <em>measure</em> and trust.',
+                 src="I design Clean Core extensions and integrations for SAP S/4HANA, and I bring AI agents into business processes with the evals and observability to prove they work. 18+ years in SAP, 20+ in software, from pre-sales to delivery.",
+                 path=[("then", "2002", "First software job"), ("then", "2008", "SAP ABAP development"), ("then", "2015", "BSc Information Systems, UFMG"), ("now", "Today", "SAP BTP &amp; Business AI architect and tech lead")]),
+            dict(kind="voice", side="right", label="CAP harness", sketch="code|cube", href="sap-cap-agent-harness/",
+                 tag="Open source · SAP CAP", title="A harness that makes coding agents reliable on SAP CAP",
+                 by="Rules, skills, a spec-driven workflow and quality gates for Claude Code and any agent that reads <code>AGENTS.md</code>. Every edit is compiled and linted as it happens.",
+                 media=dict(term="cap")),
+            dict(kind="voice", side="right", label="MCP for OData", sketch="shield|plug", href="mcp-sap-odata/",
+                 tag="Open source · MCP", title="An MCP server that lets agents query SAP OData safely",
+                 by="Read-only by default, checks every query against <code>$metadata</code> before it reaches SAP, and caps results to fit the agent’s context. V2 and V4.",
+                 media=dict(term="mcp")),
+            dict(kind="voice", side="left", label="Evals", sketch="check|bars", href="sap-ai-evals-starter/",
+                 tag="Open source · Evals", title="Evals for AI that fills SAP document fields",
+                 by="A golden set, metrics written as code, an offline mode that runs in CI for free, and a baseline that fails the build when a metric gets worse.",
+                 media=dict(term="evals")),
+            dict(kind="voice", side="left", label="SAP Notes", sketch="tree|doc", href="sap-notes-api/",
+                 tag="Open source · SAP Notes", title="SAP Notes as a REST API, with prerequisite trees",
+                 by="Gives agents the full content of an SAP Note, its attachments and references, and every note it depends on, in the order to implement them.",
+                 media=dict(term="notes")),
+            dict(kind="voice", side="right", label="Client work", sketch="briefcase|bars",
+                 tag="Client work · by industry", title="Selected client work",
+                 by="Client names stay private. Here is the kind of work, by industry, with the numbers I can share.",
+                 items=[("Manufacturing", "AI fills SAP PM maintenance notifications from historical data. A mobile app on SAP BTP lets operators create one in two taps. In production."),
+                        ("Education", "Architect and development lead of a CAP automation that reassigns student contracts after corporate restructurings: up to 1M contracts per run, built with AI-assisted development."),
+                        ("Payments", "End-to-end architecture and spec-driven specification of a settlement engine on SAP CAP and SAP HANA Cloud, sized for about 1.5M messages a day."),
+                        ("Airport", "Technical lead of an 11-developer team that replaced a legacy billing system with CAP, SAPUI5, SAP HANA Cloud and SAP Cloud Integration."),
+                        ("Gas distribution", "Android app for field deliveries and invoicing, on the SAP BTP SDK for Android and SAP Mobile Services.")]),
+            dict(kind="voice", side="right", label="Talks and awards", sketch="trophy|chat",
+                 tag="Talks, awards and certifications", title="Talks, awards and writing",
+                 items=[("2025 · SAP BTP Experience", "Unlock SAP S/4HANA Cloud extensibility with SAP Build"),
+                        ("2025 · SAP BTP Experience", "Artificial Intelligence that creates real-world results"),
+                        ("2024 · Award", "Winner, SAP Hack2Build"),
+                        ("2013 · Paper", '<a href="https://homepages.dcc.ufmg.br/~william/papers/paper_2013_WVC_action.pdf">Action Recognition Applied to Monitor Domestic Animals</a>, with William R. Schwartz'),
+                        ("SAP Certified Associate", "SAP Generative AI Developer"),
+                        ("SAP Certified Associate", "Back-End Developer – ABAP Cloud")]),
+        ],
+        close="Client code stays private; these open-source tools come out of the same problems.", close_sub="The code is on GitHub.",
+        links=[("GitHub", "https://github.com/ruthkb", True), ("Research, then and now", "../research/", False)],
+    ),
+    "pt": dict(
+        kicker="SAP BTP · Business AI", cue="Role",
+        h1=[("Trabalho,", None), ("SAP", "then"), ("e", None), ("agentes de IA", "now")],
+        open_label="Abrir a ferramenta", try_label="Experimentar",
+        moments=[
+            dict(kind="fact", side="left", label="Sobre", tag="Sobre · Belo Horizonte, Brasil (UTC−3) · aberta a trabalho remoto",
+                 say='Agentes de IA para ERP, <em>mensuráveis</em> e confiáveis.',
+                 src="Desenho extensões Clean Core e integrações para o SAP S/4HANA, e levo agentes de IA para os processos de negócio com as avaliações (evals) e a observabilidade que provam que eles funcionam. Mais de 18 anos em SAP e mais de 20 em software, da pré-venda à entrega.",
+                 path=[("then", "2002", "Primeiro emprego em software"), ("then", "2008", "Início no SAP ABAP"), ("then", "2015", "Bacharelado em Sistemas de Informação, UFMG"), ("now", "Hoje", "Arquiteta e tech lead de SAP BTP &amp; Business AI")]),
+            dict(kind="voice", side="right", label="Harness CAP", sketch="code|cube", href="sap-cap-agent-harness/",
+                 tag="Open source · SAP CAP", title="Um harness que torna agentes de código confiáveis no SAP CAP",
+                 by="Regras, skills, um fluxo guiado por especificação e quality gates para o Claude Code e qualquer agente que leia o <code>AGENTS.md</code>. Cada edição é compilada e passa pelo linter na hora.",
+                 media=dict(term="cap")),
+            dict(kind="voice", side="right", label="MCP para OData", sketch="shield|plug", href="mcp-sap-odata/",
+                 tag="Open source · MCP", title="Um servidor MCP que deixa agentes consultarem OData do SAP com segurança",
+                 by="Somente leitura por padrão, confere cada consulta contra o <code>$metadata</code> antes que ela chegue ao SAP e limita os resultados para caberem no contexto do agente. V2 e V4.",
+                 media=dict(term="mcp")),
+            dict(kind="voice", side="left", label="Evals", sketch="check|bars", href="sap-ai-evals-starter/",
+                 tag="Open source · Evals", title="Evals para IA que preenche campos de documentos SAP",
+                 by="Um golden set, métricas escritas como código, um modo offline que roda no CI de graça e uma baseline que quebra o build quando uma métrica piora.",
+                 media=dict(term="evals")),
+            dict(kind="voice", side="left", label="SAP Notes", sketch="tree|doc", href="sap-notes-api/",
+                 tag="Open source · SAP Notes", title="SAP Notes como API REST, com árvores de pré-requisitos",
+                 by="Entrega aos agentes o conteúdo completo de uma SAP Note, seus anexos e referências, e cada nota de que ela depende, na ordem de implementação.",
+                 media=dict(term="notes")),
+            dict(kind="voice", side="right", label="Clientes", sketch="briefcase|bars",
+                 tag="Trabalho com clientes · por setor", title="Trabalhos selecionados com clientes",
+                 by="Os nomes dos clientes ficam em sigilo. Aqui está o tipo de trabalho, por setor, com os números que posso compartilhar.",
+                 items=[("Manufatura", "IA preenche notas de manutenção do SAP PM a partir de dados históricos. Um app móvel no SAP BTP permite que operadores criem uma nota em dois toques. Em produção."),
+                        ("Educação", "Arquiteta e líder de desenvolvimento de uma automação em CAP que redistribui contratos de alunos após reestruturações societárias: até 1 milhão de contratos por execução, construída com desenvolvimento assistido por IA."),
+                        ("Pagamentos", "Arquitetura de ponta a ponta e especificação guiada por spec de um motor de liquidação em SAP CAP e SAP HANA Cloud, dimensionado para cerca de 1,5 milhão de mensagens por dia."),
+                        ("Aeroporto", "Líder técnica de uma equipe de 11 desenvolvedores que substituiu um sistema legado de faturamento por CAP, SAPUI5, SAP HANA Cloud e SAP Cloud Integration."),
+                        ("Distribuição de gás", "App Android para entregas em campo e faturamento, com o SAP BTP SDK for Android e o SAP Mobile Services.")]),
+            dict(kind="voice", side="right", label="Palestras e prêmios", sketch="trophy|chat",
+                 tag="Palestras, prêmios e certificações", title="Palestras, prêmios e publicações",
+                 items=[("2025 · SAP BTP Experience", "Unlock SAP S/4HANA Cloud extensibility with SAP Build"),
+                        ("2025 · SAP BTP Experience", "Artificial Intelligence that creates real-world results"),
+                        ("2024 · Prêmio", "Vencedora, SAP Hack2Build"),
+                        ("2013 · Artigo", '<a href="https://homepages.dcc.ufmg.br/~william/papers/paper_2013_WVC_action.pdf">Action Recognition Applied to Monitor Domestic Animals</a>, com William R. Schwartz'),
+                        ("SAP Certified Associate", "SAP Generative AI Developer"),
+                        ("SAP Certified Associate", "Back-End Developer – ABAP Cloud")]),
+        ],
+        close="O código dos clientes fica em sigilo; estas ferramentas open source nascem dos mesmos problemas.", close_sub="O código está no GitHub.",
+        links=[("GitHub", "https://github.com/ruthkb", True), ("Pesquisa, antes e agora", "../research/", False)],
+    ),
+}
+
 
 def esc(s):
     return s.replace("&", "&amp;").replace('"', "&quot;")
 
 
 def media_html(m, A):
+    if "term" in m:
+        bar, body = WORK_TERM[m["term"]]
+        lines = "\n".join(f'<span class="ln">{l}</span>' for l in body.split("\n"))
+        return (f'<div class="t-media t-term"><div class="term" aria-hidden="true"><div class="bar-top"><i></i><i></i><i></i>{bar}</div>'
+                f'<pre>{lines}</pre></div></div>')
     style = f' style="aspect-ratio:{m["ratio"]}"'
     cls = "t-media contain" if m.get("contain") else "t-media"
     if "video" in m:
@@ -115,6 +214,12 @@ def media_html(m, A):
         inner = (f'<picture><source srcset="{A}img/{m["img"]}.avif" type="image/avif"><img src="{A}img/{m["img"]}.webp" '
                  f'width="{m["w"]}" height="{m["h"]}" alt="{esc(m["alt"])}" loading="lazy" decoding="async"></picture>')
     return f'<div class="{cls}"{style}>{inner}</div>'
+
+
+def path_html(path):
+    if not path:
+        return ""
+    return "\n        <div class=\"t-nums path\">" + "".join(f'<div class="t-num {c}"><b>{y}</b><small>{l}</small></div>' for c, y, l in path) + "</div>"
 
 
 def main_html(t, A):
@@ -141,7 +246,7 @@ def main_html(t, A):
       <div class="t-copy">
         <p class="t-label">{m["tag"]}</p>
         <p class="t-say">{m["say"]}</p>
-        <p class="t-src">{m["src"]}</p>
+        <p class="t-src">{m["src"]}</p>{path_html(m.get("path"))}
       </div>
     </article>''')
             continue
@@ -153,15 +258,18 @@ def main_html(t, A):
                 parts.append(f'<div class="t-num {cls}"><b>{val}</b><small>{lab}</small></div>')
             nums = f'\n        <div class="t-nums">{"".join(parts)}</div>'
         label = t["try_label"] if m.get("link") == "try" else t["open_label"]
+        by = f'\n        <p class="t-by">{m["by"]}</p>' if m.get("by") else ""
+        media = f'\n        {media_html(m["media"], A)}' if m.get("media") else ""
+        items = ""
+        if m.get("items"):
+            items = "\n        <ul class=\"t-items\">" + "".join(f"<li><span>{a}</span>{b}</li>" for a, b in m["items"]) + "</ul>"
+        link = f'\n        <p class="t-meta"><a class="vlink" href="{m["href"]}">{label}{ARROW}</a></p>' if m.get("href") else ""
         out.append(f'''
     <article {attrs} data-sketch="{m["sketch"]}">
       <div class="t-art"></div>
       <div class="t-copy">
         <p class="t-label">{m["tag"]}</p>
-        <h2 class="t-title">{m["title"]}</h2>
-        <p class="t-by">{m["by"]}</p>{nums}
-        {media_html(m["media"], A)}
-        <p class="t-meta"><a class="vlink" href="{m["href"]}">{label}{ARROW}</a></p>
+        <h2 class="t-title">{m["title"]}</h2>{by}{nums}{media}{items}{link}
       </div>
     </article>''')
     rel = ' rel="me"'
@@ -181,7 +289,7 @@ def main_html(t, A):
     return "".join(out)
 
 
-def one(fp, lang, A):
+def one(fp, T, lang, A):
     s = open(fp, encoding="utf-8").read()
     s = re.sub(r"<main id=\"main\">.*?</main>", lambda _: main_html(T[lang], A), s, count=1, flags=re.S)
     s = re.sub(r'<body class="[^"]*">|<body>', '<body class="fio">', s, count=1)
@@ -197,5 +305,7 @@ def one(fp, lang, A):
 
 
 if __name__ == "__main__":
-    one("research/index.html", "en", "../assets/")
-    one("pt/research/index.html", "pt", "../../assets/")
+    one("research/index.html", RESEARCH, "en", "../assets/")
+    one("pt/research/index.html", RESEARCH, "pt", "../../assets/")
+    one("work/index.html", WORK, "en", "../assets/")
+    one("pt/work/index.html", WORK, "pt", "../../assets/")

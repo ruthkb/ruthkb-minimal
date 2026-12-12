@@ -97,6 +97,15 @@
     catface: "M22 40 L20 12 L40 28 C46 26 54 26 60 28 L80 12 L78 40 C84 50 84 64 76 74 C68 84 32 84 24 74 C16 64 16 50 22 40",
     // the social network: a small signed graph, and two people
     graph: net([[20, 24], [76, 16], [84, 66], [28, 82], [20, 24]], 7),
+    // work: a shield and a plug (safe OData), a checklist (evals), a tree and a page (SAP Notes),
+    // a briefcase (client work), a trophy (talks and awards)
+    shield: "M50 8 L84 20 C84 50 74 76 50 92 C26 76 16 50 16 20 L50 8 M34 50 L46 62 L68 38",
+    plug: "M50 94 L50 72 M32 52 C32 64 40 72 50 72 C60 72 68 64 68 52 L68 38 L32 38 L32 52 M42 38 L42 16 M58 38 L58 16",
+    check: "M14 20 L22 28 L34 14 M44 22 L86 22 M14 50 L22 58 L34 44 M44 52 L86 52 M14 80 L22 88 L34 74 M44 82 L74 82",
+    tree: "M50 26" + arc(50, 18, 8, Math.PI / 2) + " L28 54" + arc(28, 62, 8, -Math.PI / 2) + " M50 26 L72 54" + arc(72, 62, 8, -Math.PI / 2) + " M24 70 L16 88 M32 70 L40 88",
+    doc: "M24 10 L62 10 L78 26 L78 90 L24 90 L24 10 M62 10 L62 26 L78 26 M34 44 L68 44 M34 58 L68 58 M34 72 L56 72",
+    briefcase: "M12 34 L88 34 L88 84 L12 84 L12 34 M38 34 L38 24 C38 20 40 18 44 18 L56 18 C60 18 62 20 62 24 L62 34 M12 54 L88 54 M46 54 L46 62 L54 62 L54 54",
+    trophy: "M30 14 L70 14 L70 34 C70 50 60 58 50 58 C40 58 30 50 30 34 L30 14 M30 20 C16 20 16 40 32 42 M70 20 C84 20 84 40 68 42 M50 58 L50 74 M40 74 L60 74 L64 88 L36 88 L40 74",
     people: "M14 84 C14 66 24 58 34 58 C44 58 54 66 54 84 M24 38" + arc(34, 38, 10, Math.PI) + " M50 60 C54 56 60 54 66 54 C76 54 86 62 86 80 M56 34" + arc(66, 34, 10, Math.PI),
   });
   window.THREAD_SKETCHES = SKETCHES; // dá para registrar novos: THREAD_SKETCHES.rocket = "M..."
@@ -524,11 +533,11 @@
       const at = (k, u) => { const i = Math.floor(u), fr = u - i, e = (1 - Math.cos(fr * Math.PI)) / 2; return k[i] * (1 - e) + k[i + 1] * e; };
       for (let i = 0; i <= Math.round(N * turns); i++) {
         const t = i / N, a = a0 + t * 2 * Math.PI, u = t * 4;
-        const left = Math.cos(a) < 0 ? W * 0.12 * at(kl, u) : 0; // the left side has room to wander
-        const rx = (one ? W + gap * (0.4 + 0.34 * at(kx, u)) : W * (1.08 + 0.15 * at(kx, u))) + left;
-        const ry = Hh * ((one ? 1.42 : 1.75) + 0.75 * at(ky, u));
+        const left = Math.cos(a) < 0 ? W * (one ? 0.05 : 0.12) * at(kl, u) : 0; // the left side has room to wander
+        const rx = (one ? W * (0.96 + 0.08 * at(kx, u)) : W * (1.08 + 0.15 * at(kx, u))) + left; // one word: tight, it may touch a letter
+        const ry = Hh * ((one ? 1.02 : 1.75) + (one ? 0.42 : 0.75) * at(ky, u));
         const tl = (((one ? 1.2 : 2.4) * at(ktl, u)) * Math.PI) / 180;
-        const ox = (one ? gap * 0.12 : W * 0.03) * at(kox, u), oy = Hh * 0.22 * at(koy, u);
+        const ox = (one ? W * 0.025 : W * 0.03) * at(kox, u), oy = Hh * (one ? 0.12 : 0.22) * at(koy, u);
         const jx = (rnd() - 0.5) * Hh * 0.07, jy = (rnd() - 0.5) * Hh * 0.07; // the hand shakes
         const x = rx * sp(Math.cos(a)), y = ry * sp(Math.sin(a));
         P.push([cx + ox + jx + x * Math.cos(tl) - y * Math.sin(tl), cy + oy + jy + x * Math.sin(tl) + y * Math.cos(tl)]);
