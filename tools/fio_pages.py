@@ -3,6 +3,7 @@
 Rewrites <main> of research/index.html, work/index.html and their pt/ copies, adds fio.css and
 fio.js, and sets <body class="fio">. Idempotent; run from the site root, then `python tools/i18n.py`.
 """
+import os
 import re
 
 ARROW = ('<span class="arrow-slide" aria-hidden="true"><span class="arrow-out">{s}</span>'
@@ -11,10 +12,10 @@ ARROW = ('<span class="arrow-slide" aria-hidden="true"><span class="arrow-out">{
       'stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 TO = ('<span class="to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
       'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>')
-MARK = '''<svg class="t-mark t-sig" viewBox="6 0 134 72" role="img" aria-label="Ruth">
-              <g class="fill"><path d="M26 12 C24 28 22 44 18 62 C16 67 11 64 15 58 C21 46 29 26 34 13 C39 4 58 6 56 19 C54 31 41 36 30 36 C38 38 42 48 46 58 C48 63 53 62 56 56 C58 50 59 45 60 41 C59 50 59 60 66 60 C72 60 75 50 76 41 C75 50 76 60 82 60 C86 55 89 34 92 18 C90 34 88 50 90 58 C92 63 97 62 100 56 C104 44 110 24 112 13 C113 5 104 5 104 15 C103 30 102 46 100 61 C104 47 110 41 116 41 C122 41 122 50 122 57 C122 63 129 62 133 56"/><path d="M83 30 C90 28 97 28 104 30"/></g>
-              <path class="draw" d="M26 12 C24 28 22 44 18 62 C16 67 11 64 15 58 C21 46 29 26 34 13 C39 4 58 6 56 19 C54 31 41 36 30 36 C38 38 42 48 46 58 C48 63 53 62 56 56 C58 50 59 45 60 41 C59 50 59 60 66 60 C72 60 75 50 76 41 C75 50 76 60 82 60 C86 55 89 34 92 18 C90 34 88 50 90 58 C92 63 97 62 100 56 C104 44 110 24 112 13 C113 5 104 5 104 15 C103 30 102 46 100 61 C104 47 110 41 116 41 C122 41 122 50 122 57 C122 63 129 62 133 56"/>
+MARK = '''<svg class="t-mark t-sig" viewBox="6 0 166 72" role="img" aria-label="Ruth K.">
+              <path class="draw" d="M26 12 C24 28 22 44 18 62 C16 67 11 64 15 58 C21 46 29 26 34 13 C39 4 58 6 56 19 C54 31 41 36 30 36 C38 38 42 48 46 58 C48 63 53 62 56 56 C58 50 59 45 60 41 C59 50 59 60 66 60 C72 60 75 50 76 41 C75 50 76 60 82 60 C86 55 89 34 92 18 C90 34 88 50 90 58 C92 63 97 62 100 56 C104 44 110 24 112 13 C113 5 104 5 104 15 C103 30 102 46 100 61 C104 47 110 41 116 41 C122 41 122 50 122 57 C122 63 129 62 133 56 C137 46 141 26 143 13 C144 6 138 6 138 14 C138 30 137 46 136 62"/>
               <path class="draw" d="M83 30 C90 28 97 28 104 30"/>
+              <path class="draw" d="M160 15 C153 25 146 33 138 38 C148 40 153 50 157 58 C159 63 164 62 167 57"/>
             </svg>'''
 
 SCRIB = '<svg class="t-pen" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>'
@@ -38,7 +39,7 @@ RESEARCH = {
                  tag="2015 · Machine learning + data visualization", title="Research, feature extraction and analysis in fine arts",
                  by="Colour and texture descriptors, an SVM ensemble across 25 movements, and a visualization of colour through art history. Rebuilt on licence-clear images and compared with SigLIP 2 on the same split.",
                  nums=[("then", "66.4%", "2015 · as reported, 25 movements"), ("now", "37.4%", "2026 · 2015 method rebuilt, 18 movements"), ("now", "78.9%", "2026 · SigLIP 2 + linear probe")],
-                 media=dict(img="art/scatter-2015", w=1800, h=870, ratio="1800 / 870", contain=True,
+                 media=dict(img="art/scatter-2015-dark", w=720, h=816, ratio="720 / 816", contain=True,
                             alt="2015 scatterplot of thousands of painting thumbnails by luminance and red")),
             dict(kind="voice", side="left", label="Pets", sketch="cat|catface", href="pet-action-recognition/",
                  tag="2013 · Workshop de Visão Computacional", title="Action recognition in pets",
@@ -49,7 +50,7 @@ RESEARCH = {
                  tag="2014 · Bioinformatics + machine learning", title="Friend or foe in a social network",
                  by="In 2014 I treated each user as a gene-like sequence and aligned them. The rebuild models the network as a signed graph, which my 2014 report had already suggested.",
                  nums=[("then", "76.8%", "2014 · accuracy, friend vs. foe"), ("now", "0.72", "2026 · foe AUC, 2014 models"), ("now", "0.918", "2026 · foe AUC, triads and signed GCN")],
-                 media=dict(img="slashdot/mds", w=780, h=650, ratio="780 / 650",
+                 media=dict(img="slashdot/mds-dark", w=780, h=650, ratio="780 / 650",
                             alt="Classical MDS of 2,762 users’ relationship sequences: a dense core and a few outliers")),
             dict(kind="fact", side="right", label="The rule", tag="The rule",
                  say='<em class="then">The published number</em> always stays next to the re-run.',
@@ -76,7 +77,7 @@ RESEARCH = {
                  tag="2015 · Aprendizado de máquina + visualização de dados", title="Pesquisa, extração de características e análise em Artes Plásticas",
                  by="Descritores de cor e textura, um conjunto de SVMs para 25 movimentos e uma visualização da cor ao longo da história da arte. Reconstruído com imagens de licença livre e comparado com o SigLIP 2 na mesma divisão.",
                  nums=[("then", "66,4%", "2015 · como relatado, 25 movimentos"), ("now", "37,4%", "2026 · método de 2015 reconstruído, 18 movimentos"), ("now", "78,9%", "2026 · SigLIP 2 + linear probe")],
-                 media=dict(img="art/scatter-2015", w=1800, h=870, ratio="1800 / 870", contain=True,
+                 media=dict(img="art/scatter-2015-dark", w=720, h=816, ratio="720 / 816", contain=True,
                             alt="Gráfico de dispersão de 2015 com milhares de miniaturas de pinturas, por luminância e vermelho")),
             dict(kind="voice", side="left", label="Pets", sketch="cat|catface", href="pet-action-recognition/",
                  tag="2013 · Workshop de Visão Computacional", title="Reconhecimento de ações em pets",
@@ -87,7 +88,7 @@ RESEARCH = {
                  tag="2014 · Bioinformática + aprendizado de máquina", title="Amigo ou inimigo numa rede social",
                  by="Em 2014 eu tratei cada usuário como uma sequência parecida com um gene e alinhei as sequências. A reconstrução modela a rede como um grafo com sinais, o que meu relatório de 2014 já sugeria.",
                  nums=[("then", "76,8%", "2014 · acurácia, amigo vs. inimigo"), ("now", "0,72", "2026 · AUC de inimigo, modelos de 2014"), ("now", "0,918", "2026 · AUC de inimigo, tríades e GCN com sinais")],
-                 media=dict(img="slashdot/mds", w=780, h=650, ratio="780 / 650",
+                 media=dict(img="slashdot/mds-dark", w=780, h=650, ratio="780 / 650",
                             alt="MDS clássico das sequências de relacionamento de 2.762 usuários: um núcleo denso e alguns pontos afastados")),
             dict(kind="fact", side="right", label="A regra", tag="A regra",
                  say='<em class="then">O número publicado</em> fica sempre ao lado da nova execução.',
@@ -106,7 +107,7 @@ WORK = {
         h1=[("Work,", None), ("SAP", "then"), ("and", None), ("AI agents", "now")],
         open_label="Open the tool", try_label="Try it",
         moments=[
-            dict(kind="fact", side="left", label="About", tag="About · Belo Horizonte, Brazil (UTC−3) · open to remote work",
+            dict(kind="fact", side="left", label="About", id="about", tag="About · Belo Horizonte, Brazil (UTC−3) · open to remote work",
                  say='AI agents for ERP that you can <em>measure</em> and trust.',
                  src="I design Clean Core extensions and integrations for SAP S/4HANA, and I bring AI agents into business processes with the evals and observability to prove they work. 18+ years in SAP, 20+ in software, from pre-sales to delivery.",
                  path=[("then", "2002", "First software job"), ("then", "2008", "SAP ABAP development"), ("then", "2015", "BSc Information Systems, UFMG"), ("now", "Today", "SAP BTP &amp; Business AI architect and tech lead")]),
@@ -126,7 +127,7 @@ WORK = {
                  tag="Open source · SAP Notes", title="SAP Notes as a REST API, with prerequisite trees",
                  by="Gives agents the full content of an SAP Note, its attachments and references, and every note it depends on, in the order to implement them.",
                  media=dict(term="notes")),
-            dict(kind="voice", side="right", label="Client work", sketch="briefcase|bars",
+            dict(kind="voice", side="right", label="Client work", id="clients", sketch="briefcase|bars",
                  tag="Client work · by industry", title="Selected client work",
                  by="Client names stay private. Here is the kind of work, by industry, with the numbers I can share.",
                  items=[("Manufacturing", "AI fills SAP PM maintenance notifications from historical data. A mobile app on SAP BTP lets operators create one in two taps. In production."),
@@ -151,7 +152,7 @@ WORK = {
         h1=[("Trabalho,", None), ("SAP", "then"), ("e", None), ("agentes de IA", "now")],
         open_label="Abrir a ferramenta", try_label="Experimentar",
         moments=[
-            dict(kind="fact", side="left", label="Sobre", tag="Sobre · Belo Horizonte, Brasil (UTC−3) · aberta a trabalho remoto",
+            dict(kind="fact", side="left", label="Sobre", id="about", tag="Sobre · Belo Horizonte, Brasil (UTC−3) · aberta a trabalho remoto",
                  say='Agentes de IA para ERP, <em>mensuráveis</em> e confiáveis.',
                  src="Desenho extensões Clean Core e integrações para o SAP S/4HANA, e levo agentes de IA para os processos de negócio com as avaliações (evals) e a observabilidade que provam que eles funcionam. Mais de 18 anos em SAP e mais de 20 em software, da pré-venda à entrega.",
                  path=[("then", "2002", "Primeiro emprego em software"), ("then", "2008", "Início no SAP ABAP"), ("then", "2015", "Bacharelado em Sistemas de Informação, UFMG"), ("now", "Hoje", "Arquiteta e tech lead de SAP BTP &amp; Business AI")]),
@@ -171,7 +172,7 @@ WORK = {
                  tag="Open source · SAP Notes", title="SAP Notes como API REST, com árvores de pré-requisitos",
                  by="Entrega aos agentes o conteúdo completo de uma SAP Note, seus anexos e referências, e cada nota de que ela depende, na ordem de implementação.",
                  media=dict(term="notes")),
-            dict(kind="voice", side="right", label="Clientes", sketch="briefcase|bars",
+            dict(kind="voice", side="right", label="Clientes", id="clients", sketch="briefcase|bars",
                  tag="Trabalho com clientes · por setor", title="Trabalhos selecionados com clientes",
                  by="Os nomes dos clientes ficam em sigilo. Aqui está o tipo de trabalho, por setor, com os números que posso compartilhar.",
                  items=[("Manufatura", "IA preenche notas de manutenção do SAP PM a partir de dados históricos. Um app móvel no SAP BTP permite que operadores criem uma nota em dois toques. Em produção."),
@@ -211,7 +212,8 @@ def media_html(m, A):
         inner = (f'<video src="{A}video/{d}/{n}.mp4" poster="{A}img/{d}/video/{n}.webp" width="{m["w"]}" height="{m["h"]}" '
                  f'muted loop playsinline preload="none" aria-hidden="true"></video>')
     else:
-        inner = (f'<picture><source srcset="{A}img/{m["img"]}.avif" type="image/avif"><img src="{A}img/{m["img"]}.webp" '
+        avif = f'<source srcset="{A}img/{m["img"]}.avif" type="image/avif">' if os.path.exists(f'assets/img/{m["img"]}.avif') else ""
+        inner = (f'<picture>{avif}<img src="{A}img/{m["img"]}.webp" '
                  f'width="{m["w"]}" height="{m["h"]}" alt="{esc(m["alt"])}" loading="lazy" decoding="async"></picture>')
     return f'<div class="{cls}"{style}>{inner}</div>'
 
@@ -239,7 +241,7 @@ def main_html(t, A):
 
   <div class="t-body">''']
     for m in t["moments"]:
-        attrs = f'class="t-m {m["side"]} {m["kind"]}" data-label="{esc(m["label"])}"'
+        attrs = f'class="t-m {m["side"]} {m["kind"]}" data-label="{esc(m["label"])}"' + (f' id="{m["id"]}"' if m.get("id") else "")
         if m["kind"] == "fact":
             out.append(f'''
     <article {attrs}>

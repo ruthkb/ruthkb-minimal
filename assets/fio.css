@@ -1,13 +1,15 @@
-/* Research page prototype: the "fio condutor" layout (from the site-fio-condutor skill), in the
-   site's own type and colours. A black opening, the same black as the home; a light body where
-   each topic gets most of a screen and one line leads the reading, drawing a one-stroke sketch for
-   each topic; it ends by drawing the RK mark. The contact footer stays dark.
+/* Research and Work index pages: the "fio condutor" layout (from the site-fio-condutor skill), in
+   the site's own type and colours. All black, the same black as the home: a title circled by the pen,
+   then each topic gets most of a screen and one line leads the reading, drawing a one-stroke sketch
+   for each topic; it ends by writing "RuthK". The project pages stay grey (assets/min.css).
    Engine: assets/fio.js. Note: the site uses --line for borders, so the line's colour is --fio. */
 
 .fio {
-  /* a soft light grey instead of white, so the light body is not so bright */
-  --bg: oklch(0.955 0.004 225);
-  --surface: oklch(0.925 0.005 225);
+  /* the whole page is black */
+  color-scheme: dark;
+  --bg: #000; --surface: oklch(0.16 0.004 225);
+  --ink: var(--pl-ink); --ink-2: var(--pl-ink-2); --line: oklch(1 0 0 / .16); --line-strong: oklch(1 0 0 / .3);
+  --now: var(--pl-now); --then: var(--pl-then);
   --fio: var(--now);
   --fio-halo: color-mix(in oklch, var(--now) 20%, transparent);
   --rule: var(--line);
@@ -26,10 +28,7 @@
 
 /* ------------------------------------------------------------ the opening (black) */
 .thread { position: relative; }
-/* black that fades into the grey body, so the end of the black does not read as the end of the page */
-.t-intro { height: 150svh; color: var(--pl-ink); overflow-x: clip;
-  background: linear-gradient(to bottom, #000 0%, #000 56%, oklch(0.17 0.003 225) 66%, oklch(0.42 0.004 225) 80%,
-    oklch(0.74 0.004 225) 91%, var(--bg) 100%); }
+.t-intro { height: 150svh; background: #000; color: var(--pl-ink); overflow-x: clip; }
 .t-sticky {
   position: sticky; top: 0; height: 100svh;
   display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center; align-items: center;
@@ -40,7 +39,7 @@
   grid-row: 2; max-width: 14em; text-align: center;
   font: 600 clamp(2.6rem, 7vw, 6.4rem)/1 var(--font); font-variation-settings: "wdth" 100; letter-spacing: -.035em; text-wrap: balance;
 }
-.t-lit > .wm:first-child { margin-right: .28em; } /* room for the pen loops round the first word */
+.t-lit > .wm:first-child { margin-right: .4em; } /* room for the pen loops round the first word */
 .t-lit em { font-style: normal; color: var(--pl-now); }
 /* the pen: once the words are in, the line circles the title a few times, as if by hand */
 .t-pen { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
@@ -105,7 +104,7 @@
 .t-media { margin-top: 1.8rem; border-radius: 14px; overflow: hidden; background: var(--surface); aspect-ratio: 16 / 9; }
 /* work: terminal snippets, lists of items, and a path of years */
 .t-media.t-term { aspect-ratio: auto; background: none; border-radius: 14px; }
-.t-term .term { border-radius: 14px; }
+.t-term .term { border-radius: 14px; border: 1px solid var(--line); }
 .t-term .term pre { font-size: clamp(.78rem, 1vw, .9rem); padding: 1.1rem 1.25rem 1.4rem; }
 .t-items { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 1.05rem; }
 .t-items li { display: grid; gap: .3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
@@ -141,9 +140,8 @@ a:focus-visible .arrow-in { transform: none; transition: transform 460ms var(--e
 .t-mark { width: min(34vw, 11rem); height: auto; overflow: visible; color: var(--fio); }
 .t-mark .draw { fill: none; stroke: currentColor; stroke-width: .7; stroke-linejoin: round; stroke-linecap: round; }
 .t-mark .fill { opacity: 0; }
-.t-sig { width: min(52vw, 15rem); }
-.t-sig .draw { stroke-width: 1.4; }
-.t-sig .fill path { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.t-sig { width: min(60vw, 18rem); }
+.t-sig .draw { stroke-width: 1.6; } /* one line, the same line that comes down the page */
 .t-close { font: 600 clamp(1.8rem, 3.6vw, 3.2rem)/1.08 var(--font); letter-spacing: -.03em; text-wrap: balance; max-width: 18em; }
 .t-close-sub { color: var(--ink-2); font-size: clamp(1rem, 1.3vw, 1.15rem); max-width: 32em; }
 .t-end .t-meta { justify-content: center; }

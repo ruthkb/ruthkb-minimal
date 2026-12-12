@@ -519,34 +519,29 @@
       const rg = document.createRange(); rg.selectNodeContents(lit);
       const b = box.getBoundingClientRect(), r = one ? first : rg.getBoundingClientRect(), c = cueI.getBoundingClientRect();
       const cx = r.left - b.left + r.width / 2, cy = r.top - b.top + r.height / 2, Hh = r.height / 2;
-      const W = Math.min(r.width / 2, (Math.min(cx, b.width - cx) - 8) / 1.19); // keep the loops on screen
-      // one word: a squarer loop that stays inside the space before the next word
-      const gap = one && words[1] ? Math.max(8, words[1].getBoundingClientRect().left - first.right) : 0;
+      const W = Math.min(r.width / 2, (Math.min(cx, b.width - cx) - 8) / 1.16); // keep the loops on screen
       // a hand-drawn scribble: each quarter turn gets its own radius, the centre wanders, and the
       // pen shakes a little; a new scribble on every visit (the same one on resize)
       let sd = penSeed;
       const rnd = () => { sd = (sd + 0x6d2b79f5) | 0; let q = Math.imul(sd ^ (sd >>> 15), 1 | sd); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; };
-      const n = one ? 3.6 : 3, sp = (v) => Math.sign(v) * Math.abs(v) ** (2 / n), N = 44, a0 = ((-150 + 40 * rnd()) * Math.PI) / 180;
-      const a1 = ((one ? 16 : 64) * Math.PI) / 180, turns = 3 + (a1 - a0) / (2 * Math.PI), P = [];
-      const keys = (lo, hi) => Array.from({ length: Math.ceil(turns * 4) + 3 }, () => lo + (hi - lo) * rnd());
-      const kx = keys(0, 1), ky = keys(0, 1), kl = keys(0, 1), kox = keys(-1, 1), koy = keys(-1, 1), ktl = keys(-1, 1);
+      // like a pen circling a word on paper: two loose ovals and a bit, one hugging the word (it may
+      // cross a letter) and one swinging wider and off-centre; smooth, no shake
+      const turns = 2.15 + 0.3 * rnd(), N = 72;
+      const a1 = ((one ? 70 + 25 * rnd() : 80) * Math.PI) / 180, a0 = a1 - turns * 2 * Math.PI; // ends at the bottom, going down
+      const big = rnd() < 0.5; // which loop is the wide one
+      const kz = Array.from({ length: Math.ceil(turns) + 3 }, (_, i) => ((i % 2 === 0) === big ? 0.65 + 0.35 * rnd() : 0.1 * rnd()));
+      const kox = Array.from(kz, () => rnd() * 2 - 1), koy = Array.from(kz, () => rnd() * 2 - 1), ktl = Array.from(kz, () => rnd() * 2 - 1);
       const at = (k, u) => { const i = Math.floor(u), fr = u - i, e = (1 - Math.cos(fr * Math.PI)) / 2; return k[i] * (1 - e) + k[i + 1] * e; };
-      // each turn has its own size: small ones hug the word and touch some letters, big ones swing
-      // out; they take turns, so the scribble never settles into one regular ring
-      const odd = rnd() < 0.5 ? 0 : 1;
-      const kt = Array.from({ length: Math.ceil(turns) + 3 }, (_, i) =>
-        (i + odd) % 2 ? (one ? 1.3 : 1.12) + (one ? 0.3 : 0.14) * rnd() : (one ? 0.86 : 0.94) + 0.08 * rnd());
+      const ph = rnd() * 6.28, P = [];
       for (let i = 0; i <= Math.round(N * turns); i++) {
-        const t = i / N, a = a0 + t * 2 * Math.PI, u = t * 4;
-        const left = Math.cos(a) < 0 ? W * (one ? 0.05 : 0.12) * at(kl, u) : 0; // the left side has room to wander
-        const rx = (one ? W * (0.96 + 0.08 * at(kx, u)) : W * (1.08 + 0.15 * at(kx, u))) + left; // one word: tight, it may touch a letter
-        const ry = Hh * ((one ? 1.02 : 1.75) + (one ? 0.42 : 0.75) * at(ky, u));
-        const tl = (((one ? 1.2 : 2.4) * at(ktl, u)) * Math.PI) / 180;
-        const ox = (one ? W * 0.025 : W * 0.03) * at(kox, u), oy = Hh * (one ? 0.12 : 0.22) * at(koy, u);
-        const sz = at(kt, t + 0.5), sx = Math.cos(a) < 0 ? sz : 1 + (sz - 1) * 0.3; // the next word is on the right
-        const jx = (rnd() - 0.5) * Hh * 0.07, jy = (rnd() - 0.5) * Hh * 0.07; // the hand shakes
-        const x = rx * sx * sp(Math.cos(a)), y = ry * (one ? sz : 1 + (sz - 1) * 0.4) * sp(Math.sin(a)); // whole title: the kicker is close above
-        P.push([cx + ox + jx + x * Math.cos(tl) - y * Math.sin(tl), cy + oy + jy + x * Math.sin(tl) + y * Math.cos(tl)]);
+        const t = i / N, a = a0 + t * 2 * Math.PI, z = at(kz, t);
+        const rx = W * (one ? 1.1 + 0.22 * z : 1.06 + 0.1 * z) * (Math.cos(a) > 0 && one ? 0.95 : 1); // the next word is on the right
+        const ry = one ? Math.max(Hh * (1.22 + 0.5 * z), rx * (0.3 + 0.06 * z)) : Hh * (1.5 + 0.25 * z); // a long word still gets a round oval
+        const wob = 1 + 0.025 * Math.sin(2 * a + ph); // a hand never draws a true oval
+        const ox = W * (one ? 0.07 : 0.03) * at(kox, t) - (one ? W * 0.04 * z : 0), oy = Hh * (one ? 0.16 : 0.08) * at(koy, t);
+        const tl = ((-4 + 3.5 * at(ktl, t)) * Math.PI) / 180;
+        const x = rx * wob * Math.cos(a), y = ry * wob * Math.sin(a);
+        P.push([cx + ox + x * Math.cos(tl) - y * Math.sin(tl), cy + oy + x * Math.sin(tl) + y * Math.cos(tl)]);
       }
       const f = (v) => v.toFixed(1);
       let d = `M${f(P[0][0])} ${f(P[0][1])}`;
@@ -568,7 +563,7 @@
   /* ---------- the header turns black while the black opening is under it ---------- */
   const head = document.querySelector(".site-header");
   if (head && intro) {
-    const darkHead = () => head.classList.toggle("on-dark", intro.getBoundingClientRect().bottom - intro.offsetHeight * 0.24 > head.offsetHeight); // until the fade turns light
+    const darkHead = () => head.classList.toggle("on-dark", intro.getBoundingClientRect().bottom > head.offsetHeight + 2);
     addEventListener("scroll", darkHead, { passive: true }); darkHead();
   }
 
