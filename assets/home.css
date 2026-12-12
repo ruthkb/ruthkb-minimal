@@ -74,8 +74,8 @@ main.wrap {
   mix-blend-mode: plus-lighter; /* during the cross-fade the two clips add up instead of dimming */
 }
 .screen .clip.on { opacity: 1; }
-/* the first clip is low resolution: always a little soft */
-.screen .clip:first-child { filter: blur(3px); }
+/* the background-removal clip is low resolution: always a little soft */
+.screen .clip.soft { filter: blur(3px); }
 /* blur while a "+" toggle has the pointer (or the keyboard), and more while a menu column is open */
 .home:has(.plus:hover) .screen .clip,
 .home:has(.plus summary:focus-visible) .screen .clip { filter: blur(14px) brightness(.7); transform: scale(1.03); }

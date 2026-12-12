@@ -15,9 +15,9 @@
     cur = i;
   };
   const play = () => { const v = clips[cur]; if (!paused && !document.hidden) v.play().catch(() => {}); };
-  // the short clip (4.8 s) plays twice, the TLD one (9.7 s) once; the next clip starts FADE
-  // seconds before the current one ends, so the old one keeps moving while it fades out
-  const plays = [2, 1];
+  // the TLD clip (9.7 s) plays once, the short one (4.8 s, data-plays="2") twice; the next clip
+  // starts FADE seconds before the current one ends, so the old one keeps moving while it fades out
+  const plays = clips.map((c) => +c.dataset.plays || 1);
   // the fade is driven frame by frame: a CSS transition on a video that has just started can
   // wait a second for its first frame, and then the two clips would not overlap
   const fade = (from, to) => {
