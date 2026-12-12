@@ -531,6 +531,11 @@
       const keys = (lo, hi) => Array.from({ length: Math.ceil(turns * 4) + 3 }, () => lo + (hi - lo) * rnd());
       const kx = keys(0, 1), ky = keys(0, 1), kl = keys(0, 1), kox = keys(-1, 1), koy = keys(-1, 1), ktl = keys(-1, 1);
       const at = (k, u) => { const i = Math.floor(u), fr = u - i, e = (1 - Math.cos(fr * Math.PI)) / 2; return k[i] * (1 - e) + k[i + 1] * e; };
+      // each turn has its own size: small ones hug the word and touch some letters, big ones swing
+      // out; they take turns, so the scribble never settles into one regular ring
+      const odd = rnd() < 0.5 ? 0 : 1;
+      const kt = Array.from({ length: Math.ceil(turns) + 3 }, (_, i) =>
+        (i + odd) % 2 ? (one ? 1.3 : 1.12) + (one ? 0.3 : 0.14) * rnd() : (one ? 0.86 : 0.94) + 0.08 * rnd());
       for (let i = 0; i <= Math.round(N * turns); i++) {
         const t = i / N, a = a0 + t * 2 * Math.PI, u = t * 4;
         const left = Math.cos(a) < 0 ? W * (one ? 0.05 : 0.12) * at(kl, u) : 0; // the left side has room to wander
@@ -538,8 +543,9 @@
         const ry = Hh * ((one ? 1.02 : 1.75) + (one ? 0.42 : 0.75) * at(ky, u));
         const tl = (((one ? 1.2 : 2.4) * at(ktl, u)) * Math.PI) / 180;
         const ox = (one ? W * 0.025 : W * 0.03) * at(kox, u), oy = Hh * (one ? 0.12 : 0.22) * at(koy, u);
+        const sz = at(kt, t + 0.5), sx = Math.cos(a) < 0 ? sz : 1 + (sz - 1) * 0.3; // the next word is on the right
         const jx = (rnd() - 0.5) * Hh * 0.07, jy = (rnd() - 0.5) * Hh * 0.07; // the hand shakes
-        const x = rx * sp(Math.cos(a)), y = ry * sp(Math.sin(a));
+        const x = rx * sx * sp(Math.cos(a)), y = ry * (one ? sz : 1 + (sz - 1) * 0.4) * sp(Math.sin(a)); // whole title: the kicker is close above
         P.push([cx + ox + jx + x * Math.cos(tl) - y * Math.sin(tl), cy + oy + jy + x * Math.sin(tl) + y * Math.cos(tl)]);
       }
       const f = (v) => v.toFixed(1);
@@ -562,7 +568,7 @@
   /* ---------- the header turns black while the black opening is under it ---------- */
   const head = document.querySelector(".site-header");
   if (head && intro) {
-    const darkHead = () => head.classList.toggle("on-dark", intro.getBoundingClientRect().bottom > head.offsetHeight + 2);
+    const darkHead = () => head.classList.toggle("on-dark", intro.getBoundingClientRect().bottom - intro.offsetHeight * 0.24 > head.offsetHeight); // until the fade turns light
     addEventListener("scroll", darkHead, { passive: true }); darkHead();
   }
 

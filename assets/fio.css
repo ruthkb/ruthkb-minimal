@@ -26,7 +26,10 @@
 
 /* ------------------------------------------------------------ the opening (black) */
 .thread { position: relative; }
-.t-intro { height: 150svh; background: #000; color: var(--pl-ink); overflow-x: clip; }
+/* black that fades into the grey body, so the end of the black does not read as the end of the page */
+.t-intro { height: 150svh; color: var(--pl-ink); overflow-x: clip;
+  background: linear-gradient(to bottom, #000 0%, #000 56%, oklch(0.17 0.003 225) 66%, oklch(0.42 0.004 225) 80%,
+    oklch(0.74 0.004 225) 91%, var(--bg) 100%); }
 .t-sticky {
   position: sticky; top: 0; height: 100svh;
   display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center; align-items: center;

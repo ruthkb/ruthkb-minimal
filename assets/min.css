@@ -2,7 +2,7 @@
    - a small, transparent header, like the home page
    - project heroes on the page colour, with smaller titles; the dark plates stay for figures
    - long text folded behind "+" (details.more, .clamp + .more-toggle; built by site.js)
-   - the "fio condutor" (assets/thread.js): two hand traces in the left margin */
+   The Research and Work index pages use the fio layout (assets/fio.css, assets/fio.js). */
 
 :root {
   /* the plate colours as computed at the root, to restore them inside dark figures */
@@ -188,36 +188,9 @@ details.more > :not(summary) { animation: fold-in .5s var(--ease) both; }
 .more-toggle[hidden] { display: none; }
 .more-toggle .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* ------------------------------------------------------------ the fio condutor */
-.threaded { position: relative; }
-.fio { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 5; overflow: visible; }
-.fio-path { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.fio-now .fio-path { stroke: var(--now); }
-.fio-then .fio-path { stroke: var(--then); stroke-width: 2.6; opacity: .92; }
-.fio-tip circle { fill: currentColor; }
-.fio-tip .halo { opacity: .18; }
-.fio-now .fio-tip { color: var(--now); }
-.fio-then .fio-tip { color: var(--then); }
-.fio-tip { transition: opacity .3s var(--ease); }
-.fio-dots circle { fill: var(--bg); stroke: var(--now); stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.2); transition: opacity .25s var(--ease), transform .35s var(--ease); }
-.fio-dots circle.on { opacity: 1; transform: none; }
-.fio-dots circle.tipdot { fill: var(--now); }
-/* wide screens: the sections take turns, left and right; the free lane beside each one is where
-   the lines run, and between sections they cross the page through the middle (assets/thread.js) */
-:root { --lane: clamp(8.5rem, 15vw, 15rem); }
-@media (min-width: 64rem) {
-  .threaded main > section:nth-child(odd of section:not(.p-hero)) > .wrap { padding-right: var(--lane); }
-  .threaded main > section:nth-child(even of section:not(.p-hero)) > .wrap { padding-left: var(--lane); }
-}
-/* narrower screens: one rail on the left, so keep a margin for it */
-@media (max-width: 63.99rem) {
-  .threaded main .wrap, .threaded > footer .wrap { padding-left: clamp(1.4rem, 3vw, 2rem); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .fio-dots circle { opacity: 1; transform: none; transition: none; }
   details.more > :not(summary) { animation: none; }
 }
-@media print { .fio { display: none; } }
 
 /* work page: the former home introduction */
 .block h2 em { font-style: normal; color: var(--now); }
