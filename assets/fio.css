@@ -5,6 +5,9 @@
    Engine: assets/fio.js. Note: the site uses --line for borders, so the line's colour is --fio. */
 
 .fio {
+  /* a soft light grey instead of white, so the light body is not so bright */
+  --bg: oklch(0.955 0.004 225);
+  --surface: oklch(0.925 0.005 225);
   --fio: var(--now);
   --fio-halo: color-mix(in oklch, var(--now) 20%, transparent);
   --rule: var(--line);
@@ -23,25 +26,31 @@
 
 /* ------------------------------------------------------------ the opening (black) */
 .thread { position: relative; }
-.t-intro { height: 150svh; background: #000; color: var(--pl-ink); }
+.t-intro { height: 150svh; background: #000; color: var(--pl-ink); overflow-x: clip; }
 .t-sticky {
   position: sticky; top: 0; height: 100svh;
   display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center; align-items: center;
   padding: 5rem var(--gutter);
 }
-.t-kicker { grid-row: 1; align-self: end; text-align: center; margin-bottom: 1.6rem; font: 600 var(--t-small)/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--pl-ink-2); opacity: 0; animation: cueIn .6s ease .2s forwards; }
+.t-kicker { grid-row: 1; align-self: end; text-align: center; margin-bottom: clamp(3rem, 7vh, 4.75rem); font: 600 var(--t-small)/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--pl-ink-2); opacity: 0; animation: cueIn .6s ease .2s forwards; }
 .t-lit {
   grid-row: 2; max-width: 14em; text-align: center;
   font: 600 clamp(2.6rem, 7vw, 6.4rem)/1 var(--font); font-variation-settings: "wdth" 100; letter-spacing: -.035em; text-wrap: balance;
 }
+.t-lit { position: relative; }
 .t-lit em { font-style: normal; color: var(--pl-now); }
+/* the pen: once the words are in, the line circles the title a few times, as if by hand */
+.t-pen { position: absolute; left: -9%; top: -60%; width: 118%; height: 220%; max-width: none; overflow: visible; pointer-events: none; }
+.t-pen path { fill: none; stroke: var(--pl-now); stroke-width: 1.6px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: pen 2.4s cubic-bezier(.45, .05, .35, 1) .9s forwards; }
+@keyframes pen { to { stroke-dashoffset: 0; } }
 .t-lit em.then { color: var(--pl-then); }
 .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
 .wm .w { display: inline-block; transform: translateY(105%); opacity: 0; animation: wordIn .8s var(--ease-out) forwards; animation-delay: calc(.1s + var(--i) * 70ms); }
 @keyframes wordIn { to { transform: none; opacity: 1; } }
 
 /* "scroll": a pulse that becomes a solid line and meets the start of the line below */
-.t-cue { grid-row: 3; align-self: start; margin-top: clamp(1.75rem, 5vh, 3rem); position: relative; display: block; text-align: center; padding-bottom: 3rem; font: 600 var(--t-small)/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--pl-ink-2); opacity: 0; animation: cueIn .5s ease .5s forwards; }
+.t-cue { grid-row: 3; align-self: start; margin-top: clamp(3rem, 7vh, 4.75rem); position: relative; display: block; text-align: center; padding-bottom: 3rem; font: 600 var(--t-small)/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--pl-ink-2); opacity: 0; animation: cueIn .5s ease .5s forwards; }
 @keyframes cueIn { to { opacity: 1; } }
 .t-cue i { position: absolute; left: calc(50% - 1px); top: 1.6rem; width: 2px; height: 36px; overflow: hidden; }
 .t-cue i b { position: absolute; inset: 0; border-radius: 1px; background: linear-gradient(var(--pl-now), color-mix(in oklch, var(--pl-now) 40%, transparent)); transform-origin: top; animation: cue 1.8s ease-in-out .6s infinite backwards; transition: opacity .4s; }
@@ -118,8 +127,9 @@ a:focus-visible .arrow-in { transform: none; transition: transform 460ms var(--e
 .t-mark { width: min(34vw, 11rem); height: auto; overflow: visible; color: var(--fio); }
 .t-mark .draw { fill: none; stroke: currentColor; stroke-width: .7; stroke-linejoin: round; stroke-linecap: round; }
 .t-mark .fill { opacity: 0; }
-.t-mark .fill .r { fill: var(--ink); }
-.t-mark .fill .k { fill: var(--now); }
+.t-sig { width: min(52vw, 15rem); }
+.t-sig .draw { stroke-width: 1.4; }
+.t-sig .fill path { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .t-close { font: 600 clamp(1.8rem, 3.6vw, 3.2rem)/1.08 var(--font); letter-spacing: -.03em; text-wrap: balance; max-width: 18em; }
 .t-close-sub { color: var(--ink-2); font-size: clamp(1rem, 1.3vw, 1.15rem); max-width: 32em; }
 .t-end .t-meta { justify-content: center; }
@@ -153,6 +163,7 @@ a:focus-visible .arrow-in { transform: none; transition: transform 460ms var(--e
 
 @media (prefers-reduced-motion: reduce) {
   .wm .w, .t-cue, .t-kicker { animation: none; transform: none; opacity: 1; }
+  .t-pen path { animation: none; stroke-dashoffset: 0; }
   .t-cue i b { animation: none; }
   .js .fio .t-copy { opacity: 1; translate: none; transition: none; }
   a:hover .arrow-out, a:hover .arrow-in { transition: none; }
