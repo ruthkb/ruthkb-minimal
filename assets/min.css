@@ -192,8 +192,9 @@ details.more > :not(summary) { animation: fold-in .5s var(--ease) both; }
   details.more > :not(summary) { animation: none; }
 }
 
-/* the project pages: a soft grey instead of white (the Research and Work index pages are black, fio.css) */
-body:not(.fio):not(.home) { --bg: oklch(0.955 0.004 225); --surface: oklch(0.925 0.005 225); }
+/* the project pages: a soft grey instead of white (the Research and Work index pages are black, fio.css;
+   the live demo is black, live.css) */
+body:not(.fio):not(.home):not(.black) { --bg: oklch(0.955 0.004 225); --surface: oklch(0.925 0.005 225); }
 
 /* work page: the former home introduction */
 .block h2 em { font-style: normal; color: var(--now); }

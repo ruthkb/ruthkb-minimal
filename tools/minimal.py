@@ -8,7 +8,7 @@
   * one theme: no theme toggle, <html data-theme="light">, color-scheme light (the home paints itself black)
 
 The home page (index.html, pt/index.html) has its own markup and is not touched here.
-Run `python tools/i18n.py` afterwards.
+Run `python tools/i18n.py` and then `python tools/bust.py` afterwards.
 """
 import os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -20,7 +20,7 @@ SKIP = {"index.html"}
 def one(fp):
     html = open(fp, encoding="utf-8").read()
     new = html
-    m = re.search(r'<link rel="stylesheet" href="([^"]*)site\.css">', new)
+    m = re.search(r'<link rel="stylesheet" href="([^"]*)site\.css(?:\?v=[0-9a-f]+)?">', new)
     if not m:
         return False
     up = m.group(1)

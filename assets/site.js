@@ -74,6 +74,7 @@
     b.type = "button"; b.className = "more-toggle"; b.setAttribute("aria-expanded", "false");
     b.innerHTML = `${plusIcon}<span>${F.read}</span>`;
     b.addEventListener("click", () => {
+      if (b._hover) { b._hover = false; return; } // opened by hover: the click keeps it open
       const open = p.classList.toggle("open");
       b.setAttribute("aria-expanded", String(open));
       b.querySelector("span").textContent = open ? F.fold : F.read;
@@ -94,6 +95,24 @@
   window.addEventListener("load", measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   document.addEventListener("toggle", measure, true);
+
+  /* every "+" opens by itself when the mouse rests on it for a moment (touch and keyboard still
+     click); a click right after keeps it open instead of closing it again */
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  const onHover = (el, open) => {
+    let t = 0;
+    el.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse" || !finePointer.matches) return;
+      t = setTimeout(() => { if (open()) { el._hover = true; setTimeout(() => { el._hover = false; }, 1500); } }, 140);
+    });
+    el.addEventListener("pointerleave", () => clearTimeout(t));
+  };
+  document.querySelectorAll("details.more > summary").forEach((sum) => {
+    const d = sum.parentElement;
+    onHover(sum, () => (d.open ? false : (d.open = true)));
+    sum.addEventListener("click", (e) => { if (sum._hover) { e.preventDefault(); sum._hover = false; } });
+  });
+  toggles.forEach(([p, b]) => onHover(b, () => (p.classList.contains("open") ? false : (b.click(), b._hover = false, true))));
 
   /* language: the EN/PT switch remembers the choice; until there is one, a reader whose browser
      prefers the other language gets a small, dismissable hint. Never a redirect. */

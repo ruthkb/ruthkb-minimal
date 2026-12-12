@@ -1,6 +1,14 @@
 /* Live Libras demo: page-specific styles on top of assets/site.css.
    The demo sits on a dark plate in both themes, like the other figures on the site. */
 
+/* the whole demo page is black, like the home: no light band between the demo and the footer */
+body.black {
+  color-scheme: dark;
+  --bg: #000; --surface: oklch(0.16 0.004 225);
+  --ink: var(--plate-ink); --ink-2: var(--plate-ink-2); --line: var(--plate-line); --line-strong: oklch(0.45 0.01 220);
+  --now: var(--plate-now); --then: var(--plate-then);
+  --plate: #000;
+}
 .live-hero { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
 .live-hero .sub { margin-bottom: var(--space-5); }
 .live-hero .sub strong { color: var(--plate-ink); font-weight: 600; }

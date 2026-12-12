@@ -1,4 +1,5 @@
-/* Home: the two 2015 clips play one after the other (with a cross-fade), a pause button,
+/* Home: the two 2015 clips play one after the other, the next one fading in while the last
+   seconds of the current one fade out (both play and mix for a moment), a pause button,
    the "+" toggles open on hover, and "Contact" in the header opens the "+ Contact" toggle. Without this file the first clip shows its poster. */
 (() => {
   const stage = document.querySelector(".stage");
@@ -6,22 +7,46 @@
   const clips = [...stage.querySelectorAll(".clip")];
   const btn = stage.querySelector(".pause");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cur = 0, paused = reduced, loops = 0;
+  let cur = 0, paused = reduced, loops = 0, fading = false;
+  const FADE = 1.6; // seconds the two clips overlap
 
   const show = (i) => {
     clips.forEach((c, k) => c.classList.toggle("on", k === i));
     cur = i;
   };
   const play = () => { const v = clips[cur]; if (!paused && !document.hidden) v.play().catch(() => {}); };
-  // the short clip (4.8 s) plays twice, the TLD one (9.7 s) once
-  clips.forEach((c, k) => c.addEventListener("ended", () => {
-    if (k === 0 && ++loops < 2) { c.currentTime = 0; play(); return; }
-    loops = 0;
-    const next = (k + 1) % clips.length;
-    clips[next].currentTime = 0;
-    show(next); play();
-    setTimeout(() => { c.pause(); c.currentTime = 0; }, 950);
-  }));
+  // the short clip (4.8 s) plays twice, the TLD one (9.7 s) once; the next clip starts FADE
+  // seconds before the current one ends, so the old one keeps moving while it fades out
+  const plays = [2, 1];
+  // the fade is driven frame by frame: a CSS transition on a video that has just started can
+  // wait a second for its first frame, and then the two clips would not overlap
+  const fade = (from, to) => {
+    const t0 = performance.now();
+    const step = (now) => {
+      const e = Math.min(1, (now - t0) / (FADE * 1000));
+      to.style.opacity = e; from.style.opacity = 1 - e;
+      if (e < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const crossTo = (n) => {
+    const old = clips[cur];
+    fading = true; loops = 0;
+    clips[n].currentTime = 0;
+    show(n); play(); fade(old, clips[n]);
+    setTimeout(() => { old.pause(); old.currentTime = 0; fading = false; }, FADE * 1000 + 150);
+  };
+  clips.forEach((c, k) => {
+    c.addEventListener("timeupdate", () => {
+      if (k !== cur || fading || paused || loops + 1 < (plays[k] || 1)) return;
+      if (c.duration && c.duration - c.currentTime <= FADE) crossTo((k + 1) % clips.length);
+    });
+    c.addEventListener("ended", () => {
+      if (k !== cur) return; // it already faded away
+      if (++loops < (plays[k] || 1)) { c.currentTime = 0; play(); return; }
+      crossTo((k + 1) % clips.length);
+    });
+  });
 
   const setPaused = (p) => {
     paused = p;
