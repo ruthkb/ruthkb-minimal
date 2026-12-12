@@ -5,6 +5,7 @@
     layout (tools/fio_pages.py) and the project pages have no line
   * assets/menu.js after assets/site.js (the lists under Research, Work and Contact)
   * the "About" nav item goes (its text now lives on the Work page)
+  * every page is noindex: this copy is published as an experiment next to the main site
   * one theme: no theme toggle, <html data-theme="light">, color-scheme light (the home paints itself black)
 
 The home page (index.html, pt/index.html) has its own markup and is not touched here.
@@ -43,6 +44,21 @@ def one(fp):
     return True
 
 
+NOINDEX = '<meta name="robots" content="noindex">'
+
+
+def noindex(fp):
+    """The published copy (ruthkb.github.io/ruthkb-minimal/) is an experiment: search engines keep
+    showing the main site, whose canonical links these pages already carry."""
+    html = open(fp, encoding="utf-8").read()
+    if 'name="robots"' in html:
+        return
+    new = re.sub(r'(<meta name="viewport"[^>]*>)', r'\1\n' + NOINDEX, html, count=1)
+    if new != html:
+        open(fp, "w", encoding="utf-8", newline="\n").write(new)
+        print("noindex", fp)
+
+
 def main():
     for path in PAGES:
         if path in SKIP or "/colour/" in path:
@@ -51,6 +67,11 @@ def main():
             if os.path.exists(fp):
                 one(fp)
     one("404.html")
+    for d, dirs, files in os.walk("."):
+        dirs[:] = [x for x in dirs if not x.startswith(".") and x != "tools"]
+        for f in files:
+            if f.endswith(".html"):
+                noindex(os.path.join(d, f))
 
 
 if __name__ == "__main__":

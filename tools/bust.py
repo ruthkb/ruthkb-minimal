@@ -9,6 +9,7 @@ import os
 import re
 
 ROOT = os.path.abspath(".")
+BASE = "/ruthkb-minimal/"
 REF = re.compile(r'((?:src|href)=")([^"#?]+(?:\.css|\.js|favicon\.svg))(?:\?v=[0-9a-f]+)?(")')
 
 
@@ -27,7 +28,12 @@ def one(fp):
         url = m.group(2)
         if re.match(r"^[a-z]+:|^//", url):
             return m.group(0)
-        path = os.path.join(ROOT, url.lstrip("/")) if url.startswith("/") else os.path.join(base, url)
+        if url.startswith(BASE):  # 404.html: the published site lives in /ruthkb-minimal/
+            path = os.path.join(ROOT, url[len(BASE):])
+        elif url.startswith("/"):
+            path = os.path.join(ROOT, url.lstrip("/"))
+        else:
+            path = os.path.join(base, url)
         if not os.path.exists(path):
             return m.group(0)
         return f"{m.group(1)}{url}?v={digest(os.path.normpath(path))}{m.group(3)}"

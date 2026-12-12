@@ -1,6 +1,10 @@
-# ruthkb.github.io
+# ruthkb-minimal
 
-Source of [ruthkb.github.io](https://ruthkb.github.io): Ruth Keglevich's portfolio. Open-source tools for SAP and AI agents, and UFMG research from 2013–2015, rebuilt and run next to today's methods.
+A quieter, experimental version of [ruthkb.github.io](https://ruthkb.github.io), Ruth Keglevich's portfolio, published at [ruthkb.github.io/ruthkb-minimal](https://ruthkb.github.io/ruthkb-minimal/). Same content: open-source tools for SAP and AI agents, and UFMG research from 2013–2015, rebuilt and run next to today's methods. The pages are `noindex`; the main site stays the one search engines show.
+
+What changes here: a black home whose two 2015 clips cross-fade; the Research and Work pages in a "fio condutor" layout (`assets/fio.css`, `assets/fio.js`, built by `tools/fio_pages.py`), where a pen circles the title and one line draws a sketch for each topic and ends by writing "RuthK"; grey project pages with long text folded behind "+" (`assets/min.css`, wired in by `tools/minimal.py`).
+
+After changing pages run `python tools/fio_pages.py`, `python tools/minimal.py`, `python tools/i18n.py` and, last, `python tools/bust.py` (it versions the CSS and JS links so browsers fetch changed files).
 
 Plain HTML, CSS and JavaScript, no build step. `DESIGN.md` documents the design system. `tools/` holds the scripts that made the images, videos and social cards.
 
