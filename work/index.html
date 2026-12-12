@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools and client work for SAP and AI agents · Ruth Keglevich</title>
+<meta name="description" content="Open-source tools for AI agents on SAP CAP, OData, SAP Notes and LLM evals, and the kind of SAP BTP client work I architect and lead.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/work/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/work/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/work/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/work/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<!-- /i18n -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/work/">
+<meta property="og:title" content="Tools and client work for SAP and AI agents">
+<meta property="og:description" content="Open-source tools for AI agents on SAP CAP, OData, SAP Notes and LLM evals, and the kind of SAP BTP client work I architect and lead.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/work.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tools and client work for SAP and AI agents (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/min.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/menu.js"></script>
+<script defer src="../assets/thread-data.js"></script>
+<script defer src="../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../research/">Research</a></li>
+        <li><a href="../work/" aria-current="page">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../pt/work/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate bare" aria-labelledby="title">
+  <div class="wrap hero-grid index-hero">
+    <div>
+      <a class="crumb" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Home</a>
+      <p class="role-line">SAP BTP &amp; Business AI Solution Architect</p>
+      <h1 id="title">Tools and client work for <em>SAP</em> and <em>AI agents</em></h1>
+      <p class="sub">I architect SAP BTP solutions and lead their delivery: Clean Core extensions, integrations, and AI agents inside business processes, with the evals to prove they work. Client code stays private; these open-source tools come out of the same problems.</p>
+      <dl class="facts">
+        <div><dt>Focus</dt><dd>SAP BTP, SAP S/4HANA extensions, AI agents for ERP</dd></div>
+        <div><dt>Stack</dt><dd>CAP, SAPUI5, SAP HANA Cloud, Integration Suite, SAP AI Core</dd></div>
+        <div><dt>Experience</dt><dd>18+ years in SAP, 20+ in software</dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/ruthkb">github.com/ruthkb</a></dd></div>
+      </dl>
+    </div>
+    <div class="lightbox terms" aria-label="The tools, running">
+      <a class="lb-term" href="sap-cap-agent-harness/">
+        <div class="term" aria-hidden="true"><div class="bar-top"><i></i><i></i><i></i>POST …/Loans</div><pre><span class="ln" style="--i:0"><span class="c">// a second open loan</span></span>
+<span class="ln" style="--i:1">{"error":{</span>
+<span class="ln" style="--i:2"> "message":"This member</span>
+<span class="ln" style="--i:2">  already has 1 open loans…",</span>
+<span class="ln" style="--i:3"> "code":<span class="k">"LOAN_LIMIT_REACHED"</span>}}</span></pre></div>
+        <span>CAP · rule enforced</span>
+      </a>
+      <a class="lb-term" href="mcp-sap-odata/">
+        <div class="term" aria-hidden="true"><div class="bar-top"><i></i><i></i><i></i>npm run smoke</div><pre><span class="ln" style="--i:0"><span class="c">odata_query</span></span>
+<span class="ln" style="--i:0">{"select":["ShipCountri"]}</span>
+<span class="ln" style="--i:1"><span class="e">Invalid query for Orders:</span></span>
+<span class="ln" style="--i:2">- Unknown field "ShipCountri".</span>
+<span class="ln" style="--i:3">  Did you mean <mark>"ShipCountry"</mark>?</span></pre></div>
+        <span>MCP · query checked</span>
+      </a>
+      <a class="lb-term" href="sap-ai-evals-starter/">
+        <div class="term" aria-hidden="true"><div class="bar-top"><i></i><i></i><i></i>baseline check</div><pre><span class="ln" style="--i:0">field_accuracy       <span class="k">✓</span></span>
+<span class="ln" style="--i:1">out_of_list_rate     <span class="k">✓</span></span>
+<span class="ln" style="--i:2">invented_value_rate  <span class="k">✓</span></span>
+<span class="ln" style="--i:3">cost_usd.per_case    <span class="k">✓</span></span>
+<span class="ln" style="--i:4"><span class="k">Baseline check: PASSED</span></span></pre></div>
+        <span>Evals · baseline</span>
+      </a>
+      <a class="lb-term" href="sap-notes-api/">
+        <div class="term" aria-hidden="true"><div class="bar-top"><i></i><i></i><i></i>tree-preconditions</div><pre><span class="ln" style="--i:0"><span class="w">Note D</span>  <span class="c">← target</span></span>
+<span class="ln" style="--i:1">└─ Note C</span>
+<span class="ln" style="--i:2">   ├─ Note A</span>
+<span class="ln" style="--i:2">   └─ Note B</span>
+<span class="ln" style="--i:3"><span class="k">order: A B C D</span></span></pre></div>
+        <span>SAP Notes · tree</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about" aria-labelledby="about-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="about-title"><span class="yr now">About · Belo Horizonte, Brazil (UTC−3) · open to remote work</span>AI agents for ERP that you can <em>measure</em> and trust</h2>
+      <p>I design Clean Core extensions and integrations for SAP S/4HANA, and I bring AI agents into business processes with the evals and observability to prove they work. 18+ years in SAP, 20+ in software, from pre-sales to delivery.</p>
+      <p>I started writing software in 2002 and SAP ABAP in 2008. Today I architect SAP BTP solutions and lead their delivery: CAP, SAPUI5, SAP HANA Cloud, Integration Suite, and AI agents with SAP AI Core. Client names stay private; <a href="#clients">the client cases</a> describe the kind of work, by industry.</p>
+      <div class="ctas">
+        <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">Contact me on LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+      </div>
+    </div>
+    <div>
+      <h3 class="path-title">Path</h3>
+      <ol class="path">
+        <li><b>2002</b>First software job</li>
+        <li><b>2008</b>SAP ABAP development</li>
+        <li><b>2015</b>BSc Information Systems, UFMG</li>
+        <li><b>Today</b>SAP BTP &amp; Business AI architect and tech lead</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="tools-title">Open-source tools</h2>
+      <p>Generic tools I wrote from scratch, out of problems I solve every week. Each page explains the approach and shows it running.</p>
+    </div>
+    <ol class="index">
+      <li>
+        <a class="row" href="../work/sap-cap-agent-harness/">
+          <div class="shot"><div class="term"><div class="bar-top"><i></i><i></i><i></i>srv/library-service.js</div><pre aria-label="Excerpt of the example CAP service built with the harness: it counts a member's open loans and rejects a new one with LOAN_LIMIT_REACHED"><span class="c">// a member may not hold more than maxLoans</span>
+<span class="k">const</span> { count } = <span class="k">await</span> SELECT.one
+  .from(Loans)
+  .columns(<span class="s">'count(1) as count'</span>)
+  .where({ member_ID, returnedAt: <span class="k">null</span> })
+<span class="k">if</span> (count &gt;= member.maxLoans)
+  <span class="k">return</span> req.reject(409, <span class="w">'LOAN_LIMIT_REACHED'</span>)</pre></div></div>
+          <div>
+            <h3><span class="repo">sap-cap-agent-harness</span>A harness that makes coding agents reliable on SAP CAP</h3>
+            <p>Rules, skills, a spec-driven workflow and quality gates for Claude Code and any agent that reads <code>AGENTS.md</code>. Every edit is compiled and linted as it happens.</p>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="../work/mcp-sap-odata/">
+          <div class="shot"><div class="term"><div class="bar-top"><i></i><i></i><i></i>npm run smoke</div><pre aria-label="Excerpt of real tool output"><span class="c">odata_query</span> {"select":["ShipCountri"]}
+<span class="e">Invalid query for Orders:</span>
+- Unknown field "ShipCountri".
+  Did you mean <mark>"ShipCountry"</mark>?</pre></div></div>
+          <div>
+            <h3><span class="repo">mcp-sap-odata</span>An MCP server that lets agents query SAP OData safely</h3>
+            <p>Read-only by default, checks every query against <code>$metadata</code> before it reaches SAP, and caps results to fit the agent's context. V2 and V4.</p>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="../work/sap-ai-evals-starter/">
+          <div class="shot"><div class="specimen"><p class="label">Baseline check: PASSED</p><table><tbody><tr><th>field_accuracy</th><td class="ok">drop ≤ 2.0 pts ✓</td></tr><tr><th>out_of_list_rate</th><td class="ok">≤ 0.0% ✓</td></tr><tr><th>invented_value_rate</th><td class="ok">rise ≤ 3.0 pts ✓</td></tr><tr><th>cost_usd.per_case</th><td class="ok">rise ≤ 25% ✓</td></tr></tbody></table></div></div>
+          <div>
+            <h3><span class="repo">sap-ai-evals-starter</span>Evals for AI that fills SAP document fields</h3>
+            <p>A golden set, metrics written as code, an offline mode that runs in CI for free, and a baseline that fails the build when a metric gets worse.</p>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="../work/sap-notes-api/">
+          <div class="shot"><div class="specimen"><ul class="tree" aria-label="Example prerequisite tree"><li class="root"><span class="node"><span class="ord">4</span>Note D <em>target</em></span><ul><li><span class="node"><span class="ord">3</span>Note C</span><ul><li><span class="node"><span class="ord">1</span>Note A</span></li><li><span class="node"><span class="ord">2</span>Note B</span></li></ul></li></ul></li></ul></div></div>
+          <div>
+            <h3><span class="repo">sap-notes-api</span>SAP Notes as a REST API, with prerequisite trees</h3>
+            <p>Gives agents the full content of an SAP Note, its attachments and references, and every note it depends on, in the order to implement them.</p>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="clients" aria-labelledby="clients-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="clients-title">Selected client work</h2>
+      <p>Client names stay private. Here is the kind of work, by industry, with the numbers I can share.</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <ul class="cases">
+          <li><span class="ind">Manufacturing</span><p>AI fills SAP PM maintenance notifications from historical data. A mobile app on SAP BTP lets operators create one in two taps. In production.</p></li>
+          <li><span class="ind">Education</span><p>Architect and development lead of a CAP automation that reassigns student contracts after corporate restructurings: up to 1M contracts per run, built with AI-assisted development.</p></li>
+          <li><span class="ind">Payments</span><p>End-to-end architecture and spec-driven specification of a settlement engine on SAP CAP and SAP HANA Cloud, sized for about 1.5M messages a day.</p></li>
+          <li><span class="ind">Airport</span><p>Technical lead of an 11-developer team that replaced a legacy billing system with CAP, SAPUI5, SAP HANA Cloud and SAP Cloud Integration.</p></li>
+          <li><span class="ind">Gas distribution</span><p>Android app for field deliveries and invoicing, on the SAP BTP SDK for Android and SAP Mobile Services.</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Talks, awards and writing</h3>
+        <ul class="list">
+          <li><span class="when">2025 · SAP BTP Experience</span>Unlock SAP S/4HANA Cloud extensibility with SAP Build</li>
+          <li><span class="when">2025 · SAP BTP Experience</span>Artificial Intelligence that creates real-world results</li>
+          <li><span class="when">2024 · Award</span>Winner, SAP Hack2Build</li>
+          <li><span class="when">2013 · Paper</span><a href="https://homepages.dcc.ufmg.br/~william/papers/paper_2013_WVC_action.pdf">Action Recognition Applied to Monitor Domestic Animals</a>, with William R. Schwartz</li>
+        </ul>
+        <h3>Certifications</h3>
+        <ul class="list">
+          <li><span class="when">SAP Certified Associate</span>SAP Generative AI Developer</li>
+          <li><span class="when">SAP Certified Associate</span>Back-End Developer – ABAP Cloud</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="More">
+  <a href="../"><small>← Back</small><b>Home</b></a>
+  <a href="../research/"><small>Also →</small><b>Research, then and now</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Let's build something you can measure.</h2>
+    <p>Open to remote and international roles and projects: SAP BTP architecture, AI agents for SAP and other ERPs, and evals for LLM features.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ruth Keglevich</span>
+      <span>SAP and other SAP products are trademarks of SAP SE. This site is independent and not affiliated with SAP.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

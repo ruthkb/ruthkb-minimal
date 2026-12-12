@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translating Brazilian Sign Language · Ruth Keglevich</title>
+<meta name="description" content="My 2015 Libras sign-language thesis: its classifier reproduced on the surviving trajectories, and a modern pipeline of MediaPipe hand landmarks and a GRU that takes video from any source.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/research/libras-action-recognition/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/research/libras-action-recognition/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/research/libras-action-recognition/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/research/libras-action-recognition/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/research/libras-action-recognition/">
+<meta property="og:title" content="Translating Brazilian Sign Language">
+<meta property="og:description" content="My 2015 Libras sign-language thesis: its classifier reproduced on the surviving trajectories, and a modern pipeline of MediaPipe hand landmarks and a GRU that takes video from any source.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/libras-action-recognition.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Translating Brazilian Sign Language (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/min.css">
+<script defer src="../../assets/site.js"></script>
+<script defer src="../../assets/menu.js"></script>
+<script defer src="../../assets/thread-data.js"></script>
+<script defer src="../../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../research/" aria-current="true">Research</a></li>
+        <li><a href="../../work/">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../pt/research/libras-action-recognition/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate bare" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../../research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Research</a>
+    <h1 id="title">Translating Brazilian Sign Language</h1>
+    <p class="sub">My 2015 final-year project watched someone sign one of 10 words and wrote the word in Portuguese. The videos and most of the code were lost. From what survived, I reproduced its classifier, recompiled its C++ tracking code, and built a modern pipeline that no longer needs a controlled studio.</p>
+    <dl class="facts">
+      <div><dt>Thesis</dt><dd>UFMG 2015, advisor William R. Schwartz</dd></div>
+      <div><dt>Then</dt><dd>Background subtraction, TLD tracking, HOG + SVM</dd></div>
+      <div><dt>Now</dt><dd>MediaPipe landmarks + a small GRU</dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/ruthkb/libras-action-recognition">ruthkb/libras-action-recognition</a></dd></div>
+    </dl>
+    <p class="ctas"><a class="btn solid" href="live/">Try it with your webcam <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+</section>
+
+<section class="summary" aria-label="Summary">
+  <div class="wrap summary-grid">
+    <div>
+      <p class="lead">The 2015 prototype worked where it was built to work: one room, a fixed camera, an empty scene to start. Its classifier, rebuilt, scores 85.6% on the surviving 2015 trajectories. The modern pipeline drops those conditions. It takes video from any source, needs no background model or warm-up, reads 3-D hand landmarks, and reaches 94.8% on signers it has never seen.</p>
+    </div>
+    <div>
+      <div class="tn three">
+        <div class="side then"><span class="label">2015 · as published</span><b>89.2%</b><small>own controlled recordings</small></div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="side now"><span class="label">2026 · re-run</span><b>85.6%</b><small>same 250 trajectories, classifier rebuilt</small></div>
+        <div class="sep" aria-hidden="true"></div>
+        <div class="side now modern"><span class="label">2026 · modern pipeline, public video</span><b>94.8%</b><small>signers it never saw, video from any source, landmarks + GRU</small></div>
+      </div>
+      <p class="note">Two separate comparisons. 89.2% and 85.6% are the same 250 trajectory images, so the classifier is reproduced within about 4 points; its settings were lost and had to be guessed. 94.8% is a different test: public video, five signers, each tested on a model that never saw them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="then-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="then-title"><span class="yr then">2015 · the original method</span>Follow the hands, draw the path</h2>
+      <p>The prototype watched a person sign, found the arms by motion, tracked both hands and drew their paths. It then classified the drawing and wrote the word over the video, live.</p>
+      <p>The written thesis was never found. <a href="https://github.com/ruthkb/libras-action-recognition/blob/main/METHOD.md">METHOD.md</a> reconstructs the pipeline from the slides, the poster, the result spreadsheets and a C++ snapshot of steps 1 to 5, and tags every claim with its source. The HOG/SVM half did not survive, so its settings had to be guessed. The 250 trajectory images it was trained on did survive.</p>
+      <p>In 2026 the C++ was recompiled against OpenCV 3.2 in Docker, eleven years on. It holds a detail of mine: I had changed the <code>motld</code> tracker so that only boxes at least 140 px wide reached the trajectory, which filtered out bad re-detections.</p>
+      <p>It was built for controlled recordings: one room, a fixed camera distance, a static background, an empty scene for the first 50 frames so the background model could learn it, and words chosen so that movement in depth did not matter, because a flat drawing of the path cannot see it.</p>
+      <p>Both clips are the sign <i>feliz</i> (happy), recorded live in 2015.</p>
+    </div>
+    <div class="media-pair">
+      <figure class="fig">
+        <div class="clip">
+          <video src="../../assets/video/libras/feliz.mp4" poster="../../assets/img/libras/video/feliz.webp" width="520" height="540" muted loop playsinline preload="none" controls aria-label="The 2015 prototype running: a woman signs 'feliz'; a blue and a green line follow her two hands, and the word Feliz appears in the corner"></video>
+        </div>
+        <figcaption><b>What the signer saw.</b> Blue follows the right hand, green the left; the word appears once the SVM has decided.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="clip contain">
+          <video src="../../assets/video/libras/feliz-bgsub.mp4" poster="../../assets/img/libras/video/feliz-bgsub.webp" width="544" height="480" muted loop playsinline preload="none" controls aria-label="The same sign seen by the pipeline: on black, only the moving hands and arms remain, with tracker boxes and a blue and a yellow path"></video>
+        </div>
+        <figcaption><b>What the pipeline saw.</b> The same sign after background subtraction, with the TLD boxes. Also <a href="https://www.youtube.com/watch?v=awaUN0j_24E">on YouTube</a>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="steps plate" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="steps-head">
+      <h2 id="steps-title"><span class="yr">2015 · from the final presentation</span>The pipeline, step by step</h2>
+      <p>The figures I showed at the end of the project, all from the prototype's own output. Captions translated from Portuguese.</p>
+    </div>
+    <ol class="steps-list">
+      <li>
+        <div class="step-text"><h3><span class="n">1</span>Background subtraction</h3><p>MOG2 learns the empty scene from the first 50 frames, then freezes. Only what moves is kept.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../assets/img/libras/steps/bgsub-raw.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/bgsub-raw.webp" width="155" height="169" alt="A man in a black T-shirt signing in front of a white wall"></picture><figcaption>(a) The frame as recorded</figcaption></figure>
+          <figure><picture><source srcset="../../assets/img/libras/steps/bgsub-mask.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/bgsub-mask.webp" width="155" height="169" alt="The same frame after background subtraction: black, with only the moving arm still visible"></picture><figcaption>(b) After background subtraction</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div class="step-text"><h3><span class="n">2</span>Arms and the regions that move most</h3><p>The largest moving regions are the arms. Each one is fitted with a rotated rectangle.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../assets/img/libras/steps/arm-box.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/arm-box.webp" width="267" height="200" alt="A signer's outstretched arm outlined in red, inside a green rotated rectangle"></picture><figcaption>(a) The arm region, outlined</figcaption></figure>
+          <figure><picture><source srcset="../../assets/img/libras/steps/arm-sequence.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/arm-sequence.webp" width="241" height="202" alt="On black, a fan of overlapping red arm shapes and green rectangles, one per frame, as the arm sweeps upward"></picture><figcaption>(b) A sequence of frames, arm region highlighted</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div class="step-text"><h3><span class="n">3</span>Hands, and which is which</h3><p>Each hand sits at one end of its arm rectangle. The rectangle's angle tells the right hand from the left.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../assets/img/libras/steps/hands-angle.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/hands-angle.webp" width="263" height="169" alt="Diagram: two tilted blue rectangles, each with a yellow square at its upper end where the hand is"></picture><figcaption>(a) Hand positions within the arm rectangles</figcaption></figure>
+          <figure><picture><source srcset="../../assets/img/libras/steps/hands-labelled.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/hands-labelled.webp" width="267" height="221" alt="A signer with one hand raised and one at the waist; a blue square covers the raised hand and a green square the other"></picture><figcaption>(b) Hands found: blue for right, green for left</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div class="step-text"><h3><span class="n">4</span>Tracking both hands</h3><p>One TLD tracker (Kalal et al.) per hand, started from the boxes found in step 3 and updated every frame.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../assets/img/libras/steps/tld-tracking.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/tld-tracking.webp" width="318" height="330" alt="Background-subtracted frame: two raised hands, a cluster of tracker boxes around one of them, and a blue and a yellow path drawn above"></picture><figcaption>TLD following both hands after their boxes are created</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div class="step-text"><h3><span class="n">5</span>Drawing the trajectory</h3><p>Each hand's path is drawn as it moves, and a convex hull outlines the hand. This is what the signer saw on screen.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../assets/img/libras/steps/trajectory-output.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/trajectory-output.webp" width="311" height="330" alt="A woman signing with both hands raised; each hand is outlined, with a blue path on one side and a green path on the other"></picture><figcaption>The output frame: convex hulls on the hands and both paths</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div class="step-text"><h3><span class="n">6</span>Describing the drawing</h3><p>Both paths are drawn on a blank image and described with HOG (Dalal and Triggs). An RBF SVM reads the descriptor and picks the word.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../assets/img/libras/steps/trajectory-drawing.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/trajectory-drawing.webp" width="280" height="263" alt="Two zigzag hand paths, one blue and one green, on a white background"></picture><figcaption>(a) The hands' trajectory, drawn alone</figcaption></figure>
+          <figure><picture><source srcset="../../assets/img/libras/steps/hog-vectors.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/hog-vectors.webp" width="279" height="261" alt="The same two paths in grey, split into four cells, with red gradient-orientation vectors radiating from points on each path"></picture><figcaption>(b) HOG gradient-orientation vectors</figcaption></figure>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="live-title">
+  <div class="wrap">
+    <div class="block-grid">
+      <div class="text">
+        <h2 id="live-title"><span class="yr then">2015 · the prototype running</span>Recorded live</h2>
+        <p>These clips were saved from the running prototype in 2015. With the slides and the C++ snapshot, they are what survived of the original project.</p>
+        <p>One-handed signs work the same way: only one path is drawn, and its shape alone has to tell the words apart.</p>
+      </div>
+      <div class="media-pair">
+        <figure class="fig">
+          <div class="clip">
+            <video src="../../assets/video/libras/saudade.mp4" poster="../../assets/img/libras/video/saudade.webp" width="520" height="540" muted loop playsinline preload="none" controls aria-label="The 2015 prototype running: a woman signs 'saudade' with one hand circling at her chest; a blue line follows the hand and the word Saudade appears in the corner"></video>
+          </div>
+          <figcaption><b><i>Saudade</i></b> (longing), signed with one hand.</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="clip">
+            <video src="../../assets/video/libras/domingo.mp4" poster="../../assets/img/libras/video/domingo.webp" width="520" height="540" muted loop playsinline preload="none" controls aria-label="The 2015 prototype running: a woman signs 'domingo' with one hand moving around her mouth; a blue line follows it and the word Domingo appears in the corner"></video>
+          </div>
+          <figcaption><b><i>Domingo</i></b> (Sunday), one hand around the mouth.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="block-grid flip test-row">
+      <div class="text">
+        <h3>Testing with a webcam</h3>
+        <p>Before the controlled recordings, I tested hand segmentation with a laptop webcam: skin-coloured contours (red) and their convex hulls (green).</p>
+        <p>With a busy background and changing light, the hulls also grab the face and the curtains. That is one reason the final pipeline asked for a static scene and learned it first.</p>
+      </div>
+      <figure class="fig">
+        <div class="clip wide">
+          <video src="../../assets/video/libras/test-2015.mp4" poster="../../assets/img/libras/video/test-2015.webp" width="640" height="480" muted loop playsinline preload="none" controls aria-label="Webcam test from 2015: a woman raises and opens her hands; red contours and green outlines follow the hands, and sometimes her face and the curtains behind her"></video>
+        </div>
+        <div class="test-frames">
+          <picture><source srcset="../../assets/img/libras/steps/test-1.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/test-1.webp" width="379" height="300" alt="Test frame: a thumbs-up and an open hand, each outlined"></picture>
+          <picture><source srcset="../../assets/img/libras/steps/test-2.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/test-2.webp" width="379" height="302" alt="Test frame: two open hands with fingers spread, each outlined"></picture>
+          <picture><source srcset="../../assets/img/libras/steps/test-3.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/steps/test-3.webp" width="379" height="292" alt="Test frame: two open palms facing the camera, each outlined"></picture>
+        </div>
+        <figcaption><b>Webcam tests, 2015.</b> The clip, then three frames where both hands are found cleanly.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="rebuild plate" aria-labelledby="rebuild-title">
+  <div class="wrap">
+    <div class="steps-head">
+      <h2 id="rebuild-title"><span class="yr">2026 · the rebuild, on a public dataset</span>Same sign, four signers</h2>
+      <p>The 2015 pipeline rebuilt from the sources above, and the modern one, run on the same public clips. The tracking is where they differ.</p>
+    </div>
+    <figure class="hero-figure">
+      <div class="frame pair" style="background:#000;padding:.25rem .5rem .5rem">
+        <p class="lab then">Rebuilt 2015 pipeline · trajectory image</p>
+        <picture><source srcset="../../assets/img/libras/trajectories-2015.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/trajectories-2015.webp" width="1384" height="340" alt="Four trajectory images of the sign 'aluno', one per signer: tangles of long straight white strokes that look different for every person"></picture>
+        <p class="lab now">2026 pipeline · hand landmarks</p>
+        <picture><source srcset="../../assets/img/libras/landmarks-2026.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/libras/landmarks-2026.webp" width="1384" height="340" alt="The same four clips as smooth teal wrist and fingertip paths, nearly the same shape for every signer"></picture>
+      </div>
+      <figcaption>The sign <i>aluno</i> by four signers (1, 2, 5 and 6, take 1), same crop in both rows. Top: OpenCV's TLD tracker jumps between patches and draws long straight strokes. Bottom: wrist (bright) and index fingertip (dim) from MediaPipe. Videos: MINDS-Libras, CC BY 4.0.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="now-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="now-title"><span class="yr now">2026 · the modern side</span>Landmarks instead of heuristics</h2>
+      <p>Steps 1 to 5 become one call to pretrained detectors. For every frame, MediaPipe returns 7 upper-body points and 21 points per hand.</p>
+      <ul>
+        <li>Coordinates are centred on the shoulders and scaled by shoulder width, so camera and body size matter less.</li>
+        <li>Each clip is resampled to 32 frames.</li>
+        <li>A bidirectional GRU with 219k parameters reads the sequence: about 2 minutes of training per fold on a laptop CPU.</li>
+      </ul>
+      <p>None of the 2015 conditions apply. Pretrained detectors find the hands without a background model, a warm-up or a camera distance tuned to one setup, so the video can come from anywhere. Each hand is 21 points with x, y and a relative depth z, so movement towards the camera is no longer invisible.</p>
+      <p>What has not changed is data volume: 200 training clips are enough for 10 signs, not for a vocabulary.</p>
+    </div>
+    <figure class="fig">
+      <div class="replay" data-src="../../assets/data/libras-aluno-s01.json">
+        <canvas width="960" height="720" role="img" aria-label="Animated replay of MediaPipe hand and upper-body landmarks while signer 1 signs 'aluno'; the wrist leaves a teal trail"></canvas>
+        <span class="word" aria-hidden="true">aluno</span>
+        <span class="frame-no" aria-hidden="true"></span>
+        <button class="ctl" type="button">Play</button>
+      </div>
+      <figcaption><b>What the GRU sees:</b> the landmarks of one clip (signer 1, <i>aluno</i>), replayed at 30 fps. No pixels, no face, only points. Data: MINDS-Libras, CC BY 4.0.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="webcam-title">
+  <div class="wrap">
+    <div class="block-grid">
+      <div class="text">
+        <h2 id="webcam-title"><span class="yr now">2026 · the live demo, recorded</span>Any room, any webcam</h2>
+        <p>Three takes recorded with the <a href="live/">live demo</a>, in rooms the model never saw: on a sofa at night under pink light, at a desk in front of a bright window, and standing in a living room some distance from the camera. After a countdown the demo records 4.4&nbsp;s, draws the landmarks and writes the word it recognised.</p>
+        <p>Compare them with the 2015 clips above: no empty scene to learn first, no fixed camera distance, and a background full of furniture. They are demonstrations, not a measurement; accuracy on a webcam has not been tested.</p>
+      </div>
+      <div></div>
+    </div>
+    <figure class="fig demo-fig">
+      <div class="clip demo">
+        <video src="../../assets/video/libras/webcam-2026-demo.mp4" poster="../../assets/img/libras/video/webcam-2026-demo.webp" width="1080" height="448" muted loop playsinline preload="none" controls aria-label="Screen recording of the live demo at night: a woman on a sofa under pink light waits for a countdown and signs; the word barulho appears over the video and the side panel lists barulho 92%, bala 2% and cinco 1%"></video>
+      </div>
+      <figcaption><b>The whole demo, at night.</b> A screen recording of the page (in Portuguese): countdown, 4.4&nbsp;s of signing, then the word and the three most likely signs, <i>barulho</i> (noise) 92%, <i>bala</i> 2% and <i>cinco</i> 1%.</figcaption>
+    </figure>
+    <div class="media-pair wide-pair">
+      <figure class="fig">
+        <div class="clip hd">
+          <video src="../../assets/video/libras/webcam-2026-office.mp4" poster="../../assets/img/libras/video/webcam-2026-office.webp" width="960" height="540" muted loop playsinline preload="none" controls aria-label="The 2026 live demo on a laptop webcam: a man in a yellow T-shirt signs three words at a desk; orange and teal lines follow his hands, and the words barulho, américa and banco appear in the corner one after another"></video>
+        </div>
+        <figcaption><b>At a desk.</b> Three signs in a row; the demo writes <i>barulho</i> (noise), <i>américa</i> and <i>banco</i> (bank).</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="clip hd">
+          <video src="../../assets/video/libras/webcam-2026-room.mp4" poster="../../assets/img/libras/video/webcam-2026-room.webp" width="960" height="540" muted loop playsinline preload="none" controls aria-label="The 2026 live demo in a living room: a woman stands back from the camera and signs; hand landmarks and paths are drawn over her, a countdown runs, and the word américa appears in the corner"></video>
+        </div>
+        <figcaption><b>Across a living room.</b> Standing, the whole upper body in frame; the demo writes <i>américa</i>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block try" aria-labelledby="try-title">
+  <div class="wrap">
+    <div class="soon now">
+      <div><b id="try-title">Try it with your webcam</b><p>The modern pipeline runs in your browser: sign one of the ten words, watch the hand tracking, or compare the 2015 background subtraction with a 2026 segmenter. The video never leaves your device.</p></div>
+      <a class="btn solid" href="live/">Open the live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="repro-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="repro-title"><span class="yr then">Same 250 trajectories as 2015</span>The classifier, reproduced</h2>
+      <p>The only part that can be compared with 2015 like for like is the classifier, because the 250 trajectory images it was trained on survived: 10 words, 25 takes each. The rebuilt HOG + SVM scores 85.6% on them, about 4 points under the published 89.2%.</p>
+      <p>The gap is plausibly the HOG and SVM settings, which were lost and had to be guessed. OpenCV's default HOG gives 85.2%. Folds made by blocks of takes, instead of at random, give 81.2%.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Accuracy on the 2015 trajectory images</p>
+      <p class="chart-sub">250 images, 10 words, 5-fold; chance is 10%</p>
+      <table class="bars">
+        <thead><tr><th scope="col">Classifier</th><th scope="col">Accuracy</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">2015, as published<small>folds 90 / 86 / 86 / 86 / 98</small></th><td><div class="bar"><i style="--v:89.2"></i><span>89.2%</span></div></td></tr>
+          <tr class="now best"><th scope="row">Rebuilt HOG + SVM<small>folds 78 / 84 / 92 / 90 / 84</small></th><td><div class="bar"><i style="--v:85.6"></i><span>85.6%</span></div></td></tr>
+          <tr class="now"><th scope="row">OpenCV default HOG + SVM</th><td><div class="bar"><i style="--v:85.2"></i><span>85.2%</span></div></td></tr>
+          <tr class="base"><th scope="row">Chance</th><td><div class="bar"><i style="--v:10"></i><span>10%</span></div></td></tr>
+        </tbody>
+      </table>
+      <figcaption class="note">How the 2015 folds were made is not recorded.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="res-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="res-title"><span class="yr now">250 public videos, same folds for all three</span>Video it was not built for</h2>
+      <p>MINDS-Libras, shaped like the 2015 dataset: 5 signers × 10 signs × 5 takes. Two protocols: <b>by signer</b> (train on four people, test on the fifth) and <b>random</b> (people mixed). Do not read these against the 2015 numbers above: other data, another question.</p>
+      <p>The 2015 front end fails here for reasons of protocol, not code. MINDS-Libras signers are in frame from the first frame, so the background model learns the signer as background. The recompiled C++ gave an empty trajectory for 157 of 235 videos, and 15 more ran out of memory. The Python rebuild, with OpenCV's TLD, reaches 24%.</p>
+      <p>The modern pipeline needs none of those conditions and reaches 94.8% on people it has never seen. Ten of its 13 errors are two confusions: <i>banheiro</i> read as <i>aproveitar</i>, and <i>cinco</i> read as <i>barulho</i>, five times each.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Accuracy, 5-fold cross-validation</p>
+      <p class="chart-sub">250 MINDS-Libras videos, 10 signs; chance is 10%</p>
+      <table class="bars">
+        <thead><tr><th scope="col">Pipeline · protocol</th><th scope="col">Accuracy</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">2015 C++, recompiled<small>unseen signer</small></th><td><div class="bar"><i style="--v:9.6"></i><span>9.6%</span></div></td></tr>
+          <tr class="then"><th scope="row">2015 method, Python rebuild<small>unseen signer</small></th><td><div class="bar"><i style="--v:24"></i><span>24.0%</span></div></td></tr>
+          <tr class="now best"><th scope="row">Landmarks + GRU<small>unseen signer</small></th><td><div class="bar"><i style="--v:94.8"></i><span>94.8%</span></div></td></tr>
+          <tr class="then"><th scope="row">2015 C++, recompiled<small>people mixed</small></th><td><div class="bar"><i style="--v:9.2"></i><span>9.2%</span></div></td></tr>
+          <tr class="then"><th scope="row">2015 method, Python rebuild<small>people mixed</small></th><td><div class="bar"><i style="--v:32"></i><span>32.0%</span></div></td></tr>
+          <tr class="now"><th scope="row">Landmarks + GRU<small>people mixed</small></th><td><div class="bar"><i style="--v:100"></i><span>100%</span></div></td></tr>
+          <tr class="base"><th scope="row">Chance</th><td><div class="bar"><i style="--v:10"></i><span>10%</span></div></td></tr>
+        </tbody>
+      </table>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Folds by signer</th><th class="num" scope="col">1</th><th class="num" scope="col">2</th><th class="num" scope="col">3</th><th class="num" scope="col">4</th><th class="num" scope="col">5</th><th class="num" scope="col">Mean</th></tr></thead>
+          <tbody>
+            <tr class="then"><td>Python rebuild</td><td class="num">20</td><td class="num">30</td><td class="num">22</td><td class="num">22</td><td class="num">26</td><td class="num">24.0 ± 3.6</td></tr>
+            <tr class="now"><td>Landmarks + GRU</td><td class="num">90</td><td class="num">100</td><td class="num">100</td><td class="num">94</td><td class="num">90</td><td class="num"><strong>94.8 ± 4.5</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="speed-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="speed-title">Similar speed, for different reasons</h2>
+      <p>The Python rebuild and the modern pipeline both run at about 7 to 8 frames per second on a laptop CPU. The rebuild's cost depends on how long the trackers are active, from 0.1 s to over 1 s per frame. The modern cost is steady and mostly MediaPipe, plus 19 ms to classify a sign.</p>
+      <p>The recompiled 2015 C++ ran live on its own recordings. On MINDS-Libras it takes 2 to 6 s per frame, because without an empty scene to start from its trackers pile up without limit.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Milliseconds per frame, steady state</p>
+      <p class="chart-sub">One process, CPU only, Intel Core i7-1360P, 807 frames</p>
+      <table class="bars" style="--scale:160">
+        <thead><tr><th scope="col">Pipeline</th><th scope="col">Time</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">2015 rebuilt<small>8.1 fps</small></th><td><div class="bar"><i style="--v:124;--scale:160"></i><span>124 ms</span></div></td></tr>
+          <tr class="now"><th scope="row">Landmarks + GRU<small>6.7 fps</small></th><td><div class="bar"><i style="--v:148;--scale:160"></i><span>148 ms</span></div></td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-title">
+  <div class="wrap">
+    <h2 id="run-title" class="read">Run it yourself</h2>
+    <div class="block-grid">
+      <div class="text">
+        <p>Python on CPU. A script fetches only the 250 clips it needs (about 10 GB) out of the 65 GB of per-signer archives. <code>translate.py</code> turns a video, or the webcam, into the 2015-style output: the trajectory and the word over the video.</p>
+        <p class="note">Dataset: T. M. Rezende, S. G. M. Almeida, F. G. Guimarães, <i>Development and validation of a Brazilian sign language database for human gesture recognition</i>, Neural Computing and Applications 33 (2021). CC BY 4.0.</p>
+        <p><a class="btn ghost" href="https://github.com/ruthkb/libras-action-recognition">Open the repository</a></p>
+      </div>
+      <pre class="code"><code>pip install -r requirements.txt
+python scripts/fetch_minds_libras.py
+python -m original.train_eval --workers 6
+python -m modern.train_eval --workers 3
+python translate.py 0 --pipeline modern   # webcam</code></pre>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="More research">
+  <a href="../pet-action-recognition/"><small>← Previous</small><b>Recognising what a pet is doing</b></a>
+  <a href="../slashdot-zoo-signs/"><small>Next →</small><b>Friend or foe in a social network</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Let's build something you can measure.</h2>
+    <p>Open to remote and international roles and projects: SAP BTP architecture, AI agents for SAP and other ERPs, and evals for LLM features.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer"><div class="wrap"><span>© 2026 Ruth Keglevich</span><span>SAP and other SAP products are trademarks of SAP SE. This site is independent and not affiliated with SAP.</span></div></div>
+</footer>
+</body>
+</html>

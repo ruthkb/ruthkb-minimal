@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De que movimento artístico é esta pintura? · Ruth Keglevich</title>
+<meta name="description" content="Meu classificador de movimentos artísticos e a visualização de cores de 2015, reconstruídos a partir dos relatórios com imagens de licença livre e comparados com o SigLIP 2 na mesma divisão.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/pt/research/art-movement-recognition/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/research/art-movement-recognition/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/research/art-movement-recognition/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/research/art-movement-recognition/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/pt/research/art-movement-recognition/">
+<meta property="og:title" content="De que movimento artístico é esta pintura?">
+<meta property="og:description" content="Meu classificador de movimentos artísticos e a visualização de cores de 2015, reconstruídos a partir dos relatórios com imagens de licença livre e comparados com o SigLIP 2 na mesma divisão.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/pt/art-movement-recognition.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="De que movimento artístico é esta pintura? (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/min.css">
+<script defer src="../../../assets/site.js"></script>
+<script defer src="../../../assets/menu.js"></script>
+<script defer src="../../../assets/thread-data.js"></script>
+<script defer src="../../../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="../../research/" aria-current="true">Pesquisa</a></li>
+        <li><a href="../../work/">Trabalho</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../../research/art-movement-recognition/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../../research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Pesquisa</a>
+    <h1 id="title">De que movimento artístico é esta pintura?</h1>
+    <p class="sub">Em 2015 duas disciplinas da UFMG compartilharam um dataset de 38.833 pinturas. Uma as classificava em 25 movimentos artísticos; a outra mostrava como a cor muda ao longo da história da arte. O código e as imagens se perderam. Reconstruí o método a partir dos relatórios, rodei-o em imagens novas de licença livre e coloquei um modelo moderno de imagem e texto ao lado dele, na mesma divisão.</p>
+    <dl class="facts">
+      <div><dt>Disciplinas</dt><dd>Aprendizado de Máquina · Visualização de Dados, UFMG 2015</dd></div>
+      <div><dt>Antes</dt><dd>Descritores BIC + Unser, conjunto de SVMs, D3</dd></div>
+      <div><dt>Agora</dt><dd>Método de 2015 reconstruído em Python, SigLIP 2</dd></div>
+      <div><dt>Relatório</dt><dd><a href="https://drive.google.com/file/d/1OWjLIiJRwavm9N4HhKyTUiYwAw59hdgQ/view">Relatório de visualização de dados</a> (em português, 3 páginas)</dd></div>
+      <div><dt>Código</dt><dd><a href="https://github.com/ruthkb/art-movement-recognition">ruthkb/art-movement-recognition</a></dd></div>
+    </dl>
+    <figure class="hero-figure">
+      <div class="frame white"><iframe src="colour/streamgraph-2015/index.html" title="Streamgraph interativo: a cor ao longo da história da arte, dados de 2015" height="820" data-autoheight></iframe></div>
+      <figcaption>O streamgraph de 2015, rodando de novo com os dados originais: a fração de obras por cor em 29 movimentos. Passe o mouse sobre uma faixa para ver a fração e uma obra de exemplo; clique para isolar uma cor. <a href="colour/streamgraph-2015/index.html">Abrir em tela cheia</a>, ou ver <a href="colour/compare.html">2015 e 2026 lado a lado</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="summary" aria-label="Resumo">
+  <div class="wrap summary-grid">
+    <div>
+      <p class="lead">Histogramas de cor e textura, um conjunto de SVMs e uma votação chegaram a 66,4% em 25 movimentos em 2015. Reconstruído e rodado em 16.894 imagens de licença livre de 18 movimentos, o mesmo método chega a 37,4%. Um linear probe sobre os embeddings de imagem do SigLIP 2, treinado com as mesmas 160 imagens por movimento, chega a 76,0%.</p>
+    </div>
+    <div>
+      <div class="tn three">
+        <div class="side then"><span class="label">2015 · como relatado</span><b>66,4%</b><small>25 movimentos, imagens perdidas, não reexecutado</small></div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="side now"><span class="label">2026 · método de 2015, reconstruído</span><b>37,4%</b><small>18 movimentos, imagens novas, mesma votação</small></div>
+        <div class="sep" aria-hidden="true"></div>
+        <div class="side now modern"><span class="label">2026 · SigLIP 2 + linear probe</span><b>78,9%</b><small>os mesmos 18 movimentos e 720 imagens de validação</small></div>
+      </div>
+      <p class="note">São dois testes diferentes. 66,4% é o relatório de 2015: 25 movimentos, outras imagens, uma divisão desconhecida e, possivelmente, imagens de validação usadas no ajuste. 37,4% e 78,9% compartilham um mesmo teste, então podem ser comparados diretamente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="then-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="then-title"><span class="yr then">2015 · o método original</span>Cor, textura e uma votação</h2>
+      <ul>
+        <li><b>BIC</b> (cor): 64 cores, cada pixel contado como borda ou interior. 128 valores.</li>
+        <li><b>Unser</b> (textura): 8 estatísticas de histogramas de soma e diferença em 4 direções. 32 valores.</li>
+        <li><b>SVMs com kernel RBF</b>: cinco treinados com BIC em subconjuntos (bagging) de 160 imagens por movimento, um com Unser e um com BIC e Unser juntos (<code>D_mix</code>).</li>
+        <li><b>Votação V2</b>: maioria dos cinco modelos BIC; quando o vencedor tem dois votos ou menos, o <code>D_mix</code> decide.</li>
+      </ul>
+      <p>Melhores movimentos: Pré-história, Barroco, Realismo, De Stijl, Pop art, Op art. Piores: Pós-impressionismo, Futurismo, Dadaísmo, Surrealismo, que se diferenciam mais por significado, época ou região do que por cor e pincelada.</p>
+      <p>Reconstruir a votação revelou um detalhe: com cinco votantes, qualquer empate já significa que o vencedor tem dois votos ou menos, então o desempate da V2 pelo menor erro nunca decide nada. O <code>D_mix</code> sempre assume antes.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Acurácia em 25 movimentos, como relatada em 2015</p>
+      <p class="chart-sub">1.000 imagens de validação, 40 por movimento; o acaso é 4%</p>
+      <table class="bars">
+        <thead><tr><th scope="col">Configuração</th><th scope="col">Acurácia</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">Só Unser<small>textura</small></th><td><div class="bar"><i style="--v:24.4"></i><span>24,4%</span></div></td></tr>
+          <tr class="then"><th scope="row">Só BIC<small>cor</small></th><td><div class="bar"><i style="--v:39.6"></i><span>39,6%</span></div></td></tr>
+          <tr class="then"><th scope="row">V1, voto da maioria</th><td><div class="bar"><i style="--v:44.4"></i><span>44,4%</span></div></td></tr>
+          <tr class="then best"><th scope="row">V2, votação com D_mix de reserva</th><td><div class="bar"><i style="--v:66.4"></i><span>66,4%</span></div></td></tr>
+          <tr class="base"><th scope="row">Acaso</th><td><div class="bar"><i style="--v:4"></i><span>4%</span></div></td></tr>
+        </tbody>
+      </table>
+      <figcaption class="note">Em dois movimentos bem diferentes, com 200 imagens cada, só o BIC chegou a 98%.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="data-title">
+  <div class="wrap">
+    <div class="block-grid">
+      <div class="text">
+        <h2 id="data-title"><span class="yr then">2015 · os dados</span>29 movimentos, 183 artistas</h2>
+        <p>As imagens vieram da Web Gallery of Art, do The Metropolitan Museum of Art e da National Gallery of Art, além de buscas de imagens de artistas específicos, limpas à mão. Pré-história e Antiguidade não têm movimentos, então as imagens delas são agrupadas por lugar ou cultura.</p>
+        <p>A visualização usou os 29 movimentos. A classificação deixou de fora quatro que tiveram resultados ruins demais e usou 25.043 imagens.</p>
+      </div>
+      <div class="text">
+        <h2 class="visually-hidden">A visualização de 2015</h2>
+        <p>Para a disciplina de visualização, cada imagem recebeu uma cor dominante, uma cor média, uma luminância e um matiz. Cerca de 9.000 cores médias distintas foram encaixadas numa paleta de 512 cores, e um streamgraph em D3 mostrava a fração de obras de cada cor ao longo dos movimentos, em ordem histórica. O gráfico de dispersão mais abaixo posicionava cada imagem pela sua luminância e pelo seu vermelho.</p>
+      </div>
+    </div>
+    <figure class="chart block-full">
+      <p class="chart-title">Imagens por movimento, em ordem histórica</p>
+      <p class="chart-sub">Da planilha de 2015 de artistas por movimento. Cinza: não usado na classificação.</p>
+      <ol class="cols" style="--n:29;--scale:2700" aria-label="Imagens por movimento">
+          <li style="--v:937;--i:0" title="Pré-história: 937 imagens"><i></i><span class="visually-hidden">Pré-história: 937 imagens</span></li>
+          <li style="--v:779;--i:1" title="Antiguidade: 779 imagens"><i></i><span class="visually-hidden">Antiguidade: 779 imagens</span></li>
+          <li style="--v:954;--i:2" title="Gótico: 954 imagens"><i></i><span class="visually-hidden">Gótico: 954 imagens</span></li>
+          <li style="--v:1384;--i:3" title="Renascimento: 1.384 imagens"><i></i><span class="visually-hidden">Renascimento: 1.384 imagens</span></li>
+          <li class="dropped" style="--v:462;--i:4" title="Chinês moderno: 462 imagens (não usado na classificação)"><i></i><span class="visually-hidden">Chinês moderno: 462 imagens, não usado na classificação</span></li>
+          <li style="--v:854;--i:5" title="Maneirismo: 854 imagens"><i></i><span class="visually-hidden">Maneirismo: 854 imagens</span></li>
+          <li style="--v:1791;--i:6" title="Barroco: 1.791 imagens"><i></i><span class="visually-hidden">Barroco: 1.791 imagens</span></li>
+          <li style="--v:1076;--i:7" title="Rococó: 1.076 imagens"><i></i><span class="visually-hidden">Rococó: 1.076 imagens</span></li>
+          <li class="dropped" style="--v:354;--i:8" title="Neoclassicismo: 354 imagens (não usado na classificação)"><i></i><span class="visually-hidden">Neoclassicismo: 354 imagens, não usado na classificação</span></li>
+          <li style="--v:1135;--i:9" title="Romantismo: 1.135 imagens"><i></i><span class="visually-hidden">Romantismo: 1.135 imagens</span></li>
+          <li style="--v:856;--i:10" title="Realismo: 856 imagens"><i></i><span class="visually-hidden">Realismo: 856 imagens</span></li>
+          <li style="--v:2673;--i:11" title="Impressionismo: 2.673 imagens"><i></i><span class="visually-hidden">Impressionismo: 2.673 imagens</span></li>
+          <li class="dropped" style="--v:902;--i:12" title="Simbolismo: 902 imagens (não usado na classificação)"><i></i><span class="visually-hidden">Simbolismo: 902 imagens, não usado na classificação</span></li>
+          <li style="--v:1076;--i:13" title="Pós-impressionismo: 1.076 imagens"><i></i><span class="visually-hidden">Pós-impressionismo: 1.076 imagens</span></li>
+          <li style="--v:755;--i:14" title="Neoimpressionismo: 755 imagens"><i></i><span class="visually-hidden">Neoimpressionismo: 755 imagens</span></li>
+          <li class="dropped" style="--v:632;--i:15" title="Art Nouveau: 632 imagens (não usado na classificação)"><i></i><span class="visually-hidden">Art Nouveau: 632 imagens, não usado na classificação</span></li>
+          <li style="--v:505;--i:16" title="Vanguarda russa: 505 imagens"><i></i><span class="visually-hidden">Vanguarda russa: 505 imagens</span></li>
+          <li style="--v:946;--i:17" title="Fauvismo: 946 imagens"><i></i><span class="visually-hidden">Fauvismo: 946 imagens</span></li>
+          <li style="--v:1789;--i:18" title="Expressionismo: 1.789 imagens"><i></i><span class="visually-hidden">Expressionismo: 1.789 imagens</span></li>
+          <li style="--v:1060;--i:19" title="Cubismo: 1.060 imagens"><i></i><span class="visually-hidden">Cubismo: 1.060 imagens</span></li>
+          <li style="--v:465;--i:20" title="Futurismo: 465 imagens"><i></i><span class="visually-hidden">Futurismo: 465 imagens</span></li>
+          <li style="--v:277;--i:21" title="Dadaísmo: 277 imagens"><i></i><span class="visually-hidden">Dadaísmo: 277 imagens</span></li>
+          <li style="--v:232;--i:22" title="De Stijl: 232 imagens"><i></i><span class="visually-hidden">De Stijl: 232 imagens</span></li>
+          <li style="--v:1284;--i:23" title="Surrealismo: 1.284 imagens"><i></i><span class="visually-hidden">Surrealismo: 1.284 imagens</span></li>
+          <li style="--v:909;--i:24" title="Expressionismo abstrato: 909 imagens"><i></i><span class="visually-hidden">Expressionismo abstrato: 909 imagens</span></li>
+          <li style="--v:405;--i:25" title="Pop art: 405 imagens"><i></i><span class="visually-hidden">Pop art: 405 imagens</span></li>
+          <li style="--v:1029;--i:26" title="Op art: 1.029 imagens"><i></i><span class="visually-hidden">Op art: 1.029 imagens</span></li>
+          <li style="--v:1309;--i:27" title="Grafite: 1.309 imagens"><i></i><span class="visually-hidden">Grafite: 1.309 imagens</span></li>
+          <li style="--v:667;--i:28" title="Hiper-realismo: 667 imagens"><i></i><span class="visually-hidden">Hiper-realismo: 667 imagens</span></li>
+      </ol>
+      <ol class="cols-labels" style="--n:29" aria-hidden="true">
+          <li>Pré-história</li>
+          <li>Antiguidade</li>
+          <li>Gótico</li>
+          <li>Renascimento</li>
+          <li>Chinês moderno</li>
+          <li>Maneirismo</li>
+          <li>Barroco</li>
+          <li>Rococó</li>
+          <li>Neoclassicismo</li>
+          <li>Romantismo</li>
+          <li>Realismo</li>
+          <li>Impressionismo</li>
+          <li>Simbolismo</li>
+          <li>Pós-impressionismo</li>
+          <li>Neoimpressionismo</li>
+          <li>Art Nouveau</li>
+          <li>Vanguarda russa</li>
+          <li>Fauvismo</li>
+          <li>Expressionismo</li>
+          <li>Cubismo</li>
+          <li>Futurismo</li>
+          <li>Dadaísmo</li>
+          <li>De Stijl</li>
+          <li>Surrealismo</li>
+          <li>Expressionismo abstrato</li>
+          <li>Pop art</li>
+          <li>Op art</li>
+          <li>Grafite</li>
+          <li>Hiper-realismo</li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="colour-title">
+  <div class="wrap">
+    <div class="block-grid">
+      <div class="text">
+        <h2 id="colour-title"><span class="yr then">2015 · a visualização</span>A cor ao longo da história da arte</h2>
+        <p>A página do streamgraph e os dados dela sobreviveram. Ela foi portada do D3 v2 para SVG puro e desenha os dados de 2015 sem alteração: 133 cores da paleta em 29 movimentos. As três coisas que ainda faltavam em junho de 2015 foram concluídas: a dica segue o mouse, mostra uma obra de exemplo para cada cor, e o eixo nomeia os movimentos. Ela roda no topo desta página.</p>
+        <p>As imagens de 2015 se perderam, então as obras de exemplo vêm da reconstrução de 2026, e a dica avisa isso.</p>
+      </div>
+      <div class="text">
+        <p>A reconstrução desenha o mesmo gráfico a partir de 16.894 imagens de licença livre de 18 movimentos. Os movimentos do século XX ainda protegidos por direitos autorais ficaram de fora. Lado a lado, algumas cores contam a mesma história nos dois anos: o quase preto é 8,8% das obras barrocas em 2015 e 8,9% em 2026.</p>
+        <p class="links">
+          <a class="btn ghost" href="colour/compare.html">2015 e 2026 lado a lado <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="colour/">A recriação de 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </p>
+      </div>
+    </div>
+    <figure class="fig scatter">
+      <div class="frame white"><picture><source srcset="../../../assets/img/art/scatter-2015.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/art/scatter-2015.webp" width="1800" height="870" alt="Gráfico de dispersão com milhares de miniaturas de pinturas, luminância no eixo x e vermelho no eixo y: marrons escuros embaixo à esquerda, vermelhos acima, azuis abaixo, amarelos claros em cima à direita"></picture></div>
+      <figcaption>O gráfico de dispersão de 2015: cada imagem como uma miniatura de 10 × 10, luminância contra vermelho. Era pesado demais para o navegador e para o site da disciplina, então só esta captura de tela chegou a ser publicada.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="res-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="res-title"><span class="yr now">2026 · mesmas imagens, mesma divisão</span>O método de 2015 ao lado do SigLIP 2</h2>
+      <p>As imagens de 2015 se perderam, então a reconstrução usa os mesmos artistas a partir de fontes de licença livre: o Wikimedia Commons, via Wikidata, e o acervo de acesso aberto do The Met para a Antiguidade. Cada artista fica limitado à quantidade de imagens que tinha em 2015. Sete movimentos ficam de fora porque as obras ainda são protegidas por direitos autorais: Surrealismo, Expressionismo abstrato, Dadaísmo, Pop art, Op art, Hiper-realismo e Futurismo.</p>
+      <p>Isso deixa 16.894 imagens em 18 movimentos, divididas como em 2015: 40 imagens de validação aleatórias por movimento e o resto para treino. Todos os métodos usam exatamente essa divisão.</p>
+      <p>A ordem de 2015 se mantém. Cor vence textura, e a votação de cinco modelos BIC acrescenta cerca de 4 pontos, como em 2015 (de 39,6% para 44,4% na época, de 33,9% para 37,8% agora). O salto da V2 não se repete: a V2 empata com a V1. Dois terços das imagens já são decididos por uma maioria de 3 em 5, e o D_mix de reserva é fraco, porque em BIC + Unser os valores de textura dominam a distância.</p>
+      <p>O teste de 2015 não pode ser repetido, então isso não mostra que os 66,4% estavam errados. Mostra que o método, como descrito, não produz esse salto nestes dados.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Acurácia em 18 movimentos, tudo rodado em 2026</p>
+      <p class="chart-sub">720 imagens de validação, 40 por movimento; o acaso é 5,6%</p>
+      <table class="bars">
+        <thead><tr><th scope="col">Método</th><th scope="col">Acurácia</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">SVM com Unser<small>método de 2015, textura</small></th><td><div class="bar"><i style="--v:19.3"></i><span>19,3%</span></div></td></tr>
+          <tr class="then"><th scope="row">SVM D_mix<small>método de 2015, BIC + Unser</small></th><td><div class="bar"><i style="--v:26.4"></i><span>26,4%</span></div></td></tr>
+          <tr class="then"><th scope="row">Um SVM com BIC<small>método de 2015, média de D1–D5</small></th><td><div class="bar"><i style="--v:33.9"></i><span>33,9%</span></div></td></tr>
+          <tr class="then"><th scope="row">V1, voto da maioria<small>método de 2015</small></th><td><div class="bar"><i style="--v:37.8"></i><span>37,8%</span></div></td></tr>
+          <tr class="then best"><th scope="row">V2, votação com D_mix de reserva<small>método de 2015</small></th><td><div class="bar"><i style="--v:37.4"></i><span>37,4%</span></div></td></tr>
+          <tr class="now"><th scope="row">SigLIP 2, zero-shot<small>sem treino, 3 prompts de texto por movimento</small></th><td><div class="bar"><i style="--v:38.6"></i><span>38,6%</span></div></td></tr>
+          <tr class="now"><th scope="row">SigLIP 2 + linear probe<small>160 imagens por movimento, como em 2015</small></th><td><div class="bar"><i style="--v:76.0"></i><span>76,0%</span></div></td></tr>
+          <tr class="now best"><th scope="row">SigLIP 2 + linear probe<small>todas as 16.174 imagens de treino</small></th><td><div class="bar"><i style="--v:78.9"></i><span>78,9%</span></div></td></tr>
+          <tr class="base"><th scope="row">Acaso</th><td><div class="bar"><i style="--v:5.6"></i><span>5,6%</span></div></td></tr>
+        </tbody>
+      </table>
+      <figcaption class="note">Com 720 imagens de validação, a margem de 95% é de cerca de ±3,6 pontos perto de 40% e ±3,0 perto de 78%. Em dois movimentos, Barroco contra Impressionismo com 200 imagens cada, o BIC chega a 75,5% e o Unser a 64,8%; o relatório de 2015 dava 98% e 71% num par que ele não nomeia.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="modern-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="modern-title"><span class="yr now">2026 · o lado moderno</span>As features eram a parte difícil</h2>
+      <p>O SigLIP 2 sem treino nenhum, com três prompts de texto por movimento, empata com o pipeline inteiro de 2015, com 38,6%. Ele reconhece o que as palavras descrevem bem: Pré-história, Antiguidade, Grafite e Renascimento ficam entre 70% e 83%. Ele falha onde movimentos vizinhos se parecem. Responde “Impressionismo” uma vez em 720 imagens e “Pós-impressionismo” 162 vezes.</p>
+      <p>Treinado com as mesmas 160 imagens por movimento que os SVMs de 2015 viram, um modelo linear sobre os embeddings do SigLIP 2 chega a 76,0%, o dobro do método de 2015 na mesma divisão. Todas as 16.174 imagens de treino acrescentam só mais 3 pontos. Em 2015 os descritores precisavam ser projetados; em 2026 eles vêm prontos.</p>
+      <p>O De Stijl fica em 42,5% porque os rótulos vêm dos artistas, não das obras. As primeiras paisagens de Mondrian e de van Doesburg contam como De Stijl. Das 23 obras De Stijl que o melhor modelo errou, 22 são pinturas figurativas do tipo que os dois faziam antes de 1917.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Acurácia por movimento, %</p>
+      <p class="chart-sub">40 imagens de validação cada</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Movimento</th><th class="num" scope="col">Método de 2015, V2</th><th class="num" scope="col">SigLIP 2 zero-shot</th><th class="num" scope="col">SigLIP 2 probe</th></tr></thead>
+          <tbody>
+            <tr><td>Pré-história</td><td class="num">55,0</td><td class="num">80,0</td><td class="num">87,5</td></tr>
+            <tr><td>Antiguidade</td><td class="num">60,0</td><td class="num">82,5</td><td class="num">100,0</td></tr>
+            <tr><td>Gótico</td><td class="num">32,5</td><td class="num">7,5</td><td class="num">80,0</td></tr>
+            <tr><td>Renascimento</td><td class="num">27,5</td><td class="num">70,0</td><td class="num">75,0</td></tr>
+            <tr><td>Maneirismo</td><td class="num">40,0</td><td class="num">30,0</td><td class="num">70,0</td></tr>
+            <tr><td>Barroco</td><td class="num">27,5</td><td class="num">30,0</td><td class="num">97,5</td></tr>
+            <tr><td>Rococó</td><td class="num">37,5</td><td class="num">20,0</td><td class="num">77,5</td></tr>
+            <tr><td>Romantismo</td><td class="num">22,5</td><td class="num">57,5</td><td class="num">92,5</td></tr>
+            <tr><td>Realismo</td><td class="num">32,5</td><td class="num">7,5</td><td class="num">82,5</td></tr>
+            <tr><td>Impressionismo</td><td class="num">17,5</td><td class="num">0,0</td><td class="num">87,5</td></tr>
+            <tr><td>Pós-impressionismo</td><td class="num">25,0</td><td class="num">72,5</td><td class="num">75,0</td></tr>
+            <tr><td>Neoimpressionismo</td><td class="num">55,0</td><td class="num">5,0</td><td class="num">77,5</td></tr>
+            <tr><td>Vanguarda russa</td><td class="num">47,5</td><td class="num">22,5</td><td class="num">52,5</td></tr>
+            <tr><td>Fauvismo</td><td class="num">35,0</td><td class="num">15,0</td><td class="num">65,0</td></tr>
+            <tr><td>Expressionismo</td><td class="num">25,0</td><td class="num">25,0</td><td class="num">82,5</td></tr>
+            <tr><td>Cubismo</td><td class="num">45,0</td><td class="num">65,0</td><td class="num">80,0</td></tr>
+            <tr><td>De Stijl</td><td class="num">42,5</td><td class="num">22,5</td><td class="num">42,5</td></tr>
+            <tr><td>Grafite</td><td class="num">45,0</td><td class="num">82,5</td><td class="num">95,0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption class="note">Por imagem, as features de 2015 levaram 392 ms e o embedding do SigLIP 2 levou 1,1 s numa CPU de notebook com pouca memória: um limite superior, não um benchmark.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-title">
+  <div class="wrap">
+    <h2 id="run-title" class="read">Rode você mesmo</h2>
+    <div class="block-grid">
+      <div class="text">
+        <p>Python 3.11 em CPU; não precisa de GPU nem de API key. O repositório lista cada imagem com autor, licença e página de origem, mas não armazena nenhuma: as miniaturas, cerca de 1,5 GB, são baixadas do Wikimedia Commons e do The Met. O SigLIP 2, outros 1,5 GB, é baixado do Hugging Face no primeiro uso. O <a href="https://github.com/ruthkb/art-movement-recognition/blob/main/METHOD.md">METHOD.md</a> diz de onde vem cada detalhe do método de 2015 e quais precisaram ser presumidos.</p>
+        <p><a class="btn ghost" href="https://github.com/ruthkb/art-movement-recognition">Abrir o repositório</a></p>
+      </div>
+      <pre class="code"><code>pip install -r requirements.txt
+python -I scripts/fetch_images.py --workers 2
+python -I scripts/extract_features.py
+python -I original/train_eval.py
+python -I modern/embed.py    # needs PyTorch + transformers
+python -I modern/probe.py
+python -I scripts/compare.py # writes results/COMPARISON.md</code></pre>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="Mais pesquisas">
+  <a href="../slashdot-zoo-signs/"><small>← Anterior</small><b>Amigo ou inimigo numa rede social</b></a>
+  <a href="../../research/"><small>Voltar →</small><b>Todas as pesquisas</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Vamos construir algo que dê para medir.</h2>
+    <p>Aberta a vagas e projetos remotos e internacionais: arquitetura SAP BTP, agentes de IA para SAP e outros ERPs, e avaliação (evals) de funcionalidades com LLM.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ruth Keglevich</span>
+      <span>SAP e outros produtos SAP são marcas registradas da SAP SE. Este site é independente e não tem vínculo com a SAP.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

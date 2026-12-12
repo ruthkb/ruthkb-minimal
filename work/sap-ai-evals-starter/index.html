@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sap-ai-evals-starter: evals for AI on SAP documents · Ruth Keglevich</title>
+<meta name="description" content="A starter kit for evaluating AI that fills SAP document fields: golden set, metrics as code, offline CI mode, spending limit and regression baselines.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/work/sap-ai-evals-starter/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/work/sap-ai-evals-starter/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/work/sap-ai-evals-starter/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/work/sap-ai-evals-starter/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/work/sap-ai-evals-starter/">
+<meta property="og:title" content="sap-ai-evals-starter: evals for AI on SAP documents">
+<meta property="og:description" content="A starter kit for evaluating AI that fills SAP document fields: golden set, metrics as code, offline CI mode, spending limit and regression baselines.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/sap-ai-evals-starter.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Evals for AI that fills SAP document fields (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/min.css">
+<script defer src="../../assets/site.js"></script>
+<script defer src="../../assets/menu.js"></script>
+<script defer src="../../assets/thread-data.js"></script>
+<script defer src="../../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../research/">Research</a></li>
+        <li><a href="../../work/" aria-current="true">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../pt/work/sap-ai-evals-starter/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../../work/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Work</a>
+    <h1 id="title">Evals for AI that fills SAP document fields</h1>
+    <p class="sub">Your SAP AI agent is in production. How do you know it still works? A starter kit for testing AI that turns free text, such as a technician's note, into an SAP document: a golden set, metrics written as code, an offline mode for CI and a baseline that fails the build when a metric gets worse.</p>
+    <dl class="facts">
+      <div><dt>Scenario</dt><dd>Maintenance notifications at a fictional water-treatment plant</dd></div>
+      <div><dt>Providers</dt><dd>SAP AI Core (Generative AI Hub), any OpenAI-compatible API</dd></div>
+      <div><dt>Dependencies</dt><dd>None: Node.js 20.12+</dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/ruthkb/sap-ai-evals-starter">ruthkb/sap-ai-evals-starter</a></dd></div>
+    </dl>
+    <figure class="hero-figure">
+      <div class="specimen">
+        <div class="block-grid">
+          <div>
+            <p class="label">Case to review · MN-011 · dictation</p>
+            <p class="quote">sand filter to is clogged again head loss way over the limit and backwash is not clearing it the other filter is taking the load</p>
+            <table>
+              <thead><tr><th scope="col">Field</th><th scope="col">Expected</th><th scope="col">Predicted</th></tr></thead>
+              <tbody><tr><td>equipment</td><td class="ok">EQ-10008</td><td class="miss">(empty)</td></tr></tbody>
+            </table>
+            <p>model mention “sand filter” → candidates: EQ-10007 (0.545), EQ-10008 (0.545), EQ-10009 (0.273)</p>
+          </div>
+          <div>
+            <p class="label">Baseline check: PASSED</p>
+            <table>
+              <thead><tr><th scope="col">Metric</th><th scope="col">Current</th><th scope="col">Tolerance</th></tr></thead>
+              <tbody>
+                <tr><td>field_accuracy</td><td>95.3%</td><td class="ok">drop ≤ 2.0 pts ✓</td></tr>
+                <tr><td>record_accuracy</td><td>80.0%</td><td class="ok">drop ≤ 5.0 pts ✓</td></tr>
+                <tr><td>out_of_list_rate</td><td>0.0%</td><td class="ok">≤ 0.0% ✓</td></tr>
+                <tr><td>invented_value_rate</td><td>13.3%</td><td class="ok">rise ≤ 3.0 pts ✓</td></tr>
+                <tr><td>equipment.top1</td><td>92.3%</td><td class="ok">drop ≤ 4.0 pts ✓</td></tr>
+                <tr><td>cost_usd.per_case</td><td>$0.000121</td><td class="ok">rise ≤ 25% ✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <figcaption>Excerpts from the report <code class="bare">npm run eval</code> writes. These numbers come from a <b>synthetic</b> recording: hand-written responses that simulate a small model. They show what the report looks like and say nothing about any real model.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="summary" aria-label="Summary">
+  <div class="wrap summary-grid">
+    <div>
+      <p class="lead">The model returns codes plus the words that identify the equipment and the location. Plain code turns those words into master-data candidates. Keeping the two apart shows whether a failure comes from the model or from your own code, and a lot of them come from your own code.</p>
+    </div>
+    <div class="table-wrap flush">
+      <table class="data">
+        <thead><tr><th scope="col">Metric (all code, no LLM judge)</th><th scope="col">What it tells you</th></tr></thead>
+        <tbody>
+          <tr><td>Field and record accuracy</td><td>How often each field, and the whole document, is right</td></tr>
+          <tr><td>Codes outside the value list</td><td>Target zero; the raw rate shows how often the guard stepped in</td></tr>
+          <tr><td>Invented / missed values</td><td>Filled without basis in the text, or left empty when it had one</td></tr>
+          <tr><td>Master data top-1 / top-5</td><td>Whether the right equipment is first, or among the first five</td></tr>
+          <tr><td>Latency, tokens, cost per case</td><td>What a run costs at ERP volumes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="how-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="how-title">Let the model read, let code decide</h2>
+      <p>The golden set has 30 synthetic cases, grouped by what makes them hard: clean text, dictation errors, shop-floor slang, partly named equipment, Portuguese, Spanish and German, missing information, and texts that mention two items.</p>
+      <p><code>null</code> in an expected value means the field must stay empty. The loader checks every expected value against the value lists and master data, so the golden set cannot drift from them.</p>
+    </div>
+    <figure class="fig">
+      <div class="specimen">
+        <ol class="flow">
+          <li><div><b>Technician text</b><span>“pump 101 leaking at the seal again. Not the standby one, the duty pump.”</span></div></li>
+          <li><div><b>LLM, prompt + JSON schema</b><span>codes, plus mentions of equipment and location</span></div></li>
+          <li><div><b>Value-list guard</b><span>unknown codes are rejected</span></div></li>
+          <li><div><b>Master-data matcher</b><span>mention → ranked candidates; P-101 must not match P-101A</span></div></li>
+          <li class="done"><div><b>Final record → metrics → baseline</b><span>exit code 1 when a metric gets worse than its tolerance</span></div></li>
+        </ol>
+      </div>
+      <figcaption>The pipeline in the starter kit. Everything after the model is deterministic and unit-tested.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="groups-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="groups-title"><span class="yr then">Synthetic sample run</span>Where the easy cases stop</h2>
+      <p>The report breaks results down by case group, which is where the useful signal is: a model can look excellent overall and still fail every ambiguous note.</p>
+      <p>Record your own run with <code>--record</code> to get real numbers, then make it the baseline.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Record accuracy by case group</p>
+      <p class="chart-sub">Synthetic recording “sample”, 30 cases: illustrates the report, not a model</p>
+      <table class="bars">
+        <thead><tr><th scope="col">Group (cases)</th><th scope="col">All fields right</th></tr></thead>
+        <tbody>
+          <tr class="now"><th scope="row">clean (8)</th><td><div class="bar"><i style="--v:100"></i><span>100%</span></div></td></tr>
+          <tr class="now"><th scope="row">partial equipment (4)</th><td><div class="bar"><i style="--v:100"></i><span>100%</span></div></td></tr>
+          <tr class="now"><th scope="row">dictation (4)</th><td><div class="bar"><i style="--v:75"></i><span>75%</span></div></td></tr>
+          <tr class="now"><th scope="row">slang (4)</th><td><div class="bar"><i style="--v:75"></i><span>75%</span></div></td></tr>
+          <tr class="now"><th scope="row">other language (4)</th><td><div class="bar"><i style="--v:75"></i><span>75%</span></div></td></tr>
+          <tr class="now"><th scope="row">missing info (4)</th><td><div class="bar"><i style="--v:50"></i><span>50%</span></div></td></tr>
+          <tr class="now"><th scope="row">ambiguous (2)</th><td><div class="bar"><i style="--v:50"></i><span>50%</span></div></td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="live-title">
+  <div class="wrap">
+    <h2 id="live-title" class="read">Offline in CI, live with a spending limit</h2>
+    <ul class="caveats">
+      <li><b>Offline by default</b><p><code>npm run eval</code> replays recorded responses: no network, no cost, safe for every pull request.</p></li>
+      <li><b>Estimate first</b><p>See the cost of a live run before any call is made. Prices live in one file you edit.</p></li>
+      <li><b>Hard spending limit</b><p>A live run refuses to start above the limit, asks for confirmation, and stops when real spend would pass it.</p></li>
+      <li><b>Not covered</b><p>Production observability with OpenTelemetry and SAP Cloud ALM, and LLM-as-a-judge metrics.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-title">
+  <div class="wrap">
+    <h2 id="run-title" class="read">Run it yourself</h2>
+    <div class="block-grid">
+      <div class="text">
+        <p>No dependencies, nothing to install. Swap the scenario for your own document (a ticket, a sales order) by following <code>docs/adapting.md</code>.</p>
+        <p><a class="btn ghost" href="https://github.com/ruthkb/sap-ai-evals-starter">Open the repository</a></p>
+      </div>
+      <pre class="code"><code>npm test        # offline
+npm run eval    # replay, write reports/latest.md, check the baseline
+npm run eval:live -- --provider sap-ai-core \
+  --model gpt-4o-mini --max-cost 0.50 --record my-run</code></pre>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="More work">
+  <a href="../mcp-sap-odata/"><small>← Previous</small><b>An MCP server for SAP OData</b></a>
+  <a href="../sap-notes-api/"><small>Next →</small><b>SAP Notes as a REST API</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Let's build something you can measure.</h2>
+    <p>Open to remote and international roles and projects: SAP BTP architecture, AI agents for SAP and other ERPs, and evals for LLM features.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer"><div class="wrap"><span>© 2026 Ruth Keglevich</span><span>SAP and other SAP products are trademarks of SAP SE. This site is independent and not affiliated with SAP.</span></div></div>
+</footer>
+</body>
+</html>

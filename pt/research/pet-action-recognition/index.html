@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconhecendo o que um pet está fazendo · Ruth Keglevich</title>
+<meta name="description" content="Meu artigo de visão computacional de 2013, reconstruído em 2026: blocos espaço-temporais e casamento SURF ao lado do SigLIP 2 e do X-CLIP, nos mesmos clipes.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/pt/research/pet-action-recognition/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/research/pet-action-recognition/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/research/pet-action-recognition/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/research/pet-action-recognition/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/pt/research/pet-action-recognition/">
+<meta property="og:title" content="Reconhecendo o que um pet está fazendo">
+<meta property="og:description" content="Meu artigo de visão computacional de 2013, reconstruído em 2026: blocos espaço-temporais e casamento SURF ao lado do SigLIP 2 e do X-CLIP, nos mesmos clipes.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/pt/pet-action-recognition.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reconhecendo o que um pet está fazendo (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/min.css">
+<script defer src="../../../assets/site.js"></script>
+<script defer src="../../../assets/menu.js"></script>
+<script defer src="../../../assets/thread-data.js"></script>
+<script defer src="../../../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="../../research/" aria-current="true">Pesquisa</a></li>
+        <li><a href="../../work/">Trabalho</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../../research/pet-action-recognition/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../../research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Pesquisa</a>
+    <h1 id="title">Reconhecendo o que um pet está fazendo</h1>
+    <p class="sub">Em 2013 eu ensinei um computador a perceber quando meu gato estava enterrando na caixa de areia, usando “blocos espaço-temporais” de um segundo. O código se perdeu e depois foi encontrado anexado a um e-mail antigo. Aqui ele roda de novo, ao lado de modelos de visão e linguagem de 2026, nos mesmos clipes.</p>
+    <dl class="facts">
+      <div><dt>Publicado</dt><dd>WVC 2013, DCC/UFMG, com William R. Schwartz</dd></div>
+      <div><dt>Antes</dt><dd>C++, OpenCV 2.4, SURF + FLANN</dd></div>
+      <div><dt>Agora</dt><dd>SigLIP 2, X-CLIP, Python, só CPU</dd></div>
+      <div><dt>Artigo</dt><dd><a href="https://homepages.dcc.ufmg.br/~william/papers/paper_2013_WVC_action.pdf">Ler o PDF</a> (em português, 6 páginas)</dd></div>
+      <div><dt>Código</dt><dd><a href="https://github.com/ruthkb/pet-action-recognition">ruthkb/pet-action-recognition</a></dd></div>
+    </dl>
+    <figure class="hero-figure">
+      <div class="frame"><picture><source srcset="../../../assets/img/pets/plate.avif" type="image/avif"><img fetchpriority="high" decoding="async" src="../../../assets/img/pets/plate.webp" width="1944" height="976" alt="Doze blocos espaço-temporais da galeria de 2013 em três linhas: o gato enterrando numa caixa de areia azul, sentado na caixa e andando perto dos potes de comida, cada um uma mistura de quadros com o movimento em transparência"></picture></div>
+      <figcaption>A galeria de 2013 que sobreviveu: enterrando (em cima), sentado na caixa (no meio), andando (embaixo). Cada quadro é um segundo de vídeo fundido numa só imagem. Imagens do meu próprio gato, publicadas junto com o código.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="summary" aria-label="Resumo">
+  <div class="wrap summary-grid">
+    <div>
+      <p class="lead">O método de 2013 transforma cada segundo de vídeo numa imagem e compara as imagens pelos seus pontos-chave. Rodado de novo em blocos que nunca viu, ele encontra a maior parte do enterrar, mas na maior parte reconhece o cômodo. Um modelo de imagem e texto de 2026 não precisa de nenhum vídeo de treino e se sai melhor, até a areia enganá-lo.</p>
+    </div>
+    <div>
+      <div class="tn">
+        <div class="side then"><span class="label">2013 · como publicado</span><b>92,3%</b><small>multiclasse 1s3f, avaliado nos vídeos de teste de 2013</small></div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="side now"><span class="label">2026 · nova execução, mesmos clipes</span><b>54% → 78%</b><small>enterrar vs. resto: porte de 2013 vs. SigLIP 2 zero-shot</small></div>
+      </div>
+      <p class="note">Os vídeos de teste de 2013 se perderam, então o número do artigo não pode ser conferido. A nova execução usa blocos separados da galeria de 2013: um teste diferente e mais difícil.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="then-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="then-title"><span class="yr then">2013 · o método original</span>Vídeo virando imagem</h2>
+      <p>Vídeo era difícil em 2013; imagens eram mais fáceis. Então cada segundo de vídeo vira uma imagem.</p>
+      <ol>
+        <li><b>Bloco espaço-temporal.</b> Pegue 2 ou 3 quadros de cada segundo e funda-os. O movimento deixa um rastro em transparência.</li>
+        <li><b>Compare blocos como fotos.</b> Pontos-chave SURF, casamento com FLANN e o teste de razão de Lowe. A similaridade é o número de bons casamentos.</li>
+        <li><b>Treine por eliminação.</b> Fique com os blocos de um vídeo de “enterrar” que casam com enterrar e nunca casam com um vídeo de “falso enterrar”.</li>
+        <li><b>Decida.</b> Ou com um limiar, ou, melhor, comparando com galerias de várias ações e escolhendo o melhor casamento.</li>
+      </ol>
+      <p>Recuperei o código sem alterações e o portei para o OpenCV 4 com um conjunto curto e listado de mudanças, compilado em Docker com SURF. O <a href="https://github.com/ruthkb/pet-action-recognition/blob/main/METHOD.md">METHOD.md</a> lista 13 pontos em que o código e o artigo diferem.</p>
+    </div>
+    <div class="fig-stack">
+      <figure class="fig">
+        <div class="frame black"><picture><source srcset="../../../assets/img/pets/block-walking.avif" type="image/avif"><img decoding="async" src="../../../assets/img/pets/block-walking.webp" width="720" height="480" alt="Um bloco espaço-temporal: o gato andando perto dos potes de comida, borrado num rastro" loading="lazy"></picture></div>
+        <figcaption><b>Um bloco, 1s3f:</b> um segundo, três quadros. O rastro é o movimento. O fundo é o mesmo em todos os blocos, e isso acabou fazendo diferença.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="clip landscape"><video src="../../../assets/video/pets/bgsub-2013.mp4" poster="../../../assets/img/pets/video/bgsub-2013.webp" width="720" height="480" muted loop playsinline preload="none" controls aria-label="Os 24 blocos de enterrar mantidos pela variante com subtração de fundo, em ordem: silhuetas brancas do gato sobre fundo preto"></video></div>
+        <figcaption><b>A variante 1s2f com subtração de fundo</b>, os 24 blocos de enterrar que ela manteve em 2013, em ordem. O código cria o modelo de fundo a cada bloco, então na prática é uma diferença entre quadros: só sobra o que mudou entre dois quadros. Níveis esticados para que os contornos finos continuem visíveis.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="marks plate" aria-labelledby="marks-title">
+  <div class="wrap">
+    <div class="steps-head">
+      <h2 id="marks-title"><span class="yr">2013 · o que o código marcou</span>Um rótulo verde em cada segundo que ele chama de enterrar</h2>
+      <p>Quando o código de 2013 decide que um bloco é enterrar, ele escreve <i>Acao ENTERRAR</i> no quadro, em verde, e o salva. O método de limiar também desenha uma caixa verde: o bloco da galeria que casou, projetado no quadro por uma homografia.</p>
+    </div>
+    <div class="marks-grid">
+      <div class="marks-col">
+        <h3>No artigo</h3>
+        <figure>
+          <picture><source srcset="../../../assets/img/pets/paper/fig3b-true-positives.avif" type="image/avif"><img decoding="async" loading="lazy" src="../../../assets/img/pets/paper/fig3b-true-positives.webp" width="485" height="493" alt="Seis quadros do artigo de 2013: o gato numa caixa de areia azul, cada um com uma caixa verde em volta da caixa de areia e o rótulo verde Acao ENTERRAR"></picture>
+          <figcaption><b>Fig. 3b, verdadeiros positivos.</b> O gato enterrando, encontrado e marcado.</figcaption>
+        </figure>
+        <figure>
+          <picture><source srcset="../../../assets/img/pets/paper/fig3a-false-positives.avif" type="image/avif"><img decoding="async" loading="lazy" src="../../../assets/img/pets/paper/fig3a-false-positives.webp" width="401" height="134" alt="Dois quadros do artigo de 2013: a caixa de areia vazia, mesmo assim marcada em verde com o rótulo Acao ENTERRAR"></picture>
+          <figcaption><b>Fig. 3a, falsos positivos.</b> Nenhum gato. O método de limiar disparou na caixa vazia em imagens do mesmo horário: luz e sombra bastaram. O método multiclasse corrigiu este caso.</figcaption>
+        </figure>
+        <p class="src">Figuras do <a href="https://homepages.dcc.ufmg.br/~william/papers/paper_2013_WVC_action.pdf">artigo do WVC 2013</a>, como publicadas.</p>
+      </div>
+      <div class="marks-col">
+        <h3>Na nova execução</h3>
+        <figure>
+          <div class="clip landscape"><video src="../../../assets/video/pets/replay-2013.mp4" poster="../../../assets/img/pets/video/replay-2013.webp" width="720" height="480" muted loop playsinline preload="none" controls aria-label="74 quadros salvos pelo código de 2013 em blocos separados, um por segundo, com a ação verdadeira e se o código acertou numa faixa embaixo"></video></div>
+          <figcaption><b>O código de 2013, portado para o OpenCV 4, no fold 1:</b> 74 blocos separados, um quadro salvo por segundo, em ordem, a três por segundo. O rótulo verde é escrito pelo código de 2013; esta versão multiclasse não desenha caixa. A faixa de baixo foi acrescentada aqui: a ação verdadeira e se a decisão acertou. Ele acerta 40 de 74. O enterrar é encontrado, mas o gato sentado na caixa também, e doze blocos de andar.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="now-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="now-title"><span class="yr now">2026 · o lado moderno</span>Modelos que já sabem o que é um gato</h2>
+      <p>A mesma tarefa, os mesmos blocos de um segundo, uma decisão por bloco:</p>
+      <ul>
+        <li><b>X-CLIP</b>, vídeo zero-shot: só prompts de texto.</li>
+        <li><b>SigLIP 2</b>, imagem zero-shot: cada bloco pontuado contra prompts de texto.</li>
+        <li><b>SigLIP 2 few-shot</b>: vizinhos mais próximos na galeria de 2013, cerca de 25 blocos por ação.</li>
+      </ul>
+      <p>O teste são 149 blocos que sobreviveram na galeria de 2013, divididos no tempo em dois folds: a primeira metade de cada ação é a galeria e a segunda metade é o teste, e depois o contrário.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Enterrar vs. resto, acurácia</p>
+      <p class="chart-sub">Clipes de replay, 149 blocos (50 enterrar, 45 sentado, 54 andando), 2 folds</p>
+      <table class="bars">
+        <thead><tr><th scope="col">Método</th><th scope="col">Acurácia</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">Porte de 2013, multiclasse 1s3f<small>dois vídeos editados por ação, depois treino</small></th><td><div class="bar"><i style="--v:54.4"></i><span>54,4%</span></div></td></tr>
+          <tr class="now"><th scope="row">X-CLIP, vídeo zero-shot<small>só prompts de texto</small></th><td><div class="bar"><i style="--v:67.8"></i><span>67,8%</span></div></td></tr>
+          <tr class="now best"><th scope="row">SigLIP 2, imagem zero-shot<small>só prompts de texto</small></th><td><div class="bar"><i style="--v:77.9"></i><span>77,9%</span></div></td></tr>
+          <tr class="now"><th scope="row">SigLIP 2, few-shot<small>a galeria de 2013</small></th><td><div class="bar"><i style="--v:73.2"></i><span>73,2%</span></div></td></tr>
+        </tbody>
+      </table>
+      <figcaption class="note">Com três classes a ordem é a mesma: 28,2%, 51,7%, 67,8% e 59,7%. Fonte: <a href="https://github.com/ruthkb/pet-action-recognition/blob/main/results/comparison.md">results/comparison.md</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="why-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="why-title"><span class="yr then">O que a nova execução mostra</span>O método de 2013 aprendeu o cômodo</h2>
+      <p>Blocos do gato <em>sentado</em> na caixa casam melhor com a galeria de enterrar (31 bons casamentos em média) do que os próprios blocos de enterrar (25). O SURF casa a caixa, a areia e a parede, que são iguais em todos os blocos. A regra multiclasse nunca responde “andando”.</p>
+      <p>O SigLIP 2 acerta o andar quase sempre. Os erros dele em enterrar vão para “andando”. Nos clipes públicos abaixo, a maior parte dos alarmes falsos vem dos prompts: eles mencionam areia, então um gato em chão arenoso parece estar enterrando.</p>
+      <p>Isso não mostra que o artigo de 2013 estava errado. Os 92,3% dele foram avaliados à mão em vídeos de teste do mesmo gato e do mesmo cômodo. Mostra o que aquele método estava medindo de verdade.</p>
+    </div>
+    <div class="fig-stack">
+      <figure class="chart">
+        <p class="chart-title">Para onde cada bloco foi</p>
+        <p class="chart-sub">Matrizes de confusão nos clipes de replay, fração de cada ação verdadeira (contagem na célula)</p>
+        <div class="cm-wrap">
+          <table class="cm then">
+            <caption class="then">Porte de 2013 (SURF)</caption>
+            <thead><tr><td></td><th scope="col">enterrar</th><th scope="col">sentado</th><th scope="col">andando</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">enterrar</th><td class="hi" style="--v:76">38</td><td style="--v:24">12</td><td style="--v:0">0</td></tr>
+              <tr><th scope="row">sentado</th><td class="hi" style="--v:91">41</td><td style="--v:9">4</td><td style="--v:0">0</td></tr>
+              <tr><th scope="row">andando</th><td style="--v:28">15</td><td class="hi" style="--v:72">39</td><td style="--v:0">0</td></tr>
+            </tbody>
+          </table>
+          <table class="cm">
+            <caption class="now">SigLIP 2, zero-shot</caption>
+            <thead><tr><td></td><th scope="col">enterrar</th><th scope="col">sentado</th><th scope="col">andando</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">enterrar</th><td class="hi" style="--v:60">30</td><td style="--v:0">0</td><td style="--v:40">20</td></tr>
+              <tr><th scope="row">sentado</th><td style="--v:27">12</td><td style="--v:40">18</td><td style="--v:33">15</td></tr>
+              <tr><th scope="row">andando</th><td style="--v:2">1</td><td style="--v:0">0</td><td class="hi" style="--v:98">53</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="note">Linhas: ação verdadeira. Colunas: ação prevista.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="public-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="public-title"><span class="yr now">Fora do domínio</span>O gato de outra pessoa, a casa de outra pessoa</h2>
+      <p>Dez clipes públicos do Pexels, 154 blocos: andando, sentado, entrando numa caixa, rolando, comendo e um gato cavando terra de jardim. Não encontrei vídeo de licença livre de um gato enterrando numa caixa de areia, então cavar é o único positivo (14 blocos).</p>
+      <p>O detector de 2013 encontra todos os blocos de cavar e dispara em metade de todo o resto. O few-shot com a galeria de 2013 nunca dispara: como o código de 2013, ele fica preso à cena que recebeu.</p>
+      <figure class="fig">
+        <div class="clip landscape"><video src="../../../assets/video/pets/public-2013.mp4" poster="../../../assets/img/pets/video/public-2013.webp" width="720" height="480" muted loop playsinline preload="none" controls aria-label="O código de 2013 em dois clipes públicos, um gato cavando terra de jardim e um gato andando, com a ação verdadeira e se o código acertou numa faixa embaixo"></video></div>
+        <figcaption><b>O código de 2013 em dois clipes do Pexels</b>, cavando terra e depois andando. Ele rotula como enterrar todos os 14 segundos de cavar, e também 21 dos 30 segundos de andar.</figcaption>
+      </figure>
+    </div>
+    <figure class="fig">
+      <div class="table-wrap flush">
+        <table class="data">
+          <thead><tr><th scope="col">Método</th><th scope="col" class="num">Acurácia</th><th scope="col" class="num">Cavar encontrado</th><th scope="col" class="num">Alarmes falsos</th></tr></thead>
+          <tbody>
+            <tr class="then"><td>Porte de 2013, multiclasse 1s3f</td><td class="num">53,2%</td><td class="num">14 / 14</td><td class="num">72 / 140</td></tr>
+            <tr class="then"><td>Porte de 2013, limiar + subtração de fundo</td><td class="num">48,1%</td><td class="num">8 / 14</td><td class="num">74 / 140</td></tr>
+            <tr class="now"><td>X-CLIP, zero-shot</td><td class="num">67,5%</td><td class="num">0 / 14</td><td class="num">36 / 140</td></tr>
+            <tr class="now"><td>SigLIP 2, zero-shot</td><td class="num">75,3%</td><td class="num">5 / 14</td><td class="num">29 / 140</td></tr>
+            <tr class="now"><td>SigLIP 2, few-shot (galeria de 2013)</td><td class="num">90,9%</td><td class="num">0 / 14</td><td class="num">0 / 140</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>A acurácia sozinha favorece um detector que nunca dispara: 90,9% aqui significa “sempre não”. Por isso as contagens de encontrados e de alarmes falsos ficam ao lado.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="speed-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="speed-title">Seis vezes mais rápido, e ainda não em tempo real</h2>
+      <p>Numa CPU de notebook ociosa, o código de 2013 leva 15,4 s por bloco de um segundo, porque recalcula o SURF de cada imagem da galeria para cada bloco. Os modelos modernos levam cerca de 2,4 s, depois de uma carga única de 18 a 62 s.</p>
+      <p>Em 2013 a parte difícil eram as features. Em 2026 as features saem de graça, e a parte difícil é a mesma de antes: alguns minutos de vídeo rotulado da cena real.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Segundos por bloco de 1 segundo</p>
+      <p class="chart-sub">Intel Core i7-1360P, só CPU, galeria de 75 blocos</p>
+      <table class="bars" style="--scale:16">
+        <thead><tr><th scope="col">Método</th><th scope="col">Tempo</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">Porte de 2013 (SURF)</th><td><div class="bar"><i style="--v:15.4;--scale:16"></i><span>15,4 s</span></div></td></tr>
+          <tr class="now"><th scope="row">X-CLIP, zero-shot</th><td><div class="bar"><i style="--v:2.4;--scale:16"></i><span>2,4 s</span></div></td></tr>
+          <tr class="now"><th scope="row">SigLIP 2, zero-shot</th><td><div class="bar"><i style="--v:2.4;--scale:16"></i><span>2,4 s</span></div></td></tr>
+          <tr class="now"><th scope="row">SigLIP 2, few-shot</th><td><div class="bar"><i style="--v:2.5;--scale:16"></i><span>2,5 s</span></div></td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-title">
+  <div class="wrap">
+    <h2 id="run-title" class="read">Rode você mesmo</h2>
+    <div class="block-grid">
+      <div class="text">
+        <p>O código de 2013 é compilado uma vez em Docker (OpenCV 4 com o módulo non-free do SURF). O lado moderno é Python puro em CPU; os modelos são baixados do Hugging Face no primeiro uso, cerca de 1,5 GB. Não precisa de GPU nem de API key.</p>
+        <p><a class="btn ghost" href="https://github.com/ruthkb/pet-action-recognition">Abrir o repositório</a></p>
+      </div>
+      <pre class="code"><code>docker build -t pet-ar-2013 -f original-2013-port/Dockerfile .
+pip install -r modern/requirements.txt
+python -m modern.run --clip data/public/clips/&lt;clip&gt;.avi \
+  --out-dir runs/modern/public
+python eval/score.py   # writes results/comparison.md</code></pre>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="Mais pesquisas">
+  <a href="../../research/"><small>← Voltar</small><b>Todas as pesquisas</b></a>
+  <a href="../libras-action-recognition/"><small>Próximo →</small><b>Traduzindo a Língua Brasileira de Sinais</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Vamos construir algo que dê para medir.</h2>
+    <p>Aberta a vagas e projetos remotos e internacionais: arquitetura SAP BTP, agentes de IA para SAP e outros ERPs, e avaliação (evals) de funcionalidades com LLM.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ruth Keglevich</span>
+      <span>SAP e outros produtos SAP são marcas registradas da SAP SE. Este site é independente e não tem vínculo com a SAP.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

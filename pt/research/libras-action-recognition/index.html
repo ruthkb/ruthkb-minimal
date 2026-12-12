@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traduzindo a Língua Brasileira de Sinais · Ruth Keglevich</title>
+<meta name="description" content="Meu TCC de 2015 sobre Libras: o classificador reproduzido nas trajetórias que sobreviveram, e um pipeline moderno de pontos das mãos do MediaPipe e uma GRU que aceita vídeo de qualquer fonte.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/pt/research/libras-action-recognition/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/research/libras-action-recognition/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/research/libras-action-recognition/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/research/libras-action-recognition/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/pt/research/libras-action-recognition/">
+<meta property="og:title" content="Traduzindo a Língua Brasileira de Sinais">
+<meta property="og:description" content="Meu TCC de 2015 sobre Libras: o classificador reproduzido nas trajetórias que sobreviveram, e um pipeline moderno de pontos das mãos do MediaPipe e uma GRU que aceita vídeo de qualquer fonte.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/pt/libras-action-recognition.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Traduzindo a Língua Brasileira de Sinais (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/min.css">
+<script defer src="../../../assets/site.js"></script>
+<script defer src="../../../assets/menu.js"></script>
+<script defer src="../../../assets/thread-data.js"></script>
+<script defer src="../../../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="../../research/" aria-current="true">Pesquisa</a></li>
+        <li><a href="../../work/">Trabalho</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../../research/libras-action-recognition/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate bare" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../../research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Pesquisa</a>
+    <h1 id="title">Traduzindo a Língua Brasileira de Sinais</h1>
+    <p class="sub">Meu trabalho de conclusão de curso de 2015 observava alguém sinalizar uma de 10 palavras e escrevia a palavra em português. Os vídeos e quase todo o código se perderam. A partir do que sobrou, reproduzi o classificador, recompilei o código C++ de rastreamento e construí um pipeline moderno que não precisa mais de um estúdio controlado.</p>
+    <dl class="facts">
+      <div><dt>TCC</dt><dd>UFMG 2015, orientador William R. Schwartz</dd></div>
+      <div><dt>Antes</dt><dd>Subtração de fundo, rastreamento TLD, HOG + SVM</dd></div>
+      <div><dt>Agora</dt><dd>Pontos do MediaPipe + uma GRU pequena</dd></div>
+      <div><dt>Código</dt><dd><a href="https://github.com/ruthkb/libras-action-recognition">ruthkb/libras-action-recognition</a></dd></div>
+    </dl>
+    <p class="ctas"><a class="btn solid" href="live/">Teste com a sua webcam <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+</section>
+
+<section class="summary" aria-label="Resumo">
+  <div class="wrap summary-grid">
+    <div>
+      <p class="lead">O protótipo de 2015 funcionava onde foi feito para funcionar: uma sala, uma câmera fixa, uma cena vazia para começar. O classificador dele, reconstruído, chega a 85,6% nas trajetórias de 2015 que sobreviveram. O pipeline moderno dispensa essas condições. Ele aceita vídeo de qualquer fonte, não precisa de modelo de fundo nem de aquecimento, lê pontos 3D das mãos e chega a 94,8% em sinalizantes que nunca viu.</p>
+    </div>
+    <div>
+      <div class="tn three">
+        <div class="side then"><span class="label">2015 · como publicado</span><b>89,2%</b><small>gravações próprias, controladas</small></div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="side now"><span class="label">2026 · nova execução</span><b>85,6%</b><small>as mesmas 250 trajetórias, classificador reconstruído</small></div>
+        <div class="sep" aria-hidden="true"></div>
+        <div class="side now modern"><span class="label">2026 · pipeline moderno, vídeo público</span><b>94,8%</b><small>sinalizantes que ele nunca viu, vídeo de qualquer fonte, pontos + GRU</small></div>
+      </div>
+      <p class="note">São duas comparações separadas. 89,2% e 85,6% vêm das mesmas 250 imagens de trajetória, então o classificador foi reproduzido com uma diferença de cerca de 4 pontos; as configurações dele se perderam e precisaram ser estimadas. 94,8% é outro teste: vídeo público, cinco sinalizantes, cada um testado num modelo que nunca o viu.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="then-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="then-title"><span class="yr then">2015 · o método original</span>Seguir as mãos, desenhar o caminho</h2>
+      <p>O protótipo observava uma pessoa sinalizando, encontrava os braços pelo movimento, rastreava as duas mãos e desenhava os caminhos delas. Depois classificava o desenho e escrevia a palavra sobre o vídeo, ao vivo.</p>
+      <p>O texto do TCC nunca foi encontrado. O <a href="https://github.com/ruthkb/libras-action-recognition/blob/main/METHOD.md">METHOD.md</a> reconstrói o pipeline a partir dos slides, do pôster, das planilhas de resultados e de uma cópia do C++ dos passos 1 a 5, e marca cada afirmação com a sua fonte. A metade HOG/SVM não sobreviveu, então as configurações dela precisaram ser estimadas. As 250 imagens de trajetória usadas no treino sobreviveram.</p>
+      <p>Em 2026 o C++ foi recompilado contra o OpenCV 3.2 em Docker, onze anos depois. Ele guarda um detalhe meu: eu tinha alterado o rastreador <code>motld</code> para que só caixas com pelo menos 140 px de largura chegassem à trajetória, o que filtrava redetecções ruins.</p>
+      <p>Ele foi feito para gravações controladas: uma sala, distância fixa da câmera, fundo estático, cena vazia nos primeiros 50 quadros para o modelo de fundo aprender, e palavras escolhidas de forma que o movimento em profundidade não importasse, porque um desenho plano do caminho não consegue enxergá-lo.</p>
+      <p>Os dois clipes são o sinal <i>feliz</i>, gravado ao vivo em 2015.</p>
+    </div>
+    <div class="media-pair">
+      <figure class="fig">
+        <div class="clip">
+          <video src="../../../assets/video/libras/feliz.mp4" poster="../../../assets/img/libras/video/feliz.webp" width="520" height="540" muted loop playsinline preload="none" controls aria-label="O protótipo de 2015 rodando: uma mulher sinaliza 'feliz'; uma linha azul e uma verde seguem as duas mãos, e a palavra Feliz aparece no canto"></video>
+        </div>
+        <figcaption><b>O que a pessoa sinalizando via.</b> O azul segue a mão direita, o verde a esquerda; a palavra aparece assim que o SVM decide.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="clip contain">
+          <video src="../../../assets/video/libras/feliz-bgsub.mp4" poster="../../../assets/img/libras/video/feliz-bgsub.webp" width="544" height="480" muted loop playsinline preload="none" controls aria-label="O mesmo sinal visto pelo pipeline: sobre fundo preto, só restam as mãos e os braços em movimento, com as caixas do rastreador e um caminho azul e um amarelo"></video>
+        </div>
+        <figcaption><b>O que o pipeline via.</b> O mesmo sinal depois da subtração de fundo, com as caixas do TLD. Também <a href="https://www.youtube.com/watch?v=awaUN0j_24E">no YouTube</a>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="steps plate" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="steps-head">
+      <h2 id="steps-title"><span class="yr">2015 · da apresentação final</span>O pipeline, passo a passo</h2>
+      <p>As figuras que mostrei no fim do projeto, todas tiradas da própria saída do protótipo, com as legendas da apresentação original.</p>
+    </div>
+    <ol class="steps-list">
+      <li>
+        <div class="step-text"><h3><span class="n">1</span>Subtração de fundo</h3><p>O MOG2 aprende a cena vazia nos primeiros 50 quadros e depois congela. Só o que se move é mantido.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../../assets/img/libras/steps/bgsub-raw.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/bgsub-raw.webp" width="155" height="169" alt="Um homem de camiseta preta sinalizando diante de uma parede branca"></picture><figcaption>(a) O quadro como foi gravado</figcaption></figure>
+          <figure><picture><source srcset="../../../assets/img/libras/steps/bgsub-mask.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/bgsub-mask.webp" width="155" height="169" alt="O mesmo quadro depois da subtração de fundo: preto, com apenas o braço em movimento visível"></picture><figcaption>(b) Depois da subtração de fundo</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div class="step-text"><h3><span class="n">2</span>Os braços e as regiões que mais se movem</h3><p>As maiores regiões em movimento são os braços. Cada uma recebe um retângulo rotacionado.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../../assets/img/libras/steps/arm-box.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/arm-box.webp" width="267" height="200" alt="O braço estendido de uma pessoa sinalizando, contornado em vermelho, dentro de um retângulo rotacionado verde"></picture><figcaption>(a) A região do braço, contornada</figcaption></figure>
+          <figure><picture><source srcset="../../../assets/img/libras/steps/arm-sequence.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/arm-sequence.webp" width="241" height="202" alt="Sobre fundo preto, um leque de formas vermelhas de braço e retângulos verdes sobrepostos, um por quadro, enquanto o braço sobe"></picture><figcaption>(b) Uma sequência de quadros, com a região do braço destacada</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div class="step-text"><h3><span class="n">3</span>As mãos, e qual é qual</h3><p>Cada mão fica numa ponta do retângulo do seu braço. O ângulo do retângulo distingue a mão direita da esquerda.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../../assets/img/libras/steps/hands-angle.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/hands-angle.webp" width="263" height="169" alt="Diagrama: dois retângulos azuis inclinados, cada um com um quadrado amarelo na ponta de cima, onde fica a mão"></picture><figcaption>(a) Posição das mãos nos retângulos dos braços</figcaption></figure>
+          <figure><picture><source srcset="../../../assets/img/libras/steps/hands-labelled.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/hands-labelled.webp" width="267" height="221" alt="Uma pessoa sinalizando com uma mão levantada e a outra na cintura; um quadrado azul cobre a mão levantada e um verde a outra"></picture><figcaption>(b) Mãos encontradas: azul para a direita, verde para a esquerda</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div class="step-text"><h3><span class="n">4</span>Rastreando as duas mãos</h3><p>Um rastreador TLD (Kalal et al.) por mão, iniciado a partir das caixas encontradas no passo 3 e atualizado a cada quadro.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../../assets/img/libras/steps/tld-tracking.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/tld-tracking.webp" width="318" height="330" alt="Quadro com o fundo subtraído: duas mãos levantadas, um aglomerado de caixas do rastreador em volta de uma delas, e um caminho azul e um amarelo desenhados acima"></picture><figcaption>O TLD seguindo as duas mãos depois que as caixas são criadas</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div class="step-text"><h3><span class="n">5</span>Desenhando a trajetória</h3><p>O caminho de cada mão é desenhado enquanto ela se move, e um fecho convexo contorna a mão. Era isso que a pessoa sinalizando via na tela.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../../assets/img/libras/steps/trajectory-output.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/trajectory-output.webp" width="311" height="330" alt="Uma mulher sinalizando com as duas mãos levantadas; cada mão está contornada, com um caminho azul de um lado e um verde do outro"></picture><figcaption>O quadro de saída: fechos convexos nas mãos e os dois caminhos</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <div class="step-text"><h3><span class="n">6</span>Descrevendo o desenho</h3><p>Os dois caminhos são desenhados numa imagem em branco e descritos com HOG (Dalal e Triggs). Um SVM com kernel RBF lê o descritor e escolhe a palavra.</p></div>
+        <div class="step-figs">
+          <figure><picture><source srcset="../../../assets/img/libras/steps/trajectory-drawing.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/trajectory-drawing.webp" width="280" height="263" alt="Dois caminhos de mão em zigue-zague, um azul e um verde, sobre fundo branco"></picture><figcaption>(a) A trajetória das mãos, desenhada sozinha</figcaption></figure>
+          <figure><picture><source srcset="../../../assets/img/libras/steps/hog-vectors.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/hog-vectors.webp" width="279" height="261" alt="Os mesmos dois caminhos em cinza, divididos em quatro células, com vetores vermelhos de orientação do gradiente saindo de pontos de cada caminho"></picture><figcaption>(b) Vetores HOG de orientação do gradiente</figcaption></figure>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="live-title">
+  <div class="wrap">
+    <div class="block-grid">
+      <div class="text">
+        <h2 id="live-title"><span class="yr then">2015 · o protótipo rodando</span>Gravado ao vivo</h2>
+        <p>Estes clipes foram salvos do protótipo em execução em 2015. Junto com os slides e a cópia do C++, são o que sobreviveu do projeto original.</p>
+        <p>Sinais feitos com uma mão funcionam do mesmo jeito: só um caminho é desenhado, e a forma dele sozinha precisa distinguir as palavras.</p>
+      </div>
+      <div class="media-pair">
+        <figure class="fig">
+          <div class="clip">
+            <video src="../../../assets/video/libras/saudade.mp4" poster="../../../assets/img/libras/video/saudade.webp" width="520" height="540" muted loop playsinline preload="none" controls aria-label="O protótipo de 2015 rodando: uma mulher sinaliza 'saudade' com uma mão girando na altura do peito; uma linha azul segue a mão e a palavra Saudade aparece no canto"></video>
+          </div>
+          <figcaption><b><i>Saudade</i></b>, sinalizada com uma mão.</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="clip">
+            <video src="../../../assets/video/libras/domingo.mp4" poster="../../../assets/img/libras/video/domingo.webp" width="520" height="540" muted loop playsinline preload="none" controls aria-label="O protótipo de 2015 rodando: uma mulher sinaliza 'domingo' com uma mão se movendo em volta da boca; uma linha azul a segue e a palavra Domingo aparece no canto"></video>
+          </div>
+          <figcaption><b><i>Domingo</i></b>, uma mão em volta da boca.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="block-grid flip test-row">
+      <div class="text">
+        <h3>Testando com uma webcam</h3>
+        <p>Antes das gravações controladas, testei a segmentação das mãos com a webcam de um notebook: contornos cor de pele (vermelho) e os fechos convexos deles (verde).</p>
+        <p>Com um fundo cheio de coisas e a luz mudando, os fechos também pegam o rosto e as cortinas. Esse é um dos motivos de o pipeline final pedir uma cena estática e aprendê-la primeiro.</p>
+      </div>
+      <figure class="fig">
+        <div class="clip wide">
+          <video src="../../../assets/video/libras/test-2015.mp4" poster="../../../assets/img/libras/video/test-2015.webp" width="640" height="480" muted loop playsinline preload="none" controls aria-label="Teste com webcam de 2015: uma mulher levanta e abre as mãos; contornos vermelhos e linhas verdes seguem as mãos e, às vezes, o rosto e as cortinas atrás dela"></video>
+        </div>
+        <div class="test-frames">
+          <picture><source srcset="../../../assets/img/libras/steps/test-1.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/test-1.webp" width="379" height="300" alt="Quadro de teste: um polegar para cima e uma mão aberta, cada um contornado"></picture>
+          <picture><source srcset="../../../assets/img/libras/steps/test-2.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/test-2.webp" width="379" height="302" alt="Quadro de teste: duas mãos abertas com os dedos afastados, cada uma contornada"></picture>
+          <picture><source srcset="../../../assets/img/libras/steps/test-3.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/steps/test-3.webp" width="379" height="292" alt="Quadro de teste: duas palmas abertas voltadas para a câmera, cada uma contornada"></picture>
+        </div>
+        <figcaption><b>Testes com webcam, 2015.</b> O clipe e, depois, três quadros em que as duas mãos são encontradas sem ruído.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="rebuild plate" aria-labelledby="rebuild-title">
+  <div class="wrap">
+    <div class="steps-head">
+      <h2 id="rebuild-title"><span class="yr">2026 · a reconstrução, num dataset público</span>O mesmo sinal, quatro sinalizantes</h2>
+      <p>O pipeline de 2015 reconstruído a partir das fontes acima e o pipeline moderno, rodados nos mesmos clipes públicos. É no rastreamento que eles diferem.</p>
+    </div>
+    <figure class="hero-figure">
+      <div class="frame pair" style="background:#000;padding:.25rem .5rem .5rem">
+        <p class="lab then">Pipeline de 2015 reconstruído · imagem de trajetória</p>
+        <picture><source srcset="../../../assets/img/libras/trajectories-2015.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/trajectories-2015.webp" width="1384" height="340" alt="Quatro imagens de trajetória do sinal 'aluno', uma por sinalizante: emaranhados de traços brancos longos e retos, diferentes para cada pessoa"></picture>
+        <p class="lab now">Pipeline de 2026 · pontos das mãos</p>
+        <picture><source srcset="../../../assets/img/libras/landmarks-2026.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/libras/landmarks-2026.webp" width="1384" height="340" alt="Os mesmos quatro clipes como caminhos suaves, em verde-azulado, do pulso e da ponta do dedo, quase com a mesma forma para cada sinalizante"></picture>
+      </div>
+      <figcaption>O sinal <i>aluno</i> feito por quatro sinalizantes (1, 2, 5 e 6, tomada 1), com o mesmo recorte nas duas linhas. Em cima: o rastreador TLD do OpenCV pula entre regiões e desenha traços longos e retos. Embaixo: o pulso (claro) e a ponta do indicador (escuro) pelo MediaPipe. Vídeos: MINDS-Libras, CC BY 4.0.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="now-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="now-title"><span class="yr now">2026 · o lado moderno</span>Pontos no lugar de heurísticas</h2>
+      <p>Os passos 1 a 5 viram uma chamada a detectores pré-treinados. Para cada quadro, o MediaPipe devolve 7 pontos da parte de cima do corpo e 21 pontos por mão.</p>
+      <ul>
+        <li>As coordenadas são centralizadas nos ombros e escaladas pela largura dos ombros, então a câmera e o tamanho do corpo pesam menos.</li>
+        <li>Cada clipe é reamostrado para 32 quadros.</li>
+        <li>Uma GRU bidirecional com 219 mil parâmetros lê a sequência: cerca de 2 minutos de treino por fold numa CPU de notebook.</li>
+      </ul>
+      <p>Nenhuma das condições de 2015 se aplica. Detectores pré-treinados encontram as mãos sem modelo de fundo, sem aquecimento e sem uma distância de câmera ajustada a uma montagem, então o vídeo pode vir de qualquer lugar. Cada mão são 21 pontos com x, y e uma profundidade relativa z, então o movimento em direção à câmera deixa de ser invisível.</p>
+      <p>O que não mudou é o volume de dados: 200 clipes de treino bastam para 10 sinais, não para um vocabulário.</p>
+    </div>
+    <figure class="fig">
+      <div class="replay" data-src="../../../assets/data/libras-aluno-s01.json">
+        <canvas width="960" height="720" role="img" aria-label="Replay animado dos pontos das mãos e da parte de cima do corpo, pelo MediaPipe, enquanto o sinalizante 1 sinaliza 'aluno'; o pulso deixa um rastro verde-azulado"></canvas>
+        <span class="word" aria-hidden="true">aluno</span>
+        <span class="frame-no" aria-hidden="true"></span>
+        <button class="ctl" type="button">Tocar</button>
+      </div>
+      <figcaption><b>O que a GRU vê:</b> os pontos de um clipe (sinalizante 1, <i>aluno</i>), reproduzidos a 30 fps. Nenhum pixel, nenhum rosto, só pontos. Dados: MINDS-Libras, CC BY 4.0.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="webcam-title">
+  <div class="wrap">
+    <div class="block-grid">
+      <div class="text">
+        <h2 id="webcam-title"><span class="yr now">2026 · a demo ao vivo, gravada</span>Qualquer sala, qualquer webcam</h2>
+        <p>Três tomadas gravadas com a <a href="live/">demo ao vivo</a>, em lugares que o modelo nunca viu: num sofá à noite, sob luz rosa, numa mesa na frente de uma janela clara, e em pé numa sala, longe da câmera. Depois de uma contagem regressiva, a demo grava 4,4&nbsp;s, desenha os pontos e escreve a palavra que reconheceu.</p>
+        <p>Compare com os vídeos de 2015 mais acima: nada de cena vazia para aprender antes, nada de distância fixa da câmera, e um fundo cheio de móveis. São demonstrações, não uma medição: a acurácia numa webcam não foi testada.</p>
+      </div>
+      <div></div>
+    </div>
+    <figure class="fig demo-fig">
+      <div class="clip demo">
+        <video src="../../../assets/video/libras/webcam-2026-demo.mp4" poster="../../../assets/img/libras/video/webcam-2026-demo.webp" width="1080" height="448" muted loop playsinline preload="none" controls aria-label="Gravação da tela da demo ao vivo à noite: uma mulher num sofá, sob luz rosa, espera a contagem regressiva e sinaliza; a palavra barulho aparece sobre o vídeo e o painel lateral mostra barulho 92%, bala 2% e cinco 1%"></video>
+      </div>
+      <figcaption><b>A demo inteira, à noite.</b> Uma gravação da tela: contagem regressiva, 4,4&nbsp;s de sinalização, depois a palavra e os três sinais mais prováveis, <i>barulho</i> 92%, <i>bala</i> 2% e <i>cinco</i> 1%.</figcaption>
+    </figure>
+    <div class="media-pair wide-pair">
+      <figure class="fig">
+        <div class="clip hd">
+          <video src="../../../assets/video/libras/webcam-2026-office.mp4" poster="../../../assets/img/libras/video/webcam-2026-office.webp" width="960" height="540" muted loop playsinline preload="none" controls aria-label="A demo ao vivo de 2026 na webcam de um notebook: um homem de camiseta amarela sinaliza três palavras numa mesa; linhas laranja e verde-água seguem as mãos, e as palavras barulho, américa e banco aparecem no canto, uma depois da outra"></video>
+        </div>
+        <figcaption><b>Numa mesa.</b> Três sinais seguidos; a demo escreve <i>barulho</i>, <i>américa</i> e <i>banco</i>.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="clip hd">
+          <video src="../../../assets/video/libras/webcam-2026-room.mp4" poster="../../../assets/img/libras/video/webcam-2026-room.webp" width="960" height="540" muted loop playsinline preload="none" controls aria-label="A demo ao vivo de 2026 numa sala: uma mulher em pé, longe da câmera, sinaliza; pontos e trajetos das mãos são desenhados por cima, uma contagem regressiva corre, e a palavra américa aparece no canto"></video>
+        </div>
+        <figcaption><b>De um lado da sala.</b> Em pé, com o tronco inteiro no quadro; a demo escreve <i>américa</i>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block try" aria-labelledby="try-title">
+  <div class="wrap">
+    <div class="soon now">
+      <div><b id="try-title">Teste com a sua webcam</b><p>O pipeline moderno roda no seu navegador: sinalize uma das dez palavras, acompanhe o rastreamento das mãos ou compare a subtração de fundo de 2015 com um segmentador de 2026. O vídeo nunca sai do seu dispositivo.</p></div>
+      <a class="btn solid" href="live/">Abrir a demo ao vivo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="repro-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="repro-title"><span class="yr then">As mesmas 250 trajetórias de 2015</span>O classificador, reproduzido</h2>
+      <p>A única parte que dá para comparar com 2015 em pé de igualdade é o classificador, porque as 250 imagens de trajetória do treino sobreviveram: 10 palavras, 25 tomadas cada. O HOG + SVM reconstruído chega a 85,6% nelas, cerca de 4 pontos abaixo dos 89,2% publicados.</p>
+      <p>A diferença provavelmente vem das configurações do HOG e do SVM, que se perderam e precisaram ser estimadas. O HOG padrão do OpenCV dá 85,2%. Folds feitos por blocos de tomadas, em vez de aleatórios, dão 81,2%.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Acurácia nas imagens de trajetória de 2015</p>
+      <p class="chart-sub">250 imagens, 10 palavras, 5 folds; o acaso é 10%</p>
+      <table class="bars">
+        <thead><tr><th scope="col">Classificador</th><th scope="col">Acurácia</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">2015, como publicado<small>folds 90 / 86 / 86 / 86 / 98</small></th><td><div class="bar"><i style="--v:89.2"></i><span>89,2%</span></div></td></tr>
+          <tr class="now best"><th scope="row">HOG + SVM reconstruído<small>folds 78 / 84 / 92 / 90 / 84</small></th><td><div class="bar"><i style="--v:85.6"></i><span>85,6%</span></div></td></tr>
+          <tr class="now"><th scope="row">HOG padrão do OpenCV + SVM</th><td><div class="bar"><i style="--v:85.2"></i><span>85,2%</span></div></td></tr>
+          <tr class="base"><th scope="row">Acaso</th><td><div class="bar"><i style="--v:10"></i><span>10%</span></div></td></tr>
+        </tbody>
+      </table>
+      <figcaption class="note">Não há registro de como os folds de 2015 foram feitos.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="res-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="res-title"><span class="yr now">250 vídeos públicos, os mesmos folds para os três</span>Vídeo para o qual ele não foi feito</h2>
+      <p>MINDS-Libras, no formato do dataset de 2015: 5 sinalizantes × 10 sinais × 5 tomadas. Dois protocolos: <b>por sinalizante</b> (treina com quatro pessoas, testa na quinta) e <b>aleatório</b> (pessoas misturadas). Não compare estes números com os de 2015 acima: são outros dados e outra pergunta.</p>
+      <p>A parte inicial do pipeline de 2015 falha aqui por causa do protocolo, não do código. Nos vídeos do MINDS-Libras a pessoa já está no quadro desde o primeiro quadro, então o modelo de fundo aprende a pessoa como fundo. O C++ recompilado deu uma trajetória vazia em 157 de 235 vídeos, e outros 15 estouraram a memória. A reconstrução em Python, com o TLD do OpenCV, chega a 24%.</p>
+      <p>O pipeline moderno não precisa de nenhuma dessas condições e chega a 94,8% em pessoas que nunca viu. Dez dos seus 13 erros são duas confusões: <i>banheiro</i> lido como <i>aproveitar</i> e <i>cinco</i> lido como <i>barulho</i>, cinco vezes cada.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Acurácia, validação cruzada em 5 folds</p>
+      <p class="chart-sub">250 vídeos do MINDS-Libras, 10 sinais; o acaso é 10%</p>
+      <table class="bars">
+        <thead><tr><th scope="col">Pipeline · protocolo</th><th scope="col">Acurácia</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">C++ de 2015, recompilado<small>sinalizante não visto</small></th><td><div class="bar"><i style="--v:9.6"></i><span>9,6%</span></div></td></tr>
+          <tr class="then"><th scope="row">Método de 2015, reconstrução em Python<small>sinalizante não visto</small></th><td><div class="bar"><i style="--v:24"></i><span>24,0%</span></div></td></tr>
+          <tr class="now best"><th scope="row">Pontos + GRU<small>sinalizante não visto</small></th><td><div class="bar"><i style="--v:94.8"></i><span>94,8%</span></div></td></tr>
+          <tr class="then"><th scope="row">C++ de 2015, recompilado<small>pessoas misturadas</small></th><td><div class="bar"><i style="--v:9.2"></i><span>9,2%</span></div></td></tr>
+          <tr class="then"><th scope="row">Método de 2015, reconstrução em Python<small>pessoas misturadas</small></th><td><div class="bar"><i style="--v:32"></i><span>32,0%</span></div></td></tr>
+          <tr class="now"><th scope="row">Pontos + GRU<small>pessoas misturadas</small></th><td><div class="bar"><i style="--v:100"></i><span>100%</span></div></td></tr>
+          <tr class="base"><th scope="row">Acaso</th><td><div class="bar"><i style="--v:10"></i><span>10%</span></div></td></tr>
+        </tbody>
+      </table>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Folds por sinalizante</th><th class="num" scope="col">1</th><th class="num" scope="col">2</th><th class="num" scope="col">3</th><th class="num" scope="col">4</th><th class="num" scope="col">5</th><th class="num" scope="col">Média</th></tr></thead>
+          <tbody>
+            <tr class="then"><td>Reconstrução em Python</td><td class="num">20</td><td class="num">30</td><td class="num">22</td><td class="num">22</td><td class="num">26</td><td class="num">24,0 ± 3,6</td></tr>
+            <tr class="now"><td>Pontos + GRU</td><td class="num">90</td><td class="num">100</td><td class="num">100</td><td class="num">94</td><td class="num">90</td><td class="num"><strong>94,8 ± 4,5</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="speed-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="speed-title">Velocidade parecida, por motivos diferentes</h2>
+      <p>A reconstrução em Python e o pipeline moderno rodam a cerca de 7 a 8 quadros por segundo numa CPU de notebook. O custo da reconstrução depende de quanto tempo os rastreadores ficam ativos, de 0,1 s a mais de 1 s por quadro. O custo moderno é estável e quase todo do MediaPipe, mais 19 ms para classificar um sinal.</p>
+      <p>O C++ de 2015 recompilado rodava ao vivo nas próprias gravações. No MINDS-Libras ele leva de 2 a 6 s por quadro, porque, sem uma cena vazia para começar, os rastreadores se acumulam sem limite.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Milissegundos por quadro, em regime</p>
+      <p class="chart-sub">Um processo, só CPU, Intel Core i7-1360P, 807 quadros</p>
+      <table class="bars" style="--scale:160">
+        <thead><tr><th scope="col">Pipeline</th><th scope="col">Tempo</th></tr></thead>
+        <tbody>
+          <tr class="then"><th scope="row">2015 reconstruído<small>8,1 fps</small></th><td><div class="bar"><i style="--v:124;--scale:160"></i><span>124 ms</span></div></td></tr>
+          <tr class="now"><th scope="row">Pontos + GRU<small>6,7 fps</small></th><td><div class="bar"><i style="--v:148;--scale:160"></i><span>148 ms</span></div></td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-title">
+  <div class="wrap">
+    <h2 id="run-title" class="read">Rode você mesmo</h2>
+    <div class="block-grid">
+      <div class="text">
+        <p>Python em CPU. Um script baixa só os 250 clipes necessários (cerca de 10 GB) dos 65 GB de arquivos por sinalizante. O <code>translate.py</code> transforma um vídeo, ou a webcam, na saída no estilo de 2015: a trajetória e a palavra sobre o vídeo.</p>
+        <p class="note">Dataset: T. M. Rezende, S. G. M. Almeida, F. G. Guimarães, <i>Development and validation of a Brazilian sign language database for human gesture recognition</i>, Neural Computing and Applications 33 (2021). CC BY 4.0.</p>
+        <p><a class="btn ghost" href="https://github.com/ruthkb/libras-action-recognition">Abrir o repositório</a></p>
+      </div>
+      <pre class="code"><code>pip install -r requirements.txt
+python scripts/fetch_minds_libras.py
+python -m original.train_eval --workers 6
+python -m modern.train_eval --workers 3
+python translate.py 0 --pipeline modern   # webcam</code></pre>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="Mais pesquisas">
+  <a href="../pet-action-recognition/"><small>← Anterior</small><b>Reconhecendo o que um pet está fazendo</b></a>
+  <a href="../slashdot-zoo-signs/"><small>Próximo →</small><b>Amigo ou inimigo numa rede social</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Vamos construir algo que dê para medir.</h2>
+    <p>Aberta a vagas e projetos remotos e internacionais: arquitetura SAP BTP, agentes de IA para SAP e outros ERPs, e avaliação (evals) de funcionalidades com LLM.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ruth Keglevich</span>
+      <span>SAP e outros produtos SAP são marcas registradas da SAP SE. Este site é independente e não tem vínculo com a SAP.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

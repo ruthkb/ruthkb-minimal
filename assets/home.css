@@ -1,0 +1,175 @@
+/* Home: one black screen, the same black as the 2015 clips, so page and video read as one thing.
+   The header is the same one as the inner pages (min.css). A short introduction behind "+" toggles
+   on the left; the clips on the right. Hovering a menu item opens a vertical column of clips under it
+   (assets/menu.js); everything else blurs, the background clip keeps playing. */
+
+body.home {
+  /* black in both themes */
+  --bg: #000; --surface: #0b0b0b; --ink: var(--pl-ink); --ink-2: var(--pl-ink-2);
+  --line: oklch(1 0 0 / .16); --line-strong: oklch(1 0 0 / .3); --now: var(--pl-now); --then: var(--pl-then);
+  color-scheme: dark;
+  background: #000; color: var(--ink);
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column;
+  overflow-x: hidden;
+}
+.home .site-header { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; }
+.home .site-header .brand { visibility: hidden; }
+
+/* ------------------------------------------------------------ layout */
+main.wrap {
+  flex: 1; display: grid; align-items: center;
+  grid-template-columns: var(--hcol) minmax(0, 1fr);
+  gap: var(--space-6) 0;
+  padding-block: clamp(1rem, 3vh, 2.5rem);
+}
+.intro { grid-column: 1 / 2; align-self: center; width: min(24rem, calc(var(--hcol) + 6rem)); position: relative; z-index: 2; }
+
+.intro h1 { font-size: 1rem; line-height: 1.25; font-weight: 700; letter-spacing: -.005em; text-transform: uppercase; margin-bottom: 1.6rem; }
+.intro h1 .name { display: block; font-variation-settings: "wdth" 112; }
+.intro h1 .role > span { display: block; }
+.intro h1 .role { display: block; font-weight: 600; font-size: var(--t-small); letter-spacing: .05em; color: var(--ink-2); margin-top: .45rem; text-wrap: balance; }
+
+.plus { display: grid; }
+.plus details { border-top: 1px solid var(--line); }
+.plus details:last-child { border-bottom: 1px solid var(--line); }
+.plus summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: .6rem;
+  padding: .7rem 0; font: 600 var(--t-small)/1 var(--font); letter-spacing: .05em; text-transform: uppercase;
+}
+.plus summary::-webkit-details-marker { display: none; }
+.plus summary:hover { color: var(--now); }
+.plus details > :not(summary) { margin: 0 0 .8rem; }
+.plus details p { line-height: 1.55; font-size: .9rem; max-width: 23rem; }
+.plus details a { display: inline-flex; align-items: center; gap: .3rem; margin-right: .9rem; font-size: .86rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.plus details a svg { width: .8rem; height: .8rem; }
+.plus details[open] > :not(summary) { animation: plus-in .45s var(--ease) both; }
+/* the toggles slide open (where the browser can animate details) */
+@supports (interpolate-size: allow-keywords) {
+  .plus { interpolate-size: allow-keywords; }
+  .plus details::details-content { block-size: 0; overflow: clip; transition: block-size .4s var(--ease), content-visibility .4s allow-discrete; }
+  .plus details[open]::details-content { block-size: auto; }
+}
+@keyframes plus-in { from { opacity: 0; transform: translateY(-4px); } }
+
+/* ------------------------------------------------------------ the clips */
+.stage {
+  grid-column: 2 / 3; justify-self: center; position: relative;
+  /* up to 58rem wide and as tall as the screen allows: the faded edges run under the header and the footer */
+  width: min(100%, 58rem, calc((100svh - 6.25rem) * 544 / 480));
+  margin-block: -1.75rem;
+  margin-left: 4rem;   /* room for the intro, which runs past its header column */
+}
+.screen {
+  position: relative; aspect-ratio: 544 / 480; overflow: hidden; background: #000;
+  /* soft edges: the clip melts into the black page */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent);
+          mask-composite: intersect;
+}
+.screen .clip {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity .9s var(--ease), filter .55s var(--ease), transform .55s var(--ease);
+}
+.screen .clip.on { opacity: 1; }
+/* blur while a "+" toggle has the pointer (or the keyboard), and more while a menu column is open */
+.home:has(.plus:hover) .screen .clip,
+.home:has(.plus summary:focus-visible) .screen .clip { filter: blur(14px) brightness(.7); transform: scale(1.03); }
+.menu-open .screen .clip { filter: blur(22px) brightness(.45); transform: scale(1.05); }
+.pause {
+  position: absolute; right: 1.4rem; bottom: 1.4rem; z-index: 1;
+  width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 999px;
+  border: 1px solid oklch(1 0 0 / .3); background: oklch(0 0 0 / .45); color: #fff; cursor: pointer;
+  opacity: .6; transition: opacity .2s var(--ease);
+}
+.pause:hover, .pause:focus-visible { opacity: 1; }
+.pause svg { width: .9rem; height: .9rem; }
+.pause .i-play, .stage.paused .pause .i-pause { display: none; }
+.stage.paused .pause .i-play { display: block; }
+html:not(.js) .pause { display: none; }
+
+/* ------------------------------------------------------------ footer */
+.h-foot {
+  display: flex; justify-content: space-between; gap: var(--space-5); align-items: end;
+  padding-block: 0 1.1rem; font: 500 .64rem/1.45 var(--mono); color: var(--ink-2);
+}
+.h-foot .tm { max-width: 34rem; text-align: right; }
+
+/* ------------------------------------------------------------ menu columns (built by menu.js on the home) */
+.menu-reel {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 4;
+  width: clamp(13rem, 19vw, 18rem); overflow: hidden;
+  visibility: hidden; pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path .65s var(--ease), visibility 0s .65s;
+  text-transform: none; letter-spacing: 0;
+}
+.site-nav li.open .menu-reel { visibility: visible; pointer-events: auto; clip-path: inset(0); transition: clip-path .65s var(--ease), visibility 0s; }
+.menu-reel .track { will-change: transform; padding-top: 3.5rem; }   /* the first card starts under the menu */
+.menu-reel.still .track { padding-top: 4.5rem; }
+.site-header .menu-reel.still .reel-item { aspect-ratio: 4 / 3; }
+.menu-reel.still .reel-item.text .cap { font-size: 1rem; overflow-wrap: anywhere; }
+.site-header .menu-reel .reel-item {
+  position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden;
+  background: #0b0b0b; color: var(--ink); text-decoration: none;
+  padding: 0; border: 0; box-shadow: none; font: inherit; text-transform: none; letter-spacing: 0;
+}
+.menu-reel .media, .menu-reel .media > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.menu-reel .media video, .menu-reel .media img { object-fit: cover; transition: transform .7s var(--ease), filter .4s var(--ease); filter: brightness(.82); }
+.menu-reel .reel-item:hover .media video, .menu-reel .reel-item:hover .media img,
+.menu-reel .reel-item:focus-visible .media video, .menu-reel .reel-item:focus-visible .media img { transform: scale(1.04); filter: none; }
+.menu-reel .term { border-radius: 0; display: grid; grid-template-rows: auto 1fr; background: #101214; }
+.menu-reel .term pre { overflow: hidden; font-size: .68rem; line-height: 1.55; padding: 1rem .9rem; white-space: pre; }
+.menu-reel .term .bar-top { font-size: .6rem; padding: .5rem .7rem; white-space: nowrap; overflow: hidden; }
+.site-nav li.open .menu-reel .term .ln { animation: ln-in .35s var(--ease) both; animation-delay: calc(.35s + var(--i) * .4s); }
+.menu-reel .cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4rem .9rem .85rem;
+  display: grid; gap: .3rem; align-content: end;
+  background: linear-gradient(transparent, oklch(0 0 0 / .78));
+  font: 600 .95rem/1.2 var(--font); letter-spacing: -.005em; color: #fff; text-wrap: balance;
+}
+.menu-reel .cap small { font: 600 .62rem/1.2 var(--font); letter-spacing: .06em; text-transform: uppercase; color: oklch(1 0 0 / .72); }
+.menu-reel .cap svg { width: .8rem; height: .8rem; display: inline; vertical-align: -.05em; margin-left: .3rem; }
+/* cards without media: the text is the picture */
+.menu-reel .reel-item.text { border-bottom: 1px solid var(--line); background: #070707; }
+.menu-reel .reel-item.text .cap { inset: 0; background: none; align-content: center; padding: 1.4rem; font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem); }
+.menu-reel .reel-item.text:hover .cap { color: var(--now); }
+.menu-reel .reel-item:focus-visible { outline: 2px solid var(--now); outline-offset: -2px; }
+
+/* the open menu item stays sharp on top of its column; everything else blurs */
+/* every menu link stays above the open column, so the pointer can go straight from one menu to the next */
+.home .site-nav > ul > li > a { position: relative; z-index: 5; }
+.home .site-nav li.open > a { color: #fff; box-shadow: none; text-shadow: 0 1px 12px #000; }
+.home .site-nav > ul > li > a, .home .lang-switch, .home .intro, .home .h-foot, .home .pause {
+  transition: filter .45s var(--ease), opacity .45s var(--ease);
+}
+.menu-open .home .site-nav > ul > li:not(.open) > a,
+.menu-open .home .lang-switch,
+.menu-open .home .intro, .menu-open .home .h-foot, .menu-open .home .pause { filter: blur(6px); opacity: .5; }
+
+/* ------------------------------------------------------------ smaller screens */
+@media (max-width: 62rem) {
+  .h-foot .tm { display: none; }
+  .stage { margin-left: 3rem; }
+}
+@media (max-width: 40rem) {
+  main.wrap { grid-template-columns: minmax(0, 1fr); align-items: start; padding-block: 1.75rem 2rem; }
+  .intro, .stage { grid-column: 1; width: 100%; }
+  .stage { width: 100%; margin: 0; justify-self: stretch; }
+  .plus details p { max-width: none; }
+  .menu-reel { display: none; }   /* phones: the menu links go straight to their pages */
+}
+@media (max-height: 34rem) and (min-width: 40.01rem) {
+  main.wrap { padding-block: .5rem; }
+  .intro h1 { margin-bottom: .8rem; }
+  .plus summary { padding: .5rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen .clip, .plus details[open] > :not(summary), .menu-reel, .site-nav li.open .menu-reel { transition: none; animation: none; }
+  .plus details::details-content { transition: none; }
+  .menu-reel { clip-path: none; }
+  .site-nav li.open .menu-reel .term .ln { animation: none; }
+  .menu-open .screen .clip, .home:has(.plus:hover) .screen .clip, .home:has(.plus summary:focus-visible) .screen .clip { transform: none; }
+}

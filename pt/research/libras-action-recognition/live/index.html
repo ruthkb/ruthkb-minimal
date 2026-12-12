@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libras ao vivo: sinalize para a sua webcam · Ruth Keglevich</title>
+<meta name="description" content="Teste o reconhecimento de sinais de Libras com a sua webcam: rastreamento das mãos, remoção de fundo de 2015 vs. 2026 e o classificador de 2026. Roda no seu navegador; o vídeo nunca sai do seu dispositivo.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/pt/research/libras-action-recognition/live/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/research/libras-action-recognition/live/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/research/libras-action-recognition/live/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/research/libras-action-recognition/live/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/pt/research/libras-action-recognition/live/">
+<meta property="og:title" content="Libras ao vivo: sinalize para a sua webcam">
+<meta property="og:description" content="Teste o reconhecimento de sinais de Libras com a sua webcam: rastreamento das mãos, remoção de fundo de 2015 vs. 2026 e o classificador de 2026. Roda no seu navegador; o vídeo nunca sai do seu dispositivo.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/pt/libras-action-recognition.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Libras ao vivo: sinalize para a sua webcam (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../assets/min.css">
+<script defer src="../../../../assets/site.js"></script>
+<script defer src="../../../../assets/menu.js"></script>
+<link rel="stylesheet" href="../../../../research/libras-action-recognition/live/live.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="../../../research/" aria-current="true">Pesquisa</a></li>
+        <li><a href="../../../work/">Trabalho</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../../../research/libras-action-recognition/live/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate live-hero" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Traduzindo a Língua Brasileira de Sinais</a>
+    <h1 id="title">Sinalize para a sua <em>webcam</em></h1>
+    <p class="sub">O pipeline de 2026, pontos do MediaPipe e uma GRU com 219 mil parâmetros, reconhece dez sinais de Libras. A subtração de fundo de 2015 também está aqui, para você ver por que o método antigo precisava de uma sala vazia. <strong>O seu vídeo nunca sai deste dispositivo:</strong> tudo roda no seu navegador, e nada é enviado nem armazenado.</p>
+
+    <div class="modes" role="tablist" aria-label="Modo">
+      <button type="button" role="tab" data-mode="translate" aria-selected="true">Tradução completa</button>
+      <button type="button" role="tab" data-mode="background" aria-selected="false">Remoção de fundo</button>
+      <button type="button" role="tab" data-mode="tracking" aria-selected="false">Rastreamento das mãos</button>
+    </div>
+
+    <div class="stage">
+      <div class="screen">
+        <canvas id="view" width="1280" height="720" aria-label="Imagem da câmera com sobreposições"></canvas>
+        <div id="overlay" class="overlay" aria-live="polite"></div>
+        <div id="start" class="start">
+          <button id="startBtn" class="btn solid" type="button">Ligar a câmera</button>
+          <p>Precisa de permissão para a câmera. Funciona melhor com boa luz e com a parte de cima do corpo no quadro. A primeira vez baixa cerca de 12 MB de modelos.</p>
+          <label class="file">ou use um arquivo de vídeo <input id="fileInput" type="file" accept="video/*"></label>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Controles">
+        <div data-show="translate">
+          <button id="signBtn" class="btn solid" type="button" disabled>Sinalizar <kbd>Espaço</kbd></button>
+          <p class="hint">Aperte, espere a contagem regressiva e sinalize uma palavra em até 4 s. Comece e termine com as mãos abaixadas, como nos vídeos de treino.</p>
+          <ol id="top3" class="top3" aria-live="polite"></ol>
+        </div>
+        <div data-show="background" hidden>
+          <div class="switch" role="radiogroup" aria-label="Método">
+            <button type="button" role="radio" data-bg="2026" aria-checked="true">2026 · segmentação</button>
+            <button type="button" role="radio" data-bg="2015" aria-checked="false">2015 · subtração de fundo</button>
+          </div>
+          <p class="hint" data-bg-hint="2026">Um segmentador de pessoas pré-treinado separa você de qualquer fundo, desde o primeiro quadro.</p>
+          <p class="hint" data-bg-hint="2015" hidden>Como em 2015: o fundo é aprendido nos primeiros 50 quadros e depois congelado. <strong>Saia do quadro</strong> enquanto ele aprende e depois volte. Tudo o que estava lá durante o aprendizado vira “fundo”, e é por isso que ele falhou em datasets públicos.</p>
+          <button id="relearnBtn" class="btn ghost" type="button" hidden>Aprender o fundo de novo</button>
+        </div>
+        <div data-show="tracking" hidden>
+          <p class="hint">21 pontos por mão, mais o caminho de cada mão: a trajetória que o sistema de 2015 desenhava, agora vinda de um detector em vez de um rastreador que se perde.</p>
+          <button id="clearBtn" class="btn ghost" type="button">Apagar o caminho</button>
+        </div>
+        <p id="status" class="status">Câmera desligada.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="block signs" aria-labelledby="signs-title">
+  <div class="wrap">
+    <h2 id="signs-title"><span class="yr now">MINDS-Libras · uma tomada por sinal</span>Os dez sinais que ele conhece</h2>
+    <p class="hint">Só os pontos, sem vídeo, espelhados como a imagem da sua câmera. Selecione um para ampliar.</p>
+    <div id="signGrid" class="grid"></div>
+  </div>
+</section>
+
+<section class="block expect" aria-labelledby="expect-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="expect-title">O que esperar</h2>
+      <p>O modelo foi treinado com 250 clipes de 5 sinalizantes num mesmo estúdio (MINDS-Libras). Ele chega a 94,8% em sinalizantes que nunca viu, naquele estúdio. A acurácia numa webcam não foi medida: luz, enquadramento, distância e velocidade dos sinais, tudo isso pesa.</p>
+      <p>Ele grava uma janela fixa de 4,4 s, a duração mediana dos clipes do MINDS-Libras, e só conhece estas dez palavras.</p>
+    </div>
+    <div class="text">
+      <p class="note">Modelos: MediaPipe Hand Landmarker, Pose Landmarker (lite) e Selfie Segmenter (Google, Apache-2.0), carregados do jsDelivr e do armazenamento de modelos do Google. Sinais e pontos de referência: MINDS-Libras, Rezende, Almeida &amp; Guimarães, <i>Neural Computing and Applications</i> 2021, CC BY 4.0.</p>
+      <p class="links"><a class="btn ghost" href="../">Como funciona</a> <a class="btn ghost" href="https://github.com/ruthkb/libras-action-recognition">Abrir o repositório</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Vamos construir algo que dê para medir.</h2>
+    <p>Aberta a vagas e projetos remotos e internacionais: arquitetura SAP BTP, agentes de IA para SAP e outros ERPs, e avaliação (evals) de funcionalidades com LLM.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ruth Keglevich</span>
+      <span>SAP e outros produtos SAP são marcas registradas da SAP SE. Este site é independente e não tem vínculo com a SAP.</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../../../../research/libras-action-recognition/live/app.js"></script>
+</body>
+</html>

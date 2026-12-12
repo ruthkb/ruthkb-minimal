@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferramentas e trabalho com clientes em SAP e agentes de IA · Ruth Keglevich</title>
+<meta name="description" content="Ferramentas open source para agentes de IA no SAP CAP, OData, SAP Notes e avaliação de LLMs, e o tipo de trabalho com clientes em SAP BTP que eu desenho e lidero.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/pt/work/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/work/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/work/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/work/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<!-- /i18n -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/pt/work/">
+<meta property="og:title" content="Ferramentas e trabalho com clientes em SAP e agentes de IA">
+<meta property="og:description" content="Ferramentas open source para agentes de IA no SAP CAP, OData, SAP Notes e avaliação de LLMs, e o tipo de trabalho com clientes em SAP BTP que eu desenho e lidero.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/pt/work.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ferramentas e trabalho com clientes em SAP e agentes de IA (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/min.css">
+<script defer src="../../assets/site.js"></script>
+<script defer src="../../assets/menu.js"></script>
+<script defer src="../../assets/thread-data.js"></script>
+<script defer src="../../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="../research/">Pesquisa</a></li>
+        <li><a href="../work/" aria-current="page">Trabalho</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../work/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate bare" aria-labelledby="title">
+  <div class="wrap hero-grid index-hero">
+    <div>
+      <a class="crumb" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Início</a>
+      <p class="role-line">Arquiteta de soluções SAP BTP &amp; Business AI</p>
+      <h1 id="title">Ferramentas e trabalho com clientes em <em>SAP</em> e <em>agentes de IA</em></h1>
+      <p class="sub">Desenho a arquitetura de soluções SAP BTP e lidero a entrega delas: extensões Clean Core, integrações e agentes de IA dentro dos processos de negócio, com as avaliações (evals) que provam que eles funcionam. O código dos clientes fica em sigilo; estas ferramentas open source nascem dos mesmos problemas.</p>
+      <dl class="facts">
+        <div><dt>Foco</dt><dd>SAP BTP, extensões do SAP S/4HANA, agentes de IA para ERP</dd></div>
+        <div><dt>Stack</dt><dd>CAP, SAPUI5, SAP HANA Cloud, Integration Suite, SAP AI Core</dd></div>
+        <div><dt>Experiência</dt><dd>Mais de 18 anos em SAP, mais de 20 em software</dd></div>
+        <div><dt>Código</dt><dd><a href="https://github.com/ruthkb">github.com/ruthkb</a></dd></div>
+      </dl>
+    </div>
+    <div class="lightbox terms" aria-label="As ferramentas, rodando">
+      <a class="lb-term" href="sap-cap-agent-harness/">
+        <div class="term" aria-hidden="true"><div class="bar-top"><i></i><i></i><i></i>POST …/Loans</div><pre><span class="ln" style="--i:0"><span class="c">// a second open loan</span></span>
+<span class="ln" style="--i:1">{"error":{</span>
+<span class="ln" style="--i:2"> "message":"This member</span>
+<span class="ln" style="--i:2">  already has 1 open loans…",</span>
+<span class="ln" style="--i:3"> "code":<span class="k">"LOAN_LIMIT_REACHED"</span>}}</span></pre></div>
+        <span>CAP · regra aplicada</span>
+      </a>
+      <a class="lb-term" href="mcp-sap-odata/">
+        <div class="term" aria-hidden="true"><div class="bar-top"><i></i><i></i><i></i>npm run smoke</div><pre><span class="ln" style="--i:0"><span class="c">odata_query</span></span>
+<span class="ln" style="--i:0">{"select":["ShipCountri"]}</span>
+<span class="ln" style="--i:1"><span class="e">Invalid query for Orders:</span></span>
+<span class="ln" style="--i:2">- Unknown field "ShipCountri".</span>
+<span class="ln" style="--i:3">  Did you mean <mark>"ShipCountry"</mark>?</span></pre></div>
+        <span>MCP · consulta conferida</span>
+      </a>
+      <a class="lb-term" href="sap-ai-evals-starter/">
+        <div class="term" aria-hidden="true"><div class="bar-top"><i></i><i></i><i></i>baseline check</div><pre><span class="ln" style="--i:0">field_accuracy       <span class="k">✓</span></span>
+<span class="ln" style="--i:1">out_of_list_rate     <span class="k">✓</span></span>
+<span class="ln" style="--i:2">invented_value_rate  <span class="k">✓</span></span>
+<span class="ln" style="--i:3">cost_usd.per_case    <span class="k">✓</span></span>
+<span class="ln" style="--i:4"><span class="k">Baseline check: PASSED</span></span></pre></div>
+        <span>Evals · baseline</span>
+      </a>
+      <a class="lb-term" href="sap-notes-api/">
+        <div class="term" aria-hidden="true"><div class="bar-top"><i></i><i></i><i></i>tree-preconditions</div><pre><span class="ln" style="--i:0"><span class="w">Note D</span>  <span class="c">← target</span></span>
+<span class="ln" style="--i:1">└─ Note C</span>
+<span class="ln" style="--i:2">   ├─ Note A</span>
+<span class="ln" style="--i:2">   └─ Note B</span>
+<span class="ln" style="--i:3"><span class="k">order: A B C D</span></span></pre></div>
+        <span>SAP Notes · árvore</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about" aria-labelledby="about-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="about-title"><span class="yr now">Sobre · Belo Horizonte, Brasil (UTC−3) · aberta a trabalho remoto</span>Agentes de IA para ERP, <em>mensuráveis</em> e confiáveis</h2>
+      <p>Desenho extensões Clean Core e integrações para o SAP S/4HANA, e levo agentes de IA para os processos de negócio com as avaliações (evals) e a observabilidade que provam que eles funcionam. Mais de 18 anos em SAP e mais de 20 em software, da pré-venda à entrega.</p>
+      <p>Comecei a escrever software em 2002 e ABAP em 2008. Hoje desenho a arquitetura de soluções SAP BTP e lidero a entrega delas: CAP, SAPUI5, SAP HANA Cloud, Integration Suite e agentes de IA com o SAP AI Core. Os nomes dos clientes ficam em sigilo; <a href="#clients">os casos com clientes</a> descrevem o tipo de trabalho, por setor.</p>
+      <div class="ctas">
+        <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">Fale comigo no LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+      </div>
+    </div>
+    <div>
+      <h3 class="path-title">Trajetória</h3>
+      <ol class="path">
+        <li><b>2002</b>Primeiro emprego em software</li>
+        <li><b>2008</b>Início no SAP ABAP</li>
+        <li><b>2015</b>Bacharelado em Sistemas de Informação, UFMG</li>
+        <li><b>Hoje</b>Arquiteta e tech lead de SAP BTP &amp; Business AI</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="tools-title">Ferramentas open source</h2>
+      <p>Ferramentas genéricas que escrevi do zero, a partir de problemas que resolvo toda semana. Cada página explica a abordagem e mostra a ferramenta rodando.</p>
+    </div>
+    <ol class="index">
+      <li>
+        <a class="row" href="../work/sap-cap-agent-harness/">
+          <div class="shot"><div class="term"><div class="bar-top"><i></i><i></i><i></i>srv/library-service.js</div><pre aria-label="Trecho do serviço CAP de exemplo feito com o harness: ele conta os empréstimos em aberto de um membro e recusa um novo com LOAN_LIMIT_REACHED"><span class="c">// a member may not hold more than maxLoans</span>
+<span class="k">const</span> { count } = <span class="k">await</span> SELECT.one
+  .from(Loans)
+  .columns(<span class="s">'count(1) as count'</span>)
+  .where({ member_ID, returnedAt: <span class="k">null</span> })
+<span class="k">if</span> (count &gt;= member.maxLoans)
+  <span class="k">return</span> req.reject(409, <span class="w">'LOAN_LIMIT_REACHED'</span>)</pre></div></div>
+          <div>
+            <h3><span class="repo">sap-cap-agent-harness</span>Um harness que torna agentes de código confiáveis no SAP CAP</h3>
+            <p>Regras, skills, um fluxo guiado por especificação e quality gates para o Claude Code e qualquer agente que leia o <code>AGENTS.md</code>. Cada edição é compilada e passa pelo linter na hora.</p>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="../work/mcp-sap-odata/">
+          <div class="shot"><div class="term"><div class="bar-top"><i></i><i></i><i></i>npm run smoke</div><pre aria-label="Trecho de uma saída real da ferramenta"><span class="c">odata_query</span> {"select":["ShipCountri"]}
+<span class="e">Invalid query for Orders:</span>
+- Unknown field "ShipCountri".
+  Did you mean <mark>"ShipCountry"</mark>?</pre></div></div>
+          <div>
+            <h3><span class="repo">mcp-sap-odata</span>Um servidor MCP que deixa agentes consultarem OData do SAP com segurança</h3>
+            <p>Somente leitura por padrão, confere cada consulta contra o <code>$metadata</code> antes que ela chegue ao SAP e limita os resultados para caberem no contexto do agente. V2 e V4.</p>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="../work/sap-ai-evals-starter/">
+          <div class="shot"><div class="specimen"><p class="label">Baseline check: PASSED</p><table><tbody><tr><th>field_accuracy</th><td class="ok">queda ≤ 2,0 pts ✓</td></tr><tr><th>out_of_list_rate</th><td class="ok">≤ 0,0% ✓</td></tr><tr><th>invented_value_rate</th><td class="ok">alta ≤ 3,0 pts ✓</td></tr><tr><th>cost_usd.per_case</th><td class="ok">alta ≤ 25% ✓</td></tr></tbody></table></div></div>
+          <div>
+            <h3><span class="repo">sap-ai-evals-starter</span>Evals para IA que preenche campos de documentos SAP</h3>
+            <p>Um golden set, métricas escritas como código, um modo offline que roda no CI de graça e uma baseline que quebra o build quando uma métrica piora.</p>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="../work/sap-notes-api/">
+          <div class="shot"><div class="specimen"><ul class="tree" aria-label="Exemplo de árvore de pré-requisitos"><li class="root"><span class="node"><span class="ord">4</span>Note D <em>alvo</em></span><ul><li><span class="node"><span class="ord">3</span>Note C</span><ul><li><span class="node"><span class="ord">1</span>Note A</span></li><li><span class="node"><span class="ord">2</span>Note B</span></li></ul></li></ul></li></ul></div></div>
+          <div>
+            <h3><span class="repo">sap-notes-api</span>SAP Notes como API REST, com árvores de pré-requisitos</h3>
+            <p>Entrega aos agentes o conteúdo completo de uma SAP Note, seus anexos e referências, e cada nota de que ela depende, na ordem de implementação.</p>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="clients" aria-labelledby="clients-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="clients-title">Trabalhos selecionados com clientes</h2>
+      <p>Os nomes dos clientes ficam em sigilo. Aqui está o tipo de trabalho, por setor, com os números que posso compartilhar.</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <ul class="cases">
+          <li><span class="ind">Manufatura</span><p>IA preenche notas de manutenção do SAP PM a partir de dados históricos. Um app móvel no SAP BTP permite que operadores criem uma nota em dois toques. Em produção.</p></li>
+          <li><span class="ind">Educação</span><p>Arquiteta e líder de desenvolvimento de uma automação em CAP que redistribui contratos de alunos após reestruturações societárias: até 1 milhão de contratos por execução, construída com desenvolvimento assistido por IA.</p></li>
+          <li><span class="ind">Pagamentos</span><p>Arquitetura de ponta a ponta e especificação guiada por spec de um motor de liquidação em SAP CAP e SAP HANA Cloud, dimensionado para cerca de 1,5 milhão de mensagens por dia.</p></li>
+          <li><span class="ind">Aeroporto</span><p>Líder técnica de uma equipe de 11 desenvolvedores que substituiu um sistema legado de faturamento por CAP, SAPUI5, SAP HANA Cloud e SAP Cloud Integration.</p></li>
+          <li><span class="ind">Distribuição de gás</span><p>App Android para entregas em campo e faturamento, com o SAP BTP SDK for Android e o SAP Mobile Services.</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Palestras, prêmios e publicações</h3>
+        <ul class="list">
+          <li><span class="when">2025 · SAP BTP Experience</span>Unlock SAP S/4HANA Cloud extensibility with SAP Build</li>
+          <li><span class="when">2025 · SAP BTP Experience</span>Artificial Intelligence that creates real-world results</li>
+          <li><span class="when">2024 · Prêmio</span>Vencedora, SAP Hack2Build</li>
+          <li><span class="when">2013 · Artigo</span><a href="https://homepages.dcc.ufmg.br/~william/papers/paper_2013_WVC_action.pdf">Action Recognition Applied to Monitor Domestic Animals</a>, com William R. Schwartz</li>
+        </ul>
+        <h3>Certificações</h3>
+        <ul class="list">
+          <li><span class="when">SAP Certified Associate</span>SAP Generative AI Developer</li>
+          <li><span class="when">SAP Certified Associate</span>Back-End Developer – ABAP Cloud</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="Mais">
+  <a href="../"><small>← Voltar</small><b>Início</b></a>
+  <a href="../research/"><small>Veja também →</small><b>Pesquisa, antes e agora</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Vamos construir algo que dê para medir.</h2>
+    <p>Aberta a vagas e projetos remotos e internacionais: arquitetura SAP BTP, agentes de IA para SAP e outros ERPs, e avaliação (evals) de funcionalidades com LLM.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ruth Keglevich</span>
+      <span>SAP e outros produtos SAP são marcas registradas da SAP SE. Este site é independente e não tem vínculo com a SAP.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

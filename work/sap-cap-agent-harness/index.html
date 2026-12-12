@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sap-cap-agent-harness: reliable coding agents on SAP CAP · Ruth Keglevich</title>
+<meta name="description" content="Rules, skills, a spec-driven workflow and quality gates that make coding agents reliable on SAP CAP and SAPUI5 projects.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/work/sap-cap-agent-harness/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/work/sap-cap-agent-harness/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/work/sap-cap-agent-harness/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/work/sap-cap-agent-harness/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/work/sap-cap-agent-harness/">
+<meta property="og:title" content="sap-cap-agent-harness: reliable coding agents on SAP CAP">
+<meta property="og:description" content="Rules, skills, a spec-driven workflow and quality gates that make coding agents reliable on SAP CAP and SAPUI5 projects.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/sap-cap-agent-harness.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A harness that makes coding agents reliable on SAP CAP (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/min.css">
+<script defer src="../../assets/site.js"></script>
+<script defer src="../../assets/menu.js"></script>
+<script defer src="../../assets/thread-data.js"></script>
+<script defer src="../../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../research/">Research</a></li>
+        <li><a href="../../work/" aria-current="true">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../pt/work/sap-cap-agent-harness/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../../work/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Work</a>
+    <h1 id="title">A harness that makes coding agents reliable on SAP CAP</h1>
+    <p class="sub">Coding agents write plausible CAP and UI5 code that fails in predictable ways. Better prompts don't fix that. Checks the agent runs on its own work do, together with a process that makes it write down what it will build before it builds it.</p>
+    <dl class="facts">
+      <div><dt>For</dt><dd>Claude Code and any agent that reads <code class="bare">AGENTS.md</code></dd></div>
+      <div><dt>Stack</dt><dd>SAP CAP (Node.js), SAPUI5, Jest, QUnit, UI5 linter</dd></div>
+      <div><dt>Licence</dt><dd>MIT</dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/ruthkb/sap-cap-agent-harness">ruthkb/sap-cap-agent-harness</a></dd></div>
+    </dl>
+    <figure class="hero-figure">
+      <div class="term"><div class="bar-top"><i></i><i></i><i></i>example/ · the service the agent built, and the gates it passed</div><pre aria-label="Excerpt of the example: the Loans entity in CDS, the handler that rejects a loan over the member's limit, and npm run gates passing"><span class="c">// db/schema.cds</span>
+<span class="k">entity</span> Loans : cuid, managed {
+  book       : Association to Books   <span class="s">@mandatory @assert.target</span>;
+  member     : Association to Members <span class="s">@mandatory @assert.target</span>;
+  dueDate    : Date;
+  returnedAt : Timestamp;
+}
+
+<span class="c">// srv/library-service.js</span>
+<span class="k">if</span> (count &gt;= member.maxLoans)
+  <span class="k">return</span> req.reject(409, <span class="w">'LOAN_LIMIT_REACHED'</span>, [member.maxLoans])
+
+<span class="c">$ npm run gates</span>
+  check:model <span class="k">ok</span>   lint:cds <span class="k">ok</span>   lint:ui5 <span class="k">ok</span>   test <span class="k">ok</span>   test:ui <span class="k">ok</span></pre></div>
+      <figcaption>From the example in the repository: a lending desk for a small library, built by an agent working inside the harness. Books and members are sample data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="summary" aria-label="Summary">
+  <div class="wrap summary-grid">
+    <div>
+      <p class="lead">The model is the engine. The harness is everything around it in your repository: the rules it reads, the knowledge it loads when needed, the process it follows, the tools it calls and the feedback it gets after every edit.</p>
+    </div>
+    <div class="table-wrap flush">
+      <table class="data">
+        <thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Rules</strong></td><td>Project conventions read at the start of every session</td></tr>
+          <tr><td><strong>Knowledge</strong></td><td>Skills for CAP services, UI5 apps, testing and gates</td></tr>
+          <tr><td><strong>Process</strong></td><td>Spec → plan → tasks, with your approval in between</td></tr>
+          <tr><td><strong>Tools</strong></td><td>CAP and UI5 MCP servers: official docs, not the model's memory</td></tr>
+          <tr><td><strong>Feedback</strong></td><td>Every edit compiled or linted at once; full gates at the end</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="flow-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="flow-title">How a feature flows</h2>
+      <p>The <b>spec</b> holds what and why: acceptance criteria, and each one becomes a test. The <b>plan</b> holds how: model, API, which handler phase, UI, test map. <b>Tasks</b> are small steps that each end with a check.</p>
+      <p>The agent stops after the spec and after the plan. It never commits or pushes; a human approves and commits.</p>
+      <p>To try it, open an agent in the repository and ask it to implement <code>specs/002-renew-a-loan</code>. It writes the plan and stops, then works task by task while the hook keeps it honest.</p>
+    </div>
+    <figure class="fig">
+      <div class="specimen">
+        <ol class="flow">
+          <li><div><b>request → <code>spec.md</code></b><span>you approve</span></div></li>
+          <li><div><b><code>plan.md</code></b><span>you approve</span></div></li>
+          <li><div><b><code>tasks.md</code></b><span>each task ends with a check</span></div></li>
+          <li><div><b>Hook on every edit</b><span>Does the CDS model compile? Is ui5lint clean? Fix it now if not.</span></div></li>
+          <li class="done"><div><b><code>npm run gates</code></b><span>before you review and commit</span><br><span class="gate">check:model</span><span class="gate">lint:cds</span><span class="gate">lint:ui5</span><span class="gate">test</span><span class="gate">test:ui</span></div></li>
+        </ol>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="caught-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="caught-title"><span class="yr now">Real, not a benchmark</span>What the gates caught</h2>
+      <p>The example app was written by an agent following this harness. Six problems slipped into its first draft. Five were caught by a gate, not by a person.</p>
+      <p>The sixth is the loop the harness is built for. A manual check found that OData V4 passes formatted values to formatters. The fix became a rule in <code>AGENTS.md</code> and in a skill, so the next feature does not repeat it.</p>
+      <figure class="fig">
+        <div class="term"><div class="bar-top"><i></i><i></i><i></i>POST /odata/v4/library/Loans</div><pre><span class="c">// a second open loan for a member whose limit is 1</span>
+{"error":{
+  "message":"This member already has 1 open loans,
+             the maximum allowed.",
+  "code":<span class="k">"LOAN_LIMIT_REACHED"</span>}}</pre></div>
+        <figcaption>A rule from spec 001, enforced by the running service with a translatable message key instead of <code>throw new Error()</code>.</figcaption>
+      </figure>
+    </div>
+    <figure class="fig">
+      <div class="table-wrap flush">
+        <table class="data">
+          <thead><tr><th scope="col">#</th><th scope="col">Problem in the first draft</th><th scope="col">Caught by</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><code>valueHelpOnly</code>, deprecated since UI5 1.119</td><td>ui5lint</td></tr>
+            <tr><td>2</td><td><code>manifest.json</code> still on version 1.x</td><td>ui5lint</td></tr>
+            <tr><td>3</td><td>A binding type referenced as a global name</td><td>ui5lint</td></tr>
+            <tr><td>4</td><td>QUnit used without being declared</td><td>ESLint</td></tr>
+            <tr><td>5</td><td><code>PATCH</code> on loans answered 401 instead of “not supported”</td><td>acceptance test</td></tr>
+            <tr><td>6</td><td>Status showed “NaN days overdue”, colours wrong</td><td>manual check → new rule</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>From <a href="https://github.com/ruthkb/sap-cap-agent-harness/blob/main/docs/before-after.md">docs/before-after.md</a>, which also lists the honest caveats.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="ba-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="ba-title"><span class="yr then">Illustrative</span>The same request, with and without</h2>
+      <p>Request: “Members should be able to renew a loan, at most twice.” The left column is written from failure patterns commonly seen when agents work on CAP and UI5 without project context. It is not a measured benchmark.</p>
+    </div>
+    <div class="table-wrap flush">
+      <table class="data">
+        <thead><tr><th scope="col">Without the harness</th><th scope="col">With the harness</th></tr></thead>
+        <tbody>
+          <tr><td>Codes immediately, guesses open questions</td><td>Spec and plan first, approved by you</td></tr>
+          <tr><td>Validation and writes mixed in one handler</td><td><code>before</code> validates, <code>on</code> writes, <code>after</code> enriches</td></tr>
+          <tr><td>Read, then write: two clicks break the limit</td><td>Conditional update with a row-count check</td></tr>
+          <tr><td><code>throw new Error('...')</code>, English only</td><td><code>req.reject(409, 'KEY')</code>, every locale</td></tr>
+          <tr><td>UI5 globals, deprecated APIs, hard-coded texts</td><td>Caught by ui5lint seconds after the edit</td></tr>
+          <tr><td>One happy-path test</td><td>One test per acceptance criterion</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="choices-title">
+  <div class="wrap">
+    <h2 id="choices-title" class="read">Design choices</h2>
+    <ul class="caveats">
+      <li><b>Small and local</b><p>SQLite in memory and UI5 from the CDN. No BTP account needed. Deployment and Fiori elements are out of scope.</p></li>
+      <li><b>Declarative before imperative</b><p>Validation goes into CDS annotations; handlers keep what CDS cannot express.</p></li>
+      <li><b>Every mistake becomes a check</b><p>When something slips through, add a test, a lint rule or a line in <code>AGENTS.md</code>, not a longer prompt.</p></li>
+      <li><b>Humans approve and commit</b><p>The agent stops after the spec and after the plan, and never commits or pushes.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-title">
+  <div class="wrap">
+    <h2 id="run-title" class="read">Run it yourself</h2>
+    <div class="block-grid">
+      <div class="text">
+        <p>Node.js 22 or later, two minutes. To use it in your own project, copy <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.mcp.json</code>, <code>.claude/</code> and the spec templates, then add the gate scripts.</p>
+        <p><a class="btn ghost" href="https://github.com/ruthkb/sap-cap-agent-harness">Open the repository</a></p>
+      </div>
+      <pre class="code"><code>git clone https://github.com/ruthkb/sap-cap-agent-harness.git
+cd sap-cap-agent-harness/example
+npm install
+npm run watch   # http://localhost:4004/loans/webapp/index.html
+npm run gates</code></pre>
+    </div>
+    <figure class="fig app-shot">
+      <div class="frame white"><picture><source srcset="../../assets/img/cap/lending-desk.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/cap/lending-desk.webp" width="1920" height="660" alt="SAPUI5 Lending Desk app: a table of open loans with book, member, due date, a red '2521 days overdue' and green 'Due in 14 days' statuses, and Return buttons"></picture></div>
+      <figcaption>The SAPUI5 app from the example, running locally after <code>npm run watch</code>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="More work">
+  <a href="../../work/"><small>← Back</small><b>All tools and client work</b></a>
+  <a href="../mcp-sap-odata/"><small>Next →</small><b>An MCP server for SAP OData</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Let's build something you can measure.</h2>
+    <p>Open to remote and international roles and projects: SAP BTP architecture, AI agents for SAP and other ERPs, and evals for LLM features.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer"><div class="wrap"><span>© 2026 Ruth Keglevich</span><span>SAP and other SAP products are trademarks of SAP SE. This site is independent and not affiliated with SAP.</span></div></div>
+</footer>
+</body>
+</html>

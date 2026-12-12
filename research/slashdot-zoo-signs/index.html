@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friend or foe in a social network · Ruth Keglevich</title>
+<meta name="description" content="My 2014 Slashdot Zoo coursework, rebuilt: users as DNA-like sequences and classic classifiers next to balance-theory triads and a signed graph network, on the same split.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/research/slashdot-zoo-signs/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/research/slashdot-zoo-signs/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/research/slashdot-zoo-signs/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/research/slashdot-zoo-signs/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/research/slashdot-zoo-signs/">
+<meta property="og:title" content="Friend or foe in a social network">
+<meta property="og:description" content="My 2014 Slashdot Zoo coursework, rebuilt: users as DNA-like sequences and classic classifiers next to balance-theory triads and a signed graph network, on the same split.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/slashdot-zoo-signs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Friend or foe in a social network (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/min.css">
+<script defer src="../../assets/site.js"></script>
+<script defer src="../../assets/menu.js"></script>
+<script defer src="../../assets/thread-data.js"></script>
+<script defer src="../../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../research/" aria-current="true">Research</a></li>
+        <li><a href="../../work/">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../pt/research/slashdot-zoo-signs/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../../research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Research</a>
+    <h1 id="title">Friend or foe in a social network</h1>
+    <p class="sub">In 2014 two UFMG courses met the same dataset: the Slashdot Zoo, where users tag each other as friend or foe. I treated users as DNA-like sequences and ran classic classifiers. The rebuild models the network as a signed graph, as my 2014 report had suggested, and re-checks every 2014 number.</p>
+    <dl class="facts">
+      <div><dt>Courses</dt><dd>Machine Learning · Algorithms for Bioinformatics, UFMG 2014</dd></div>
+      <div><dt>Then</dt><dd>PHP, Matlab <code class="bare">seqpdist</code>, RapidMiner</dd></div>
+      <div><dt>Now</dt><dd>Triads + logistic regression, signed GCN</dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/ruthkb/slashdot-zoo-signs">ruthkb/slashdot-zoo-signs</a></dd></div>
+    </dl>
+    <div class="block-grid" style="align-items:end">
+      <figure class="hero-figure">
+        <div class="frame white narrow"><picture><source srcset="../../assets/img/slashdot/mds.avif" type="image/avif"><img fetchpriority="high" decoding="async" src="../../assets/img/slashdot/mds.webp" width="780" height="650" alt="3-D scatter from classical MDS: 2,762 users form one dense core with a few points far away"></picture></div>
+        <figcaption>A re-creation of the 2014 Figure 2: 2,762 users placed by the distance between their relationship sequences. One dense core, a few outliers.</figcaption>
+      </figure>
+      <figure class="hero-figure">
+        <div class="specimen">
+          <p class="label">Balance theory, in four triangles</p>
+          <div class="triads"><figure><svg viewBox="0 0 120 108" aria-hidden="true"><line class="pos" x1="60" y1="14" x2="16" y2="92" stroke-width="3"/><line class="pos" x1="60" y1="14" x2="104" y2="92" stroke-width="3"/><line class="pos" x1="16" y1="92" x2="104" y2="92" stroke-width="3"/><circle cx="60" cy="14" r="10"/><circle cx="16" cy="92" r="10"/><circle cx="104" cy="92" r="10"/></svg>balanced: friends of friends</figure><figure><svg viewBox="0 0 120 108" aria-hidden="true"><line class="pos" x1="60" y1="14" x2="16" y2="92" stroke-width="3"/><line class="neg" x1="60" y1="14" x2="104" y2="92" stroke-width="3"/><line class="neg" x1="16" y1="92" x2="104" y2="92" stroke-width="3"/><circle cx="60" cy="14" r="10"/><circle cx="16" cy="92" r="10"/><circle cx="104" cy="92" r="10"/></svg>balanced: the enemy of my enemy</figure><figure><svg viewBox="0 0 120 108" aria-hidden="true"><line class="pos" x1="60" y1="14" x2="16" y2="92" stroke-width="3"/><line class="pos" x1="60" y1="14" x2="104" y2="92" stroke-width="3"/><line class="neg" x1="16" y1="92" x2="104" y2="92" stroke-width="3"/><circle cx="60" cy="14" r="10"/><circle cx="16" cy="92" r="10"/><circle cx="104" cy="92" r="10"/></svg>unbalanced: two friends at odds</figure><figure><svg viewBox="0 0 120 108" aria-hidden="true"><line class="neg" x1="60" y1="14" x2="16" y2="92" stroke-width="3"/><line class="neg" x1="60" y1="14" x2="104" y2="92" stroke-width="3"/><line class="neg" x1="16" y1="92" x2="104" y2="92" stroke-width="3"/><circle cx="60" cy="14" r="10"/><circle cx="16" cy="92" r="10"/><circle cx="104" cy="92" r="10"/></svg>unbalanced: three foes</figure></div>
+          <p>teal solid = friend · amber dashed = foe</p>
+        </div>
+        <figcaption>What the 2026 models count: for each edge, the triangles it closes with common neighbours.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="summary" aria-label="Summary">
+  <div class="wrap summary-grid">
+    <div>
+      <p class="lead">Re-running 2014 taught me more than the 2014 reports did. The 76.8% was the “always friend” rate. The famous 85.8% was predicting a different column. The sequence idea does not survive counting. Balance theory finds about two thirds of the foes.</p>
+    </div>
+    <div>
+      <div class="tn">
+        <div class="side then"><span class="label">2014 · as reported</span><b>76.8%</b><small>accuracy, friend vs. foe</small></div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="side now"><span class="label">2026 · re-run, foe AUC</span><b>0.72 → 0.918</b><small>2014 decision tree vs. triads / signed GCN</small></div>
+      </div>
+      <p class="note">Friends are 76.7% of edges, so accuracy flatters any model that ignores foes; foe AUC and foe recall are the honest measures. SNAP Slashdot Zoo, 516,575 signed edges. Test set: 154,972 edges, 70% train / 30% test, seed 1992.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="then-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="then-title"><span class="yr then">2014 · two approaches</span>Users as sequences, edges as rows</h2>
+      <ul>
+        <li><b>Bioinformatics.</b> Each user's row of the network becomes a sequence of 0, 1 and 2 (no edge, friend, foe), 77,357 positions long. Users are compared with Matlab's <code>seqpdist</code> and clustered, as if they were DNA.</li>
+        <li><b>Data mining.</b> Each edge becomes a row, <i>from-id, to-id → sign</i>, for a Decision Tree, Naive Bayes and k-NN in RapidMiner. A second approach added a reciprocity column: fan, freak or neutral.</li>
+      </ul>
+      <p>The code (PHP, Matlab, RapidMiner) is gone. Both reports survived, and <a href="https://github.com/ruthkb/slashdot-zoo-signs/blob/main/METHOD.md">METHOD.md</a> rebuilds every step from them and marks each choice they leave open.</p>
+    </div>
+    <figure class="fig">
+      <p class="chart-title">Can the 2014 numbers be reproduced?</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">2014 claim</th><th scope="col">Re-run</th></tr></thead>
+          <tbody>
+            <tr><td>Tree and Naive Bayes, 76.78%</td><td><strong>Yes</strong>, but that is the “always friend” rate. Both predicted no foes.</td></tr>
+            <tr><td>k-NN, 70.06%</td><td><strong>Close</strong>: 73.1%. RapidMiner's tie-breaking is not documented.</td></tr>
+            <tr><td>Tree with reciprocity, 85.80%</td><td><strong>Yes</strong>, 85.77%, but only when the label is fan / freak / neutral. The majority class alone gives 83.6%.</td></tr>
+            <tr><td>Sequence clusters “mostly of friends”</td><td><strong>No.</strong> Friends are closer than foes 53.7% of the time; 50% is chance.</td></tr>
+            <tr><td>Linear regression, 73.25%</td><td><strong>No.</strong> The slice as described has one non-zero label in 1,000.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Over 77,357 mostly empty positions, sequence distance mostly measures how many edges a user has.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="now-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="now-title"><span class="yr now">2026 · the fix my 2014 report suggested</span>Model it as a signed graph</h2>
+      <p>The 2014 report ends with <i>“model the problem as a directed graph”</i>. That is what the rebuild does, with two deliberately different models:</p>
+      <ul>
+        <li><b>Triads + logistic regression</b> (Leskovec et al., 2010): 23 numbers per edge, the degrees of both users and the counts of each kind of triangle the edge closes. 11 seconds.</li>
+        <li><b>Signed GCN</b> (Derr et al., 2018): a two-layer graph network in plain PyTorch, on a laptop CPU. 434 seconds.</li>
+      </ul>
+      <p>Every feature and every message-passing step uses training edges only. Both land on the same foe AUC: on this graph, balance theory does most of the work.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">Foe AUC on the test set</p>
+      <p class="chart-sub">154,972 edges; 0.5 is guessing</p>
+      <table class="bars" style="--scale:1">
+        <thead><tr><th scope="col">Model</th><th scope="col">Foe AUC</th></tr></thead>
+        <tbody>
+          <tr class="base"><th scope="row">Always “friend”</th><td><div class="bar"><i style="--v:.5;--scale:1"></i><span>0.500</span></div></td></tr>
+          <tr class="then"><th scope="row">2014 Naive Bayes<small>finds 0% of foes</small></th><td><div class="bar"><i style="--v:.556;--scale:1"></i><span>0.556</span></div></td></tr>
+          <tr class="then"><th scope="row">2014 k-NN<small>finds 42% of foes</small></th><td><div class="bar"><i style="--v:.623;--scale:1"></i><span>0.623</span></div></td></tr>
+          <tr class="then"><th scope="row">2014 Decision Tree<small>finds 19% of foes</small></th><td><div class="bar"><i style="--v:.716;--scale:1"></i><span>0.716</span></div></td></tr>
+          <tr class="now best"><th scope="row">Triads + logistic regression<small>finds 62.5% of foes</small></th><td><div class="bar"><i style="--v:.918;--scale:1"></i><span>0.918</span></div></td></tr>
+          <tr class="now best"><th scope="row">Signed GCN<small>finds 66.1% of foes</small></th><td><div class="bar"><i style="--v:.918;--scale:1"></i><span>0.918</span></div></td></tr>
+        </tbody>
+      </table>
+      <figcaption class="note">Accuracy: 76.7%, 76.7%, 73.1%, 78.7%, 87.1% and 87.4%. On edges with at least 25 common neighbours, as Leskovec evaluated, the triad model reaches 0.978.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-title">
+  <div class="wrap">
+    <h2 id="run-title" class="read">Run it yourself</h2>
+    <div class="block-grid">
+      <div class="text">
+        <p>Python on CPU. One script downloads the SNAP file (1.8 MB), runs all four steps and writes the comparison table, in about 15 minutes, most of it the graph network.</p>
+        <p class="note">Data: J. Leskovec, D. Huttenlocher, J. Kleinberg, <i>Signed Networks in Social Media</i>, CHI 2010; SNAP. Not redistributed.</p>
+        <p><a class="btn ghost" href="https://github.com/ruthkb/slashdot-zoo-signs">Open the repository</a></p>
+      </div>
+      <pre class="code"><code>python -m venv .venv
+.venv\Scripts\python -m pip install numpy scipy scikit-learn matplotlib
+.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.venv\Scripts\python scripts\run_all.py --fresh</code></pre>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="More research">
+  <a href="../libras-action-recognition/"><small>← Previous</small><b>Translating Brazilian Sign Language</b></a>
+  <a href="../art-movement-recognition/"><small>Next →</small><b>Which art movement is this painting?</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Let's build something you can measure.</h2>
+    <p>Open to remote and international roles and projects: SAP BTP architecture, AI agents for SAP and other ERPs, and evals for LLM features.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer"><div class="wrap"><span>© 2026 Ruth Keglevich</span><span>SAP and other SAP products are trademarks of SAP SE. This site is independent and not affiliated with SAP.</span></div></div>
+</footer>
+</body>
+</html>

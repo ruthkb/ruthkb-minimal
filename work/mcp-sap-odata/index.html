@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-sap-odata: an MCP server for SAP OData · Ruth Keglevich</title>
+<meta name="description" content="A minimal, secure-by-default MCP server that lets AI agents explore and query SAP OData V2 and V4 services.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/work/mcp-sap-odata/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/work/mcp-sap-odata/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/work/mcp-sap-odata/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/work/mcp-sap-odata/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/work/mcp-sap-odata/">
+<meta property="og:title" content="mcp-sap-odata: an MCP server for SAP OData">
+<meta property="og:description" content="A minimal, secure-by-default MCP server that lets AI agents explore and query SAP OData V2 and V4 services.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/mcp-sap-odata.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An MCP server that lets agents query SAP OData safely (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/min.css">
+<script defer src="../../assets/site.js"></script>
+<script defer src="../../assets/menu.js"></script>
+<script defer src="../../assets/thread-data.js"></script>
+<script defer src="../../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../research/">Research</a></li>
+        <li><a href="../../work/" aria-current="true">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../pt/work/mcp-sap-odata/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../../work/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Work</a>
+    <h1 id="title">An MCP server that lets agents query SAP OData safely</h1>
+    <p class="sub">Point it at one OData service and an agent such as Claude can discover the entity sets, read the metadata and run validated queries, without being able to change anything unless you explicitly allow it.</p>
+    <dl class="facts">
+      <div><dt>Protocols</dt><dd>OData V2 and V4, detected from <code class="bare">$metadata</code></dd></div>
+      <div><dt>Size</dt><dd>About 2,000 lines of TypeScript, 3 runtime dependencies</dd></div>
+      <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/ruthkb/mcp-sap-odata">ruthkb/mcp-sap-odata</a></dd></div>
+    </dl>
+    <figure class="hero-figure">
+      <div class="term">
+        <div class="bar-top"><i></i><i></i><i></i>npm run smoke · public Northwind V2 service</div>
+<pre aria-label="Real output of the smoke test"><span class="c">### odata_list_entity_sets {"search":"order"}</span>
+{"total":5,"returned":5,"entitySets":[{"name":"Order_Details","keys":["OrderID","ProductID"]}, … {"name":"Orders","keys":["OrderID"]}]}
+
+<span class="c">### odata_query</span> {"entitySet":"Orders","filter":"ShipCountry eq 'Germany'",
+               "select":["OrderID","OrderDate","Freight","<span class="k">Customer/CompanyName</span>"],"orderby":"OrderDate desc","top":3,"count":true}
+{"returned":3,<span class="s">"hasMore":true,"nextSkip":3</span>,"totalCount":122,"rows":[
+  {"Customer":{"CompanyName":"Lehmanns Marktstand"},"OrderID":11070,"OrderDate":<span class="s">"1998-05-05T00:00:00.000Z"</span>,"Freight":"136.0000"}, …]}
+
+<span class="c">### odata_query {"entitySet":"Orders","select":["ShipCountri"]}</span>
+<span class="w">{"level":"warn","msg":"tool call failed","tool":"odata_query","error":"InvalidRequestError","durationMs":2}</span>
+<span class="e">Invalid query for Orders:</span>
+- Unknown field "ShipCountri" (type Order). Did you mean <mark>"ShipCountry"</mark>?
+Use odata_describe_entity to see the available fields.</pre>
+      </div>
+      <figcaption>Real output, abridged, from the repository's smoke test against the public Northwind demo service. The invented field never reaches the server: it is caught against <code class="bare">$metadata</code> in 2 ms.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="summary" aria-label="Summary">
+  <div class="wrap summary-grid">
+    <div>
+      <p class="lead">There are several OData MCP servers already. This one is deliberately small and opinionated: five stable read tools instead of hundreds of generated ones, every query validated before it reaches SAP, and every result sized to fit an agent's context.</p>
+    </div>
+    <div class="table-wrap flush">
+      <table class="data">
+        <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>odata_service_info</code></td><td>Version, entity sets, access mode, limits</td></tr>
+          <tr><td><code>odata_list_entity_sets</code></td><td>Entity sets with keys, optional search</td></tr>
+          <tr><td><code>odata_describe_entity</code></td><td>Fields, keys, navigation, what is allowed</td></tr>
+          <tr><td><code>odata_query</code></td><td>filter, select, expand, orderby, paging</td></tr>
+          <tr><td><code>odata_get_entity</code></td><td>One entity by key, composite keys too</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="safe-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="safe-title">Read-only, for real</h2>
+      <ul>
+        <li><b>Write tools are not even registered</b> unless <code>ODATA_ALLOW_WRITE=true</code>, and then only for the entity sets you list. “Write to everything” is not an option.</li>
+        <li><b>No free-form URLs.</b> The agent sends entity set names, field paths and values; the server checks them against <code>$metadata</code> and escapes them. It cannot be made to call other hosts or paths.</li>
+        <li><b>Least privilege.</b> Whatever the technical user can do in SAP is the upper bound. The server only narrows it.</li>
+        <li><b>Redacted logs.</b> Secrets and tokens are masked; the audit log records the call, never the business data.</li>
+      </ul>
+    </div>
+    <figure class="fig">
+      <div class="specimen">
+        <ol class="flow">
+          <li><div><b>Agent calls a tool</b><span>entity set, fields, filter: never a URL</span></div></li>
+          <li><div><b>Validate against <code>$metadata</code></b><span>select, expand, orderby and filter; unknown names get a suggestion</span></div></li>
+          <li><div><b>Build the V2 or V4 request</b><span>key literals per version, nested <code>$expand</code> for V4</span></div></li>
+          <li><div><b>Call SAP</b><span>basic, OAuth 2.0 or API key; CSRF and cookies for writes</span></div></li>
+          <li class="done"><div><b>Normalise and cap</b><span>one shape for V2 and V4, cut by rows and bytes, with <code>hasMore</code> and <code>nextSkip</code></span></div></li>
+        </ol>
+      </div>
+      <figcaption>What happens between the agent and SAP Gateway, S/4HANA or a CAP service.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="ctx-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="ctx-title">A context budget, and one shape for V2 and V4</h2>
+      <p>Every result is capped by rows and by bytes, about 10k tokens by default, and says so. The agent pages on with <code>skip</code>. Selecting only the needed fields gets more rows per call.</p>
+      <p><code>__metadata</code>, <code>__deferred</code> and <code>@odata.*</code> noise is removed, <code>/Date(…)/</code> becomes ISO 8601, and one path syntax, <code>Supplier/CompanyName</code>, works for both versions.</p>
+    </div>
+    <figure class="fig">
+      <div class="term"><div class="bar-top"><i></i><i></i><i></i>a result that was cut</div><pre>{
+  "returned": 12,
+  <span class="k">"hasMore": true,
+  "nextSkip": 12,</span>
+  "notes": ["Result cut to 12 rows to stay within
+             40000 bytes ..."]
+}</pre></div>
+      <figcaption>From the README. The server asks the service for one row more than it returns, so it knows whether more exists without a separate count.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-title">
+  <div class="wrap">
+    <h2 id="run-title" class="read">Run it yourself</h2>
+    <div class="block-grid">
+      <div class="text">
+        <p>Node.js 20 or later. The public Northwind service needs no SAP account. For SAP, set the service URL and one of basic authentication, OAuth 2.0 client credentials or an API key. The test suite runs fully offline against fixtures of a fictional plant-maintenance service.</p>
+        <p><a class="btn ghost" href="https://github.com/ruthkb/mcp-sap-odata">Open the repository</a></p>
+      </div>
+      <pre class="code"><code>npm ci &amp;&amp; npm run build
+claude mcp add northwind \
+  -e ODATA_SERVICE_URL=https://services.odata.org/V2/Northwind/Northwind.svc/ \
+  -- node /absolute/path/to/mcp-sap-odata/dist/index.js</code></pre>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="More work">
+  <a href="../sap-cap-agent-harness/"><small>← Previous</small><b>An agent harness for SAP CAP</b></a>
+  <a href="../sap-ai-evals-starter/"><small>Next →</small><b>Evals for AI that fills SAP fields</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Let's build something you can measure.</h2>
+    <p>Open to remote and international roles and projects: SAP BTP architecture, AI agents for SAP and other ERPs, and evals for LLM features.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer"><div class="wrap"><span>© 2026 Ruth Keglevich</span><span>SAP and other SAP products are trademarks of SAP SE. This site is independent and not affiliated with SAP.</span></div></div>
+</footer>
+</body>
+</html>

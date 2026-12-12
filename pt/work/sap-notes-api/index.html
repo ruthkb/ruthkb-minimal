@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sap-notes-api: SAP Notes como API REST · Ruth Keglevich</title>
+<meta name="description" content="Uma API REST para SAP Notes: conteúdo completo, anexos, referências e a árvore completa de pré-requisitos na ordem de implementação, feita para alimentar agentes de IA.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/pt/work/sap-notes-api/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/work/sap-notes-api/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/work/sap-notes-api/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/work/sap-notes-api/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/pt/work/sap-notes-api/">
+<meta property="og:title" content="sap-notes-api: SAP Notes como API REST">
+<meta property="og:description" content="Uma API REST para SAP Notes: conteúdo completo, anexos, referências e a árvore completa de pré-requisitos na ordem de implementação, feita para alimentar agentes de IA.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/pt/sap-notes-api.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SAP Notes como API REST, com árvores de pré-requisitos (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/min.css">
+<script defer src="../../../assets/site.js"></script>
+<script defer src="../../../assets/menu.js"></script>
+<script defer src="../../../assets/thread-data.js"></script>
+<script defer src="../../../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="../../research/">Pesquisa</a></li>
+        <li><a href="../../work/" aria-current="true">Trabalho</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../../work/sap-notes-api/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../../work/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Trabalho</a>
+    <h1 id="title">SAP Notes como API REST, com árvores de pré-requisitos</h1>
+    <p class="sub">Um agente que implementa uma SAP Note precisa saber antes cada nota de que ela depende, em ordem. Esta API entrega a nota completa, seus anexos e referências, e a árvore inteira de pré-requisitos para um componente de software e uma versão.</p>
+    <dl class="facts">
+      <div><dt>Autenticação</dt><dd>O seu próprio certificado SAP Passport, via Playwright</dd></div>
+      <div><dt>Roda em</dt><dd>Node.js, Docker, Cloud Foundry</dd></div>
+      <div><dt>Baseado em</dt><dd><a href="https://github.com/marianfoo/mcp-sap-notes">mcp-sap-notes</a>, de Marian Zeis (Apache-2.0)</dd></div>
+      <div><dt>Código</dt><dd><a href="https://github.com/ruthkb/sap-notes-api">ruthkb/sap-notes-api</a></dd></div>
+    </dl>
+    <figure class="hero-figure">
+      <div class="specimen">
+        <div class="block-grid mid">
+          <div>
+            <p class="label">GET /api/note/{noteId}/tree-preconditions?softwareComponent=S4CORE&amp;version=108</p>
+            <ul class="tree" aria-label="Árvore de pré-requisitos esquemática">
+              <li class="root"><span class="node"><span class="ord">6</span>Note F <em>a nota que você quer</em></span>
+                <ul>
+                  <li><span class="node"><span class="ord">4</span>Note D</span>
+                    <ul>
+                      <li><span class="node"><span class="ord">1</span>Note A</span></li>
+                      <li><span class="node"><span class="ord">2</span>Note B</span></li>
+                    </ul>
+                  </li>
+                  <li><span class="node"><span class="ord">5</span>Note E</span>
+                    <ul>
+                      <li><span class="node"><span class="ord">3</span>Note C</span></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p class="label">Ordem de implementação</p>
+            <ol class="flow">
+              <li><div><b>Note A</b><span>sem pré-requisitos pendentes</span></div></li>
+              <li><div><b>Note B</b></div></li>
+              <li><div><b>Note C</b></div></li>
+              <li><div><b>Note D</b><span>depois de A e B</span></div></li>
+              <li><div><b>Note E</b><span>depois de C</span></div></li>
+              <li class="done"><div><b>Note F</b><span>o alvo, por último</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <figcaption>Esquema: o que o endpoint da árvore devolve, com notas fictícias. SAP Notes são conteúdo da SAP e não aparecem aqui.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="summary" aria-label="Resumo">
+  <div class="wrap summary-grid">
+    <div>
+      <p class="lead">Transformei um servidor MCP numa API REST e depois acrescentei o que os agentes precisavam na prática: árvores de pré-requisitos, anexos, referências e deploy em contêiner. Ela foi feita para alimentar agentes que analisam e implementam SAP Notes.</p>
+    </div>
+    <div class="table-wrap flush">
+      <table class="data">
+        <thead><tr><th scope="col">Endpoint</th><th scope="col">Devolve</th></tr></thead>
+        <tbody>
+          <tr><td><code>/api/note/{id}</code></td><td>Conteúdo completo e metadados</td></tr>
+          <tr><td><code>…/attachments</code></td><td>Anexos da nota</td></tr>
+          <tr><td><code>…/references</code></td><td>Notas referenciadas</td></tr>
+          <tr><td><code>…/preconditions</code></td><td>Pré-requisitos para um componente e uma versão</td></tr>
+          <tr><td><code>…/tree-preconditions</code></td><td>A árvore inteira, na ordem de implementação</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="how-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="how-title">Conectada como você, com cache por horas</h2>
+      <p>A primeira chamada entra no SAP com o seu certificado SAP Passport, usando o Playwright para passar pelo fluxo de autenticação, e guarda a sessão em cache por 12 horas por padrão. Daí em diante, cada requisição roda com a sua própria identidade SAP.</p>
+      <p>Num contêiner, o certificado vem de uma variável de ambiente ou de um user-provided service do Cloud Foundry e nunca fica gravado na imagem. Em produção, o servidor se recusa a iniciar sem uma API key.</p>
+    </div>
+    <figure class="fig">
+      <div class="specimen">
+        <ol class="flow">
+          <li><div><b>Agente</b><span>pede uma nota e a árvore dela, com <code>x-api-key</code></span></div></li>
+          <li><div><b>sap-notes-api</b><span>serviço REST em Node.js, local, Docker ou Cloud Foundry</span></div></li>
+          <li><div><b>Playwright + SAP Passport</b><span>autentica uma vez, sessão em cache</span></div></li>
+          <li class="done"><div><b>SAP Notes</b><span>conteúdo, anexos, referências, pré-requisitos</span></div></li>
+        </ol>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="resp-title">
+  <div class="wrap">
+    <h2 id="resp-title" class="read">Uso responsável</h2>
+    <ul class="caveats">
+      <li><b>A sua identidade</b><p>Use o seu próprio certificado e o seu S-user. Cada requisição roda como você.</p></li>
+      <li><b>Conteúdo da SAP</b><p>SAP Notes são conteúdo da SAP: use-as dentro da sua organização e não as redistribua.</p></li>
+      <li><b>Nunca aberta</b><p>Nunca exponha a API sem <code>API_KEY</code>: qualquer pessoa que a alcance pode ler notas como você.</p></li>
+      <li><b>Pode quebrar</b><p>A SAP pode mudar seus endpoints a qualquer momento. Os testes são scripts de integração contra o próprio SAP.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-title">
+  <div class="wrap">
+    <h2 id="run-title" class="read">Rode você mesmo</h2>
+    <div class="block-grid">
+      <div class="text">
+        <p>Node.js 18 ou mais recente e um certificado SAP Passport para o seu próprio S-user.</p>
+        <p><a class="btn ghost" href="https://github.com/ruthkb/sap-notes-api">Abrir o repositório</a></p>
+      </div>
+      <pre class="code"><code>npm install
+npx playwright install chromium
+cp .env.example .env   # PFX_PATH, PFX_PASSPHRASE
+npm start
+curl http://localhost:3000/api/note/&lt;noteId&gt;</code></pre>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="Mais trabalhos">
+  <a href="../sap-ai-evals-starter/"><small>← Anterior</small><b>Evals para IA que preenche campos SAP</b></a>
+  <a href="../../research/"><small>Próximo →</small><b>Pesquisa, antes e agora</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Vamos construir algo que dê para medir.</h2>
+    <p>Aberta a vagas e projetos remotos e internacionais: arquitetura SAP BTP, agentes de IA para SAP e outros ERPs, e avaliação (evals) de funcionalidades com LLM.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ruth Keglevich</span>
+      <span>SAP e outros produtos SAP são marcas registradas da SAP SE. Este site é independente e não tem vínculo com a SAP.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

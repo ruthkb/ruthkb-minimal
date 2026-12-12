@@ -1,0 +1,249 @@
+/* ruthkb-minimal: a quieter layer on top of site.css (same tokens, light and dark).
+   - a small, transparent header, like the home page
+   - project heroes on the page colour, with smaller titles; the dark plates stay for figures
+   - long text folded behind "+" (details.more, .clamp + .more-toggle; built by site.js)
+   - the "fio condutor" (assets/thread.js): two hand traces in the left margin */
+
+:root {
+  /* the plate colours as computed at the root, to restore them inside dark figures */
+  --pl-ink: var(--plate-ink); --pl-ink-2: var(--plate-ink-2); --pl-line: var(--plate-line);
+  --pl-now: var(--plate-now); --pl-then: var(--plate-then);
+  --t-small: .72rem;
+}
+
+/* ------------------------------------------------------------ header */
+.site-header {
+  background: color-mix(in oklch, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  color: var(--ink); border-bottom: 1px solid transparent;
+  transition: border-color .3s var(--ease);
+}
+.site-header.scrolled { border-bottom-color: var(--line); }
+/* one grid for every page, the home included: the name column, then the menus, then the language button */
+:root { --hcol: clamp(10rem, 22%, 17rem); }   /* a % of the .wrap it is used in */
+.site-header .wrap {
+  display: grid; grid-template-columns: var(--hcol) minmax(0, 1fr) auto; align-items: center;
+  min-height: 3.25rem; gap: 0 var(--space-3); position: relative;
+}
+.site-header .brand { margin-right: 0; justify-self: start; }
+.site-header .brand { font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color: var(--ink); }
+.site-header .brand:hover { color: var(--now); }
+.site-header .brand span { display: none; }
+.site-header .site-nav .opt { display: none; }
+.site-header .site-nav ul { gap: clamp(1rem, 3.2vw, 2.75rem); }
+.site-header .site-nav a {
+  font-size: var(--t-small); font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--ink-2); border-top: 0; padding: .9rem 0;
+}
+.site-header .site-nav a:hover { color: var(--ink); }
+.site-header .site-nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -1.5px 0 var(--now); }
+.site-header .lang-switch { color: var(--ink-2); border-color: var(--line-strong); width: 2.1rem; height: 2.1rem; }
+.site-header .lang-switch { width: auto; min-width: 2.1rem; font-size: .68rem; }
+.site-header .lang-switch:hover { color: var(--ink); border-color: var(--ink); }
+@media (max-width: 32.5rem) {
+  .site-header .wrap { grid-template-columns: minmax(0, 1fr) auto; padding-top: .35rem; }
+  .site-header .site-nav { grid-column: 1 / -1; grid-row: 2; }
+  .site-header .site-nav a { padding: .55rem 0 .7rem; }
+  /* the home has no visible name in the header: the menus take its row */
+  .home .site-header .brand { display: none; }
+  .home .site-header .site-nav { grid-column: 1; grid-row: 1; }
+  .home .site-header .wrap { padding-top: 0; }
+}
+@media (max-width: 22.5rem) {
+  .site-header .site-nav ul { gap: .85rem; }
+  .site-header .site-nav a { font-size: .66rem; letter-spacing: .04em; }
+  .site-header .wrap { column-gap: .5rem; }
+}
+
+/* ------------------------------------------------------------ menu lists (assets/menu.js) */
+.menu-panel {
+  position: absolute; top: 100%; left: var(--hcol); z-index: 3;
+  width: min(34rem, 100% - var(--hcol)); padding: .6rem 0 1rem;
+  visibility: hidden; pointer-events: none;
+  text-transform: none; letter-spacing: 0;
+}
+.menu-panel::before {   /* the glass behind the list */
+  content: ""; position: absolute; inset: 0 -1.25rem; z-index: -1; border-radius: 0 0 16px 16px;
+  background: color-mix(in oklch, var(--bg) 95%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--line); border-top: 0;
+  opacity: 0; transition: opacity .3s var(--ease);
+}
+.menu-panel ul { list-style: none; margin: 0; padding: 0; display: block; }
+.site-header .menu-panel a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .6rem; align-items: baseline;
+  padding: .5rem 0; border-bottom: 1px solid var(--line); box-shadow: none;
+  font: 600 clamp(1rem, .9rem + .45vw, 1.25rem)/1.2 var(--font); letter-spacing: -.01em; text-transform: none;
+  color: var(--ink);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .35s var(--ease), transform .45s var(--ease), color .2s;
+  transition-delay: 0s;
+}
+.site-header .menu-panel a small {
+  grid-column: 1 / -1; font: 600 var(--t-small)/1.3 var(--font); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2);
+  margin-bottom: .2rem;
+}
+.site-header .menu-panel a svg { width: .9rem; height: .9rem; align-self: center; }
+.site-header .menu-panel a:hover, .site-header .menu-panel a[aria-current] { color: var(--now); }
+.site-header .menu-panel a:hover small { color: var(--now); }
+.site-header .menu-panel .menu-all {
+  display: inline-flex; gap: .4rem; align-items: center; border-bottom: 0; margin-top: .4rem;
+  font: 600 var(--t-small)/1 var(--font); letter-spacing: .05em; text-transform: uppercase; color: var(--ink);
+}
+.site-nav li.open > a { color: var(--ink); box-shadow: inset 0 -1.5px 0 var(--now); }
+.site-nav li.open .menu-panel { visibility: visible; pointer-events: auto; }
+.site-nav li.open .menu-panel::before { opacity: 1; }
+.site-nav li.open .menu-panel a { opacity: 1; transform: none; transition-delay: calc(var(--d, 0) * 1ms); }
+.site-nav li.open .menu-panel li a { --d: calc(60 + var(--i) * 45); }
+.site-nav li.open .menu-panel .menu-all { --d: calc(60 + var(--i) * 45); }
+@media (max-width: 32.5rem) {
+  .menu-panel { left: 0; width: 100%; }
+  .menu-panel::before { inset: 0 calc(-1 * var(--gutter)); border-radius: 0 0 14px 14px; }
+}
+
+/* ------------------------------------------------------------ hero on the page colour */
+.p-hero.plate:not(.live-hero) {
+  background: var(--bg); color: var(--ink);
+  --plate-ink: var(--ink); --plate-ink-2: var(--ink-2); --plate-line: var(--line);
+  --plate-now: var(--now); --plate-then: var(--then);
+}
+/* dark figures inside the hero keep their own colours */
+.p-hero .hero-figure > :not(figcaption), .p-hero .lightbox {
+  --plate-ink: var(--pl-ink); --plate-ink-2: var(--pl-ink-2); --plate-line: var(--pl-line);
+  --plate-now: var(--pl-now); --plate-then: var(--pl-then);
+}
+.p-hero.plate:not(.live-hero) .btn.solid { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.p-hero.plate:not(.live-hero) .btn.solid:hover { background: var(--now); border-color: var(--now); }
+.p-hero { padding-top: clamp(2rem, 5vw, 3.75rem); }
+.p-hero.bare { padding-bottom: clamp(2rem, 5vw, 3.5rem); }
+.p-hero .crumb { font-size: var(--t-small); text-transform: uppercase; letter-spacing: .04em; margin-bottom: var(--space-4); }
+.p-hero h1 {
+  font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3rem); line-height: 1.04; letter-spacing: -.02em;
+  font-variation-settings: "wdth" 112; font-weight: 700; max-width: 24ch;
+}
+.p-hero .sub { font-size: clamp(.98rem, .9rem + .3vw, 1.08rem); max-width: 40rem; margin: var(--space-4) 0 var(--space-4); }
+.p-hero .facts { margin-bottom: var(--space-6); }
+.p-hero .facts dd { font-size: .88rem; }
+.p-hero .ctas { margin-bottom: var(--space-2); }
+.p-hero .btn { min-height: 2.4rem; font-size: .85rem; padding: .45rem 1rem; }
+.hero-figure figcaption { font-size: .78rem; }
+.index-hero { gap: clamp(1.5rem, 4vw, 3.5rem); }
+
+/* ------------------------------------------------------------ smaller headings everywhere else */
+.block { padding: clamp(3.5rem, 7.5vw, 5.75rem) 0; }
+.block h2, .steps h2, .rebuild h2, .marks h2, .section-head h2 {
+  font-size: clamp(1.3rem, 1rem + 1.3vw, 1.9rem); letter-spacing: -.015em; font-variation-settings: "wdth" 108;
+}
+.block h2 .yr, .steps h2 .yr, .rebuild h2 .yr, .marks h2 .yr { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; }
+.section { padding: clamp(3.25rem, 7vw, 5.5rem) 0; }
+.section-head { margin-bottom: var(--space-6); }
+.summary { padding: clamp(3.5rem, 7.5vw, 5.75rem) 0 clamp(2.5rem, 5vw, 4rem); }
+.summary .lead { font-size: clamp(1.02rem, .95rem + .45vw, 1.2rem); }
+.index h3 { font-size: clamp(1.1rem, 1rem + .6vw, 1.35rem); }
+.contact { padding: clamp(3rem, 7vw, 5rem) 0; }
+.contact h2 { font-size: clamp(1.6rem, 1.1rem + 2.4vw, 2.6rem); }
+.contact p { font-size: 1rem; }
+.pager b { font-size: clamp(1rem, .95rem + .5vw, 1.2rem); }
+
+/* ------------------------------------------------------------ "+" folds */
+/* the "+" mark (also used by the home toggles): two bars, the vertical one turns flat when open */
+.plus summary i, .more-toggle i, details.more > summary i {
+  position: relative; width: .85rem; height: .85rem; flex: none;
+}
+.plus summary i::before, .plus summary i::after,
+.more-toggle i::before, .more-toggle i::after,
+details.more > summary i::before, details.more > summary i::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px;
+  background: currentColor; border-radius: 1px; transition: transform .35s var(--ease);
+}
+.plus summary i::after, .more-toggle i::after, details.more > summary i::after { transform: rotate(90deg); }
+.plus details[open] summary i::after, .more-toggle[aria-expanded="true"] i::after, details.more[open] > summary i::after { transform: rotate(0deg); }
+
+/* a heading block keeps its first paragraph; the rest waits behind "+ More" (site.js) */
+details.more { margin: .25rem 0 1rem; }
+details.more > summary, .more-toggle {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .55rem;
+  font: 600 var(--t-small)/1 var(--font); text-transform: uppercase; letter-spacing: .05em;
+  color: var(--ink-2); padding: .55rem .1rem; border-radius: 4px; background: none; border: 0;
+}
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary:hover, .more-toggle:hover { color: var(--now); }
+details.more > summary .n { font: 500 .66rem/1 var(--mono); color: var(--ink-2); letter-spacing: 0; text-transform: none; opacity: .8; }
+details.more[open] > summary { margin-bottom: .5rem; }
+details.more[open] > summary .lbl-open, details.more:not([open]) > summary .lbl-close { display: none; }
+details.more > :not(summary) { animation: fold-in .5s var(--ease) both; }
+@keyframes fold-in { from { opacity: 0; transform: translateY(-4px); } }
+.plate details.more > summary, .plate .more-toggle { color: var(--plate-ink-2); }
+.plate details.more > summary:hover, .plate .more-toggle:hover { color: var(--plate-now); }
+.p-hero details.more.facts-fold { margin: 0 0 var(--space-5); }
+.p-hero details.more.facts-fold[open] .facts { margin-top: .25rem; }
+
+/* long single paragraphs and captions: two lines, then "+" */
+.clamp:not(.open) {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 2); line-clamp: var(--lines, 2);
+  overflow: hidden;
+  padding-bottom: 0; /* overflow clips at the padding box: bottom padding would show a third line */
+}
+.clamp + .more-toggle { margin: -.35rem 0 .5rem; padding: .35rem .1rem; }
+.more-toggle[hidden] { display: none; }
+.more-toggle .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ------------------------------------------------------------ the fio condutor */
+.threaded { position: relative; }
+.fio { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 5; overflow: visible; }
+.fio-path { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fio-now .fio-path { stroke: var(--now); }
+.fio-then .fio-path { stroke: var(--then); stroke-width: 2.6; opacity: .92; }
+.fio-tip circle { fill: currentColor; }
+.fio-tip .halo { opacity: .18; }
+.fio-now .fio-tip { color: var(--now); }
+.fio-then .fio-tip { color: var(--then); }
+.fio-tip { transition: opacity .3s var(--ease); }
+.fio-dots circle { fill: var(--bg); stroke: var(--now); stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.2); transition: opacity .25s var(--ease), transform .35s var(--ease); }
+.fio-dots circle.on { opacity: 1; transform: none; }
+.fio-dots circle.tipdot { fill: var(--now); }
+/* wide screens: the sections take turns, left and right; the free lane beside each one is where
+   the lines run, and between sections they cross the page through the middle (assets/thread.js) */
+:root { --lane: clamp(8.5rem, 15vw, 15rem); }
+@media (min-width: 64rem) {
+  .threaded main > section:nth-child(odd of section:not(.p-hero)) > .wrap { padding-right: var(--lane); }
+  .threaded main > section:nth-child(even of section:not(.p-hero)) > .wrap { padding-left: var(--lane); }
+}
+/* narrower screens: one rail on the left, so keep a margin for it */
+@media (max-width: 63.99rem) {
+  .threaded main .wrap, .threaded > footer .wrap { padding-left: clamp(1.4rem, 3vw, 2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fio-dots circle { opacity: 1; transform: none; transition: none; }
+  details.more > :not(summary) { animation: none; }
+}
+@media print { .fio { display: none; } }
+
+/* work page: the former home introduction */
+.block h2 em { font-style: normal; color: var(--now); }
+.path-title { font: 600 var(--t-small)/1 var(--font); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); margin: .4rem 0 1rem; }
+#about .ctas { margin-top: var(--space-4); }
+
+/* ------------------------------------------------------------ one type voice with the home
+   Labels, kickers and table heads use the home's label style (Archivo, uppercase, tracked)
+   instead of the mono; the mono stays for code, terminals and the readouts drawn over media. */
+.block h2 .yr, .steps h2 .yr, .rebuild h2 .yr, .marks h2 .yr,
+.index h3 .repo, .tn .label, .status, .cases .ind, .list .when, .crumb, .p-hero .crumb, .facts dt,
+.fig-label, .pair .lab, table.bars thead th, table.data thead th, table.cm caption, .cm-axis,
+.pager small, .more span, details.more > summary, details.more > summary span, .more-toggle,
+.site-header .lang-switch, .lightbox a > span {
+  font-family: var(--font); font-weight: 600; font-size: var(--t-small); line-height: 1.35;
+  letter-spacing: .05em; text-transform: uppercase; font-variation-settings: normal;
+}
+details.more > summary .n { font-family: var(--font); letter-spacing: .02em; }
+.site-header .lang-switch { line-height: 1; }
+.lightbox a > span { font-size: .64rem; }
+/* headings: the same Archivo width as the home name, a little calmer in size */
+.p-hero h1 { font-size: clamp(1.6rem, 1.05rem + 2.2vw, 2.65rem); letter-spacing: -.018em; }
+.block h2, .steps h2, .rebuild h2, .marks h2, .section-head h2 { font-size: clamp(1.25rem, 1rem + 1.05vw, 1.75rem); }
+.site-header .menu-panel a[aria-current] { box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header .menu-panel a { transform: none; transition: opacity .15s linear; }
+  .menu-panel::before { transition: none; }
+}
+.p-hero .role-line { font: 600 var(--t-small)/1.3 var(--font); letter-spacing: .05em; text-transform: uppercase; color: var(--now); margin: 0 0 .7rem; }

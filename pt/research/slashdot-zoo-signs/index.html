@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo ou inimigo numa rede social · Ruth Keglevich</title>
+<meta name="description" content="Meu trabalho de 2014 sobre o Slashdot Zoo, reconstruído: usuários como sequências parecidas com DNA e classificadores clássicos ao lado de tríades da teoria do equilíbrio e de uma rede de grafos com sinais, na mesma divisão.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/pt/research/slashdot-zoo-signs/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/research/slashdot-zoo-signs/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/research/slashdot-zoo-signs/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/research/slashdot-zoo-signs/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/pt/research/slashdot-zoo-signs/">
+<meta property="og:title" content="Amigo ou inimigo numa rede social">
+<meta property="og:description" content="Meu trabalho de 2014 sobre o Slashdot Zoo, reconstruído: usuários como sequências parecidas com DNA e classificadores clássicos ao lado de tríades da teoria do equilíbrio e de uma rede de grafos com sinais, na mesma divisão.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/pt/slashdot-zoo-signs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Amigo ou inimigo numa rede social (Ruth Keglevich)">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/min.css">
+<script defer src="../../../assets/site.js"></script>
+<script defer src="../../../assets/menu.js"></script>
+<script defer src="../../../assets/thread-data.js"></script>
+<script defer src="../../../assets/thread.js"></script>
+</head>
+<body class="threaded">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="../../research/" aria-current="true">Pesquisa</a></li>
+        <li><a href="../../work/">Trabalho</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../../research/slashdot-zoo-signs/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../../research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Pesquisa</a>
+    <h1 id="title">Amigo ou inimigo numa rede social</h1>
+    <p class="sub">Em 2014 duas disciplinas da UFMG trabalharam com o mesmo dataset: o Slashdot Zoo, onde os usuários marcam uns aos outros como amigo ou inimigo. Tratei os usuários como sequências parecidas com DNA e rodei classificadores clássicos. A reconstrução modela a rede como um grafo com sinais, como meu relatório de 2014 já sugeria, e confere de novo cada número de 2014.</p>
+    <dl class="facts">
+      <div><dt>Disciplinas</dt><dd>Aprendizado de Máquina · Algoritmos para Bioinformática, UFMG 2014</dd></div>
+      <div><dt>Antes</dt><dd>PHP, Matlab <code class="bare">seqpdist</code>, RapidMiner</dd></div>
+      <div><dt>Agora</dt><dd>Tríades + regressão logística, GCN com sinais</dd></div>
+      <div><dt>Código</dt><dd><a href="https://github.com/ruthkb/slashdot-zoo-signs">ruthkb/slashdot-zoo-signs</a></dd></div>
+    </dl>
+    <div class="block-grid" style="align-items:end">
+      <figure class="hero-figure">
+        <div class="frame white narrow"><picture><source srcset="../../../assets/img/slashdot/mds.avif" type="image/avif"><img fetchpriority="high" decoding="async" src="../../../assets/img/slashdot/mds.webp" width="780" height="650" alt="Dispersão 3D de MDS clássico: 2.762 usuários formam um núcleo denso, com alguns pontos bem afastados"></picture></div>
+        <figcaption>Uma recriação da Figura 2 de 2014: 2.762 usuários posicionados pela distância entre as suas sequências de relações. Um núcleo denso e alguns pontos isolados.</figcaption>
+      </figure>
+      <figure class="hero-figure">
+        <div class="specimen">
+          <p class="label">A teoria do equilíbrio, em quatro triângulos</p>
+          <div class="triads"><figure><svg viewBox="0 0 120 108" aria-hidden="true"><line class="pos" x1="60" y1="14" x2="16" y2="92" stroke-width="3"/><line class="pos" x1="60" y1="14" x2="104" y2="92" stroke-width="3"/><line class="pos" x1="16" y1="92" x2="104" y2="92" stroke-width="3"/><circle cx="60" cy="14" r="10"/><circle cx="16" cy="92" r="10"/><circle cx="104" cy="92" r="10"/></svg>equilibrado: amigos de amigos</figure><figure><svg viewBox="0 0 120 108" aria-hidden="true"><line class="pos" x1="60" y1="14" x2="16" y2="92" stroke-width="3"/><line class="neg" x1="60" y1="14" x2="104" y2="92" stroke-width="3"/><line class="neg" x1="16" y1="92" x2="104" y2="92" stroke-width="3"/><circle cx="60" cy="14" r="10"/><circle cx="16" cy="92" r="10"/><circle cx="104" cy="92" r="10"/></svg>equilibrado: o inimigo do meu inimigo</figure><figure><svg viewBox="0 0 120 108" aria-hidden="true"><line class="pos" x1="60" y1="14" x2="16" y2="92" stroke-width="3"/><line class="pos" x1="60" y1="14" x2="104" y2="92" stroke-width="3"/><line class="neg" x1="16" y1="92" x2="104" y2="92" stroke-width="3"/><circle cx="60" cy="14" r="10"/><circle cx="16" cy="92" r="10"/><circle cx="104" cy="92" r="10"/></svg>desequilibrado: dois amigos brigados</figure><figure><svg viewBox="0 0 120 108" aria-hidden="true"><line class="neg" x1="60" y1="14" x2="16" y2="92" stroke-width="3"/><line class="neg" x1="60" y1="14" x2="104" y2="92" stroke-width="3"/><line class="neg" x1="16" y1="92" x2="104" y2="92" stroke-width="3"/><circle cx="60" cy="14" r="10"/><circle cx="16" cy="92" r="10"/><circle cx="104" cy="92" r="10"/></svg>desequilibrado: três inimigos</figure></div>
+          <p>verde-azulado contínuo = amigo · âmbar tracejado = inimigo</p>
+        </div>
+        <figcaption>O que os modelos de 2026 contam: para cada aresta, os triângulos que ela fecha com vizinhos em comum.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="summary" aria-label="Resumo">
+  <div class="wrap summary-grid">
+    <div>
+      <p class="lead">Rodar 2014 de novo me ensinou mais do que os relatórios de 2014. Os 76,8% eram a taxa de “sempre amigo”. Os famosos 85,8% estavam prevendo outra coluna. A ideia das sequências não resiste a uma contagem. A teoria do equilíbrio encontra cerca de dois terços dos inimigos.</p>
+    </div>
+    <div>
+      <div class="tn">
+        <div class="side then"><span class="label">2014 · como relatado</span><b>76,8%</b><small>acurácia, amigo vs. inimigo</small></div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="side now"><span class="label">2026 · nova execução, AUC de inimigo</span><b>0,72 → 0,918</b><small>árvore de decisão de 2014 vs. tríades / GCN com sinais</small></div>
+      </div>
+      <p class="note">Amigos são 76,7% das arestas, então a acurácia favorece qualquer modelo que ignore os inimigos; a AUC e a revocação de inimigos são as medidas honestas. SNAP Slashdot Zoo, 516.575 arestas com sinal. Conjunto de teste: 154.972 arestas, 70% treino / 30% teste, semente 1992.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="then-title">
+  <div class="wrap block-grid">
+    <div class="text">
+      <h2 id="then-title"><span class="yr then">2014 · duas abordagens</span>Usuários como sequências, arestas como linhas</h2>
+      <ul>
+        <li><b>Bioinformática.</b> A linha de cada usuário na rede vira uma sequência de 0, 1 e 2 (sem aresta, amigo, inimigo), com 77.357 posições. Os usuários são comparados com o <code>seqpdist</code> do Matlab e agrupados, como se fossem DNA.</li>
+        <li><b>Mineração de dados.</b> Cada aresta vira uma linha, <i>id-origem, id-destino → sinal</i>, para uma Árvore de Decisão, Naive Bayes e k-NN no RapidMiner. Uma segunda abordagem acrescentou uma coluna de reciprocidade: fan, freak ou neutral.</li>
+      </ul>
+      <p>O código (PHP, Matlab, RapidMiner) se perdeu. Os dois relatórios sobreviveram, e o <a href="https://github.com/ruthkb/slashdot-zoo-signs/blob/main/METHOD.md">METHOD.md</a> reconstrói cada passo a partir deles e marca cada escolha que eles deixam em aberto.</p>
+    </div>
+    <figure class="fig">
+      <p class="chart-title">Os números de 2014 podem ser reproduzidos?</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Afirmação de 2014</th><th scope="col">Nova execução</th></tr></thead>
+          <tbody>
+            <tr><td>Árvore e Naive Bayes, 76,78%</td><td><strong>Sim</strong>, mas essa é a taxa de “sempre amigo”. Os dois não previram nenhum inimigo.</td></tr>
+            <tr><td>k-NN, 70,06%</td><td><strong>Perto</strong>: 73,1%. O desempate do RapidMiner não é documentado.</td></tr>
+            <tr><td>Árvore com reciprocidade, 85,80%</td><td><strong>Sim</strong>, 85,77%, mas só quando o rótulo é fan / freak / neutral. Só a classe majoritária já dá 83,6%.</td></tr>
+            <tr><td>Grupos de sequências “na maioria de amigos”</td><td><strong>Não.</strong> Amigos ficam mais próximos do que inimigos em 53,7% das vezes; 50% é o acaso.</td></tr>
+            <tr><td>Regressão linear, 73,25%</td><td><strong>Não.</strong> O recorte, como descrito, tem um rótulo diferente de zero a cada 1.000.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Em 77.357 posições quase todas vazias, a distância entre sequências mede principalmente quantas arestas um usuário tem.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="now-title">
+  <div class="wrap block-grid flip">
+    <div class="text">
+      <h2 id="now-title"><span class="yr now">2026 · a correção que meu relatório de 2014 sugeria</span>Modelar como um grafo com sinais</h2>
+      <p>O relatório de 2014 termina com <i>“modelar o problema como um grafo direcionado”</i>. É o que a reconstrução faz, com dois modelos propositalmente diferentes:</p>
+      <ul>
+        <li><b>Tríades + regressão logística</b> (Leskovec et al., 2010): 23 números por aresta, os graus dos dois usuários e a contagem de cada tipo de triângulo que a aresta fecha. 11 segundos.</li>
+        <li><b>GCN com sinais</b> (Derr et al., 2018): uma rede de grafos de duas camadas em PyTorch puro, numa CPU de notebook. 434 segundos.</li>
+      </ul>
+      <p>Toda feature e todo passo de troca de mensagens usam só arestas de treino. Os dois chegam à mesma AUC de inimigo: neste grafo, a teoria do equilíbrio faz quase todo o trabalho.</p>
+    </div>
+    <figure class="chart">
+      <p class="chart-title">AUC de inimigo no conjunto de teste</p>
+      <p class="chart-sub">154.972 arestas; 0,5 é chute</p>
+      <table class="bars" style="--scale:1">
+        <thead><tr><th scope="col">Modelo</th><th scope="col">AUC de inimigo</th></tr></thead>
+        <tbody>
+          <tr class="base"><th scope="row">Sempre “amigo”</th><td><div class="bar"><i style="--v:.5;--scale:1"></i><span>0,500</span></div></td></tr>
+          <tr class="then"><th scope="row">Naive Bayes de 2014<small>encontra 0% dos inimigos</small></th><td><div class="bar"><i style="--v:.556;--scale:1"></i><span>0,556</span></div></td></tr>
+          <tr class="then"><th scope="row">k-NN de 2014<small>encontra 42% dos inimigos</small></th><td><div class="bar"><i style="--v:.623;--scale:1"></i><span>0,623</span></div></td></tr>
+          <tr class="then"><th scope="row">Árvore de Decisão de 2014<small>encontra 19% dos inimigos</small></th><td><div class="bar"><i style="--v:.716;--scale:1"></i><span>0,716</span></div></td></tr>
+          <tr class="now best"><th scope="row">Tríades + regressão logística<small>encontra 62,5% dos inimigos</small></th><td><div class="bar"><i style="--v:.918;--scale:1"></i><span>0,918</span></div></td></tr>
+          <tr class="now best"><th scope="row">GCN com sinais<small>encontra 66,1% dos inimigos</small></th><td><div class="bar"><i style="--v:.918;--scale:1"></i><span>0,918</span></div></td></tr>
+        </tbody>
+      </table>
+      <figcaption class="note">Acurácia: 76,7%, 76,7%, 73,1%, 78,7%, 87,1% e 87,4%. Em arestas com pelo menos 25 vizinhos em comum, como Leskovec avaliou, o modelo de tríades chega a 0,978.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="run-title">
+  <div class="wrap">
+    <h2 id="run-title" class="read">Rode você mesmo</h2>
+    <div class="block-grid">
+      <div class="text">
+        <p>Python em CPU. Um script baixa o arquivo do SNAP (1,8 MB), roda os quatro passos e escreve a tabela de comparação, em cerca de 15 minutos, quase todos da rede de grafos.</p>
+        <p class="note">Dados: J. Leskovec, D. Huttenlocher, J. Kleinberg, <i>Signed Networks in Social Media</i>, CHI 2010; SNAP. Não redistribuídos.</p>
+        <p><a class="btn ghost" href="https://github.com/ruthkb/slashdot-zoo-signs">Abrir o repositório</a></p>
+      </div>
+      <pre class="code"><code>python -m venv .venv
+.venv\Scripts\python -m pip install numpy scipy scikit-learn matplotlib
+.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.venv\Scripts\python scripts\run_all.py --fresh</code></pre>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="Mais pesquisas">
+  <a href="../libras-action-recognition/"><small>← Anterior</small><b>Traduzindo a Língua Brasileira de Sinais</b></a>
+  <a href="../art-movement-recognition/"><small>Próximo →</small><b>De que movimento artístico é esta pintura?</b></a>
+</nav>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Vamos construir algo que dê para medir.</h2>
+    <p>Aberta a vagas e projetos remotos e internacionais: arquitetura SAP BTP, agentes de IA para SAP e outros ERPs, e avaliação (evals) de funcionalidades com LLM.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ruth Keglevich</span>
+      <span>SAP e outros produtos SAP são marcas registradas da SAP SE. Este site é independente e não tem vínculo com a SAP.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Renders a 1200×630 social-preview card. Used by tools/make_og.sh; not linked from the site.
+     Parameters come from the URL hash as JSON: {kicker, title, then, now, thenLabel, nowLabel, img, term:[...], site, lang} -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: oklch(0.17 0.006 220); color: oklch(0.96 0.003 210);
+    font-family: "Archivo", sans-serif; display: grid; grid-template-columns: 1fr 470px; gap: 56px;
+    padding: 64px 64px 56px; box-sizing: border-box;
+  }
+  .left { display: flex; flex-direction: column; min-width: 0; }
+  .kicker { font: 500 20px/1 "JetBrains Mono", monospace; color: oklch(0.8 0.11 186); margin-bottom: 28px; }
+  h1 { margin: 0; font-size: 62px; line-height: 1.02; font-weight: 750; letter-spacing: -0.02em; font-variation-settings: "wdth" 112; text-wrap: balance; }
+  .tn { display: flex; align-items: stretch; gap: 14px; margin-top: 36px; }
+  .tn div { border-radius: 10px; padding: 14px 18px; }
+  .tn small { display: block; font: 500 15px/1 "JetBrains Mono", monospace; margin-bottom: 8px; }
+  .tn b { font-size: 38px; font-weight: 700; letter-spacing: -0.01em; }
+  .then { background: oklch(0.3 0.05 62); } .then small { color: oklch(0.82 0.12 72); }
+  .now { background: oklch(0.29 0.045 190); } .now small { color: oklch(0.8 0.11 186); }
+  .tn i { align-self: center; font-style: normal; color: oklch(0.78 0.01 215); font-size: 26px; }
+  .who { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; white-space: nowrap; font-size: 20px; color: oklch(0.78 0.01 215); }
+  .who b { color: oklch(0.96 0.003 210); font-weight: 700; }
+  .who span { font: 500 16px/1 "JetBrains Mono", monospace; }
+  .right { display: grid; align-content: center; min-width: 0; }
+  .right img { width: 100%; height: 470px; object-fit: cover; border-radius: 12px; background: #000; }
+  .right img.contain { object-fit: contain; background: #fff; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid img { height: 229px; }
+  .term { background: oklch(0.11 0.005 225); border: 1px solid oklch(0.32 0.01 220); border-radius: 12px; padding: 26px 26px 30px; font: 500 19px/1.75 "JetBrains Mono", monospace; color: oklch(0.96 0.003 210); white-space: pre; overflow: hidden; }
+  .term .c { color: oklch(0.78 0.01 215); } .term .k { color: oklch(0.8 0.11 186); } .term .w { color: oklch(0.82 0.12 72); } .term .e { color: oklch(0.78 0.14 30); }
+</style>
+</head>
+<body>
+<div class="left">
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <div class="tn" id="tn"></div>
+  <div class="who"><div><b>Ruth Keglevich</b> · SAP BTP &amp; Business AI</div><span id="site">ruthkb.github.io</span></div>
+</div>
+<div class="right" id="right"></div>
+<script>
+  const p = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+  document.getElementById("kicker").textContent = p.kicker;
+  document.getElementById("title").textContent = p.title;
+  if (p.site) document.getElementById("site").textContent = p.site;
+  if (p.lang) document.documentElement.lang = p.lang;
+  const tn = document.getElementById("tn");
+  if (p.then) tn.innerHTML = `<div class="then"><small>${p.thenLabel}</small><b>${p.then}</b></div><i>→</i><div class="now"><small>${p.nowLabel}</small><b>${p.now}</b></div>`;
+  const right = document.getElementById("right");
+  if (p.img) right.innerHTML = `<img src="${p.img}" alt="" class="${p.contain ? "contain" : ""}">`;
+  if (p.grid) right.innerHTML = `<div class="grid">${p.grid.map((g) => `<img src="${g.src}" alt="" class="${g.contain ? "contain" : ""}">`).join("")}</div>`;
+  if (p.term) right.innerHTML = `<div class="term">${p.term.join("\n")}</div>`;
+</script>
+</body>
+</html>
