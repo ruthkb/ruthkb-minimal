@@ -114,14 +114,18 @@
   });
   toggles.forEach(([p, b]) => onHover(b, () => (p.classList.contains("open") ? false : (b.click(), b._hover = false, true))));
 
-  /* visit statistics: Google Analytics, loaded only after the reader allows it (no cookies before that).
+  /* visit statistics: GoatCounter counts every visit anonymously (no cookies, no personal data);
+     Google Analytics is loaded only after the reader allows it (no cookies before that).
      The choice is kept in this browser; "Cookie settings" in the footer asks again. Global Privacy Control
      counts as a no. Nothing is loaded while GA_ID is empty, or away from the published site. */
   const GA_ID = "G-ZYYMMKTH6F";
+  const GC_CODE = "ruthkb";   // GoatCounter: anonymous page counts for every visitor, no cookies, so no question needed
   const C = pt
-    ? { text: "Posso contar a sua visita com o Google Analytics? Ele usa cookies e só é ativado se você permitir.",
+    ? { text: (GC_CODE ? "As visitas são contadas de forma anônima, sem cookies. Posso usar também o Google Analytics? " : "Posso contar a sua visita com o Google Analytics? ") +
+          "Ele usa cookies e só é ativado se você permitir.",
         yes: "Permitir", no: "Recusar", label: "Cookies de estatística", settings: "Preferências de cookies" }
-    : { text: "May I count your visit with Google Analytics? It uses cookies and only runs if you allow it.",
+    : { text: (GC_CODE ? "Visits are counted anonymously, without cookies. May I also use Google Analytics? " : "May I count your visit with Google Analytics? ") +
+          "It uses cookies and only runs if you allow it.",
         yes: "Allow", no: "Decline", label: "Statistics cookies", settings: "Cookie settings" };
   const published = /(^|\.)ruthkb\.github\.io$/.test(location.hostname);
   const getConsent = () => { try { return localStorage.getItem("analytics"); } catch (e) { return null; } };
@@ -162,6 +166,12 @@
     no.addEventListener("click", () => answer("no"));
     setTimeout(() => { document.body.append(box); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("in"))); }, 600);
   });
+  if (GC_CODE && published) {
+    const gc = document.createElement("script");
+    gc.async = true; gc.src = "https://gc.zgo.at/count.js";
+    gc.dataset.goatcounter = "https://" + GC_CODE + ".goatcounter.com/count";
+    document.head.append(gc);
+  }
   if (GA_ID) {
     const gpc = navigator.globalPrivacyControl === true;
     const chosen = gpc ? "no" : getConsent();
