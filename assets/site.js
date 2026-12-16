@@ -114,6 +114,68 @@
   });
   toggles.forEach(([p, b]) => onHover(b, () => (p.classList.contains("open") ? false : (b.click(), b._hover = false, true))));
 
+  /* visit statistics: Google Analytics, loaded only after the reader allows it (no cookies before that).
+     The choice is kept in this browser; "Cookie settings" in the footer asks again. Global Privacy Control
+     counts as a no. Nothing is loaded while GA_ID is empty, or away from the published site. */
+  const GA_ID = "G-ZYYMMKTH6F";
+  const C = pt
+    ? { text: "Posso contar a sua visita com o Google Analytics? Ele usa cookies e só é ativado se você permitir.",
+        yes: "Permitir", no: "Recusar", label: "Cookies de estatística", settings: "Preferências de cookies" }
+    : { text: "May I count your visit with Google Analytics? It uses cookies and only runs if you allow it.",
+        yes: "Allow", no: "Decline", label: "Statistics cookies", settings: "Cookie settings" };
+  const published = /(^|\.)ruthkb\.github\.io$/.test(location.hostname);
+  const getConsent = () => { try { return localStorage.getItem("analytics"); } catch (e) { return null; } };
+  const setConsent = (v) => { try { localStorage.setItem("analytics", v); } catch (e) { /* private mode: ask next time */ } };
+  let gaLoaded = false;
+  const loadGA = () => {
+    if (gaLoaded || !GA_ID || !published) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+    const sc = document.createElement("script");
+    sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+    document.head.append(sc);
+  };
+  const dropGA = () => {
+    if (window.gtag) window.gtag("consent", "update", { analytics_storage: "denied" });
+    const host = location.hostname;
+    document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
+      for (const d of ["", "; domain=" + host, "; domain=." + host]) document.cookie = n + "=; Max-Age=0; path=/" + d;
+    });
+  };
+  const askConsent = () => new Promise((done) => {
+    const box = document.createElement("aside");
+    box.className = "lang-hint consent"; box.setAttribute("aria-label", C.label);
+    box.innerHTML = `<p></p><span class="choices"><button type="button" class="yes"></button><button type="button" class="no"></button></span>`;
+    box.querySelector("p").textContent = C.text;
+    const answer = (v) => {
+      setConsent(v);
+      if (v === "yes") loadGA(); else dropGA();
+      box.classList.remove("in"); setTimeout(() => { box.remove(); done(); }, 400);
+    };
+    const yes = box.querySelector(".yes"), no = box.querySelector(".no");
+    yes.textContent = C.yes; no.textContent = C.no;
+    yes.addEventListener("click", () => answer("yes"));
+    no.addEventListener("click", () => answer("no"));
+    setTimeout(() => { document.body.append(box); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("in"))); }, 600);
+  });
+  if (GA_ID) {
+    const gpc = navigator.globalPrivacyControl === true;
+    const chosen = gpc ? "no" : getConsent();
+    if (chosen === "yes") loadGA();
+    else if (!chosen) window.__consentPending = askConsent();
+    const foot = document.querySelector(".site-footer .wrap, .h-foot");
+    if (foot && !gpc) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "cookie-settings"; b.textContent = C.settings;
+      b.addEventListener("click", () => { if (!document.querySelector(".consent")) askConsent(); });
+      foot.append(b);
+    }
+  }
+
   /* language: the EN/PT switch remembers the choice; until there is one, a reader whose browser
      prefers the other language gets a small, dismissable hint. Never a redirect. */
   const sw = document.querySelector(".lang-switch");
@@ -139,7 +201,8 @@
       const x = box.querySelector(".x");
       x.setAttribute("aria-label", H.close);
       x.addEventListener("click", () => { store(pt ? "pt" : "en"); box.classList.remove("in"); setTimeout(() => box.remove(), 400); });
-      setTimeout(() => { document.body.append(box); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("in"))); }, 900);
+      const showHint = () => setTimeout(() => { document.body.append(box); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("in"))); }, 900);
+      if (window.__consentPending) window.__consentPending.then(showHint); else showHint();
     }
   }
 

@@ -179,6 +179,25 @@ pre code { font-size: 1em; }
   .lang-hint a { order: 3; flex-basis: 100%; padding-bottom: .2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .lang-hint { transform: none; transition: opacity .2s linear; } }
+/* cookie question: the same box as the language hint, two equal buttons */
+.consent { max-width: min(34rem, calc(100vw - 2 * var(--space-4))); padding: .9rem 1rem .9rem 1.1rem; }
+.consent .choices { display: flex; gap: .5rem; flex: none; }
+.consent button {
+  font: inherit; font-weight: 600; padding: .45rem .9rem; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--plate-ink); border: 1px solid var(--plate-line);
+}
+.consent button:hover { border-color: var(--plate-now); color: var(--plate-now); }
+.consent button:focus-visible { outline: 2px solid var(--plate-now); outline-offset: 2px; }
+@media (max-width: 32.5rem) {
+  .consent { flex-wrap: wrap; }
+  .consent p { flex-basis: 100%; }
+  .consent .choices { width: 100%; }
+  .consent button { flex: 1; }
+}
+.cookie-settings {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: .2em;
+}
 .theme-toggle svg { width: 1.1rem; height: 1.1rem; }
 .theme-toggle .moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: none; }
