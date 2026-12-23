@@ -95,7 +95,8 @@
 
   /* ------------------------------------------------------------ the years */
   const AREA = 0.36, SPREAD = 1.6, FAR = 2.75, PITCH = 0.2, ZOOM = 1.25; // as in the Atlas (rooms/cloud/layer.js)
-  const PACE = 1100, HOLD = 4200, TURN = 0.00011; // ms per period, ms on the last one, radians per ms
+  const PACE = 1100, QUICK = 340, SLOW_FROM = 1900; // ms per period; little changes before 1900, so those pass quickly
+  const HOLD = 4200, TURN = 0.00011; // ms on the last period, radians per ms
 
   async function years(host, bar) {
     const canvas = host.querySelector("canvas"), when = host.querySelector("b"), who = host.querySelector("span");
@@ -172,7 +173,7 @@
     function show(k, ms) { say(k); aim(row(k), calm.matches ? 0 : ms); }
     function next() {
       if (stage === "empty") { stage = "years"; show(0, PACE); wait = 0; return; }
-      if (period < last) { show(period + 1, PACE); wait = calm.matches ? PACE : period === last ? HOLD : 0; return; }
+      if (period < last) { show(period + 1, info.periods[period + 1].from < SLOW_FROM ? QUICK : PACE); wait = calm.matches ? PACE : period === last ? HOLD : 0; return; }
       stage = "empty"; // empties, then fills again from the first period
       aim(none, calm.matches ? 0 : 700); wait = 0;
     }
