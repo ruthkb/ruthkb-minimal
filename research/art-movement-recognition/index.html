@@ -63,6 +63,7 @@
       <div><dt>Now</dt><dd>2015 method rebuilt in Python, SigLIP 2</dd></div>
       <div><dt>Report</dt><dd><a href="https://drive.google.com/file/d/1OWjLIiJRwavm9N4HhKyTUiYwAw59hdgQ/view">Data visualization report</a> (Portuguese, 3 pages)</dd></div>
       <div><dt>Code</dt><dd><a href="https://github.com/ruthkb/art-movement-recognition">ruthkb/art-movement-recognition</a></dd></div>
+      <div><dt>Atlas</dt><dd><a href="atlas/?lang=en">Colour in 92,000 works</a>, interactive</dd></div>
     </dl>
     <figure class="hero-figure">
       <div class="frame white"><iframe src="colour/streamgraph-2015/index.html" title="Interactive streamgraph: colour across art history, 2015 data" height="820" data-autoheight></iframe></div>
@@ -86,6 +87,32 @@
       </div>
       <p class="note">Two different tests. 66.4% is the 2015 report: 25 movements, other images, an unknown split, and possibly validation images used for tuning. 37.4% and 78.9% share one test, so they can be compared directly.</p>
     </div>
+  </div>
+</section>
+
+<section class="block" id="atlas" aria-labelledby="atlas-title">
+  <div class="wrap">
+    <div class="block-grid">
+      <div class="text">
+        <h2 id="atlas-title"><span class="yr now">2026 · the atlas</span>An atlas of colour in 92,000 works</h2>
+        <p>The 2015 question, how colour changes across art history, asked again with more works and other tools. The atlas covers the same 29 movements, measures colour in OKLab, a space built to match how we see differences, and gives every artist the same weight, so that a prolific painter does not speak for a whole movement.</p>
+        <p class="links"><a class="btn solid" href="atlas/?lang=en">Open the atlas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+      <div class="text">
+        <ul>
+          <li><b>Cloud</b>: the colours each movement uses more, or less, than the others, and how they change over time.</li>
+          <li><b>Galaxy</b>: 92,378 works placed by their colours, or by subject and style.</li>
+          <li><b>Harmonies</b>: the colours that meet in one work more often than chance would explain.</li>
+          <li><b>Origin</b>: the 2015 streamgraph and scatterplot, next to today's.</li>
+          <li><b>Elements</b>: the colour of the sky and of vegetation. Being built.</li>
+        </ul>
+        <p>What is measured is the digital copy of a work, not the canvas. Only public-domain and CC0 works are shown as images; the others are a dot in their own colour.</p>
+      </div>
+    </div>
+    <figure class="fig block-full">
+      <div class="frame"><a href="atlas/?lang=en#galaxy"><picture><source srcset="../../assets/img/art/atlas-galaxy.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/art/atlas-galaxy.webp" width="1600" height="900" alt="The Galaxy room: a cloud of 92,378 dots, each in the colour of one work, dark on the left and pale on the right, with Kandinsky's Improvisation 11 selected and its nearest works listed"></picture></a></div>
+      <figcaption>The Galaxy room. Each dot is a work, in its own average colour. Neighbours by colour and neighbours by subject hardly ever agree: only 12% of the works share even one of their 20 nearest.</figcaption>
+    </figure>
   </div>
 </section>
 

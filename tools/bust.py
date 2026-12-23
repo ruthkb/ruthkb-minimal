@@ -48,5 +48,7 @@ if __name__ == "__main__":
     for d, dirs, files in os.walk("."):
         dirs[:] = [x for x in dirs if not x.startswith(".") and x not in ("node_modules", "tools")]
         for f in files:
-            if f.endswith(".html"):
+            # the atlas is a built app: its file names already carry a hash, and its parts import the
+            # main file by that exact name, so a "?v=" would load it twice
+            if f.endswith(".html") and os.path.basename(d) != "atlas":
                 one(os.path.join(d, f))

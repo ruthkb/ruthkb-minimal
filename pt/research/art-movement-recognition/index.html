@@ -63,6 +63,7 @@
       <div><dt>Agora</dt><dd>Método de 2015 reconstruído em Python, SigLIP 2</dd></div>
       <div><dt>Relatório</dt><dd><a href="https://drive.google.com/file/d/1OWjLIiJRwavm9N4HhKyTUiYwAw59hdgQ/view">Relatório de visualização de dados</a> (em português, 3 páginas)</dd></div>
       <div><dt>Código</dt><dd><a href="https://github.com/ruthkb/art-movement-recognition">ruthkb/art-movement-recognition</a></dd></div>
+      <div><dt>Atlas</dt><dd><a href="../../../research/art-movement-recognition/atlas/?lang=pt">A cor em 92 mil obras</a>, interativo</dd></div>
     </dl>
     <figure class="hero-figure">
       <div class="frame white"><iframe src="colour/streamgraph-2015/index.html" title="Streamgraph interativo: a cor ao longo da história da arte, dados de 2015" height="820" data-autoheight></iframe></div>
@@ -86,6 +87,32 @@
       </div>
       <p class="note">São dois testes diferentes. 66,4% é o relatório de 2015: 25 movimentos, outras imagens, uma divisão desconhecida e, possivelmente, imagens de validação usadas no ajuste. 37,4% e 78,9% compartilham um mesmo teste, então podem ser comparados diretamente.</p>
     </div>
+  </div>
+</section>
+
+<section class="block" id="atlas" aria-labelledby="atlas-title">
+  <div class="wrap">
+    <div class="block-grid">
+      <div class="text">
+        <h2 id="atlas-title"><span class="yr now">2026 · o atlas</span>Um atlas da cor em 92 mil obras</h2>
+        <p>A pergunta de 2015, como a cor muda ao longo da história da arte, feita de novo com mais obras e outras ferramentas. O atlas cobre os mesmos 29 movimentos, mede a cor em OKLab, um espaço feito para acompanhar as diferenças que o olho percebe, e dá o mesmo peso a cada artista, para que um pintor muito produtivo não fale pelo movimento inteiro.</p>
+        <p class="links"><a class="btn solid" href="../../../research/art-movement-recognition/atlas/?lang=pt">Abrir o atlas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+      <div class="text">
+        <ul>
+          <li><b>Nuvem</b>: as cores que cada movimento usa mais, ou menos, que os outros, e como elas mudam no tempo.</li>
+          <li><b>Galáxia</b>: 92.378 obras dispostas pelas cores, ou pelo assunto e pelo estilo.</li>
+          <li><b>Harmonias</b>: as cores que se encontram numa mesma obra mais do que o acaso explicaria.</li>
+          <li><b>Origem</b>: o streamgraph e o gráfico de dispersão de 2015, ao lado dos de hoje.</li>
+          <li><b>Elementos</b>: a cor do céu e da vegetação. Em construção.</li>
+        </ul>
+        <p>O que se mede é a cópia digital da obra, não a tela. Só obras em domínio público e CC0 aparecem como imagem; as outras são um ponto na própria cor.</p>
+      </div>
+    </div>
+    <figure class="fig block-full">
+      <div class="frame"><a href="../../../research/art-movement-recognition/atlas/?lang=pt#galaxy"><picture><source srcset="../../../assets/img/art/atlas-galaxy-pt.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/art/atlas-galaxy-pt.webp" width="1600" height="900" alt="A sala Galáxia: uma nuvem de 92.378 pontos, cada um na cor de uma obra, escuros à esquerda e claros à direita, com a Improvisação 11 de Kandinsky selecionada e as obras mais próximas dela listadas"></picture></a></div>
+      <figcaption>A sala Galáxia. Cada ponto é uma obra, na sua cor média. As vizinhas pela cor e as vizinhas pelo assunto quase nunca coincidem: só 12% das obras têm em comum ao menos uma das 20 mais próximas.</figcaption>
+    </figure>
   </div>
 </section>
 

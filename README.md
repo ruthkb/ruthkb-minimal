@@ -6,7 +6,9 @@ What changes here: a black home whose two 2015 clips cross-fade; the Research an
 
 After changing pages run `python tools/fio_pages.py`, `python tools/minimal.py`, `python tools/i18n.py` and, last, `python tools/bust.py` (it versions the CSS and JS links so browsers fetch changed files).
 
-Plain HTML, CSS and JavaScript, no build step. `DESIGN.md` documents the design system. `tools/` holds the scripts that made the images, videos and social cards.
+`research/art-movement-recognition/atlas/` is the built Atlas, copied from [art-movement-recognition](https://github.com/ruthkb/art-movement-recognition) (`atlas/`, `npm run build`): change it there and copy `dist/` again.
+
+The rest is plain HTML, CSS and JavaScript, no build step. `DESIGN.md` documents the design system. `tools/` holds the scripts that made the images, videos and social cards.
 
 ## English and Portuguese
 

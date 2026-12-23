@@ -1,0 +1,1 @@
+import{C as e}from"./index-BKZaZ7pC.js";var t=(t=>({id:t,placeholder:!0,async mount({slots:n,t:r}){return n.heading.textContent=r(`questions.${t}`),n.lead.append(r(`soonText.${t}`),` `,e(`span.soon`,null,`${r(`soon`)}.`)),{unmount(){}}}}))(`elements`);export{t as default};
