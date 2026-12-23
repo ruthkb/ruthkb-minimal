@@ -32,11 +32,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../../assets/site.css?v=5d532c9c">
 <link rel="stylesheet" href="../../../assets/min.css?v=818ee049">
-<link rel="stylesheet" href="../../../assets/art-top.css?v=68a6f0a5">
+<link rel="stylesheet" href="../../../assets/art-top.css?v=aa92dbc1">
 <script defer src="../../../assets/site.js?v=6a3636c3"></script>
 <script defer src="../../../assets/menu.js?v=cebd9dfc"></script>
 <script defer src="../../../research/art-movement-recognition/colour/streamgraph-2015/data.js?v=31172f11"></script>
 <script defer src="../../../assets/art-top.js?v=6696ca49"></script>
+<script defer src="../../../assets/art-galaxy.js?v=fedaa550"></script>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -124,9 +125,10 @@
         <p>O que se mede é a cópia digital da obra, não a tela. Só obras em domínio público e CC0 aparecem como imagem; as outras são um ponto na própria cor.</p>
       </div>
     </div>
-    <figure class="fig block-full">
-      <div class="frame"><a href="../../../research/art-movement-recognition/atlas/?lang=pt&amp;ground=light#galaxy"><picture><source srcset="../../../assets/img/art/atlas-galaxy-pt.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/art/atlas-galaxy-pt.webp" width="1600" height="900" alt="A sala Galáxia: uma nuvem de 92.378 pontos, cada um na cor de uma obra, escuros à esquerda e claros à direita, com a Improvisação 11 de Kandinsky selecionada e as obras mais próximas dela listadas"></picture></a></div>
-      <figcaption>A sala Galáxia. Cada ponto é uma obra, na sua cor média. As vizinhas pela cor e as vizinhas pelo assunto quase nunca coincidem: só 12% das obras têm em comum ao menos uma das 20 mais próximas.</figcaption>
+    <figure class="fig block-full galaxy" data-art-galaxy="../../../assets/data/art-galaxy.bin">
+      <a class="galaxy-view" href="../../../research/art-movement-recognition/atlas/?lang=pt&amp;ground=light#galaxy" aria-label="Abrir a sala Galáxia no Atlas"><img loading="lazy" decoding="async" src="../../../assets/img/art/atlas-galaxy.webp" width="1600" height="800" alt="A sala Galáxia: 92.378 pontos, cada um na cor média de uma obra, arrumados pela cor"><canvas aria-hidden="true"></canvas></a>
+      <div class="top-bar" hidden><button type="button">Pausar</button><b>Mesmas cores</b><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Posição entre os dois arranjos"><b>Mesmo assunto e estilo</b></div>
+      <figcaption>A sala Galáxia. Cada ponto é uma obra, na sua cor média. As mesmas 92.378 obras vão e voltam entre dois arranjos: pela cor e pelo SigLIP 2, um modelo que reconhece o que a imagem mostra. Os dois quase nunca concordam: só 12% das obras têm alguma das 20 vizinhas mais próximas em comum.</figcaption>
     </figure>
   </div>
 </section>

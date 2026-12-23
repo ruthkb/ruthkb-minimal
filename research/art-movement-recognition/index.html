@@ -32,11 +32,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/site.css?v=5d532c9c">
 <link rel="stylesheet" href="../../assets/min.css?v=818ee049">
-<link rel="stylesheet" href="../../assets/art-top.css?v=68a6f0a5">
+<link rel="stylesheet" href="../../assets/art-top.css?v=aa92dbc1">
 <script defer src="../../assets/site.js?v=6a3636c3"></script>
 <script defer src="../../assets/menu.js?v=cebd9dfc"></script>
 <script defer src="colour/streamgraph-2015/data.js?v=31172f11"></script>
 <script defer src="../../assets/art-top.js?v=6696ca49"></script>
+<script defer src="../../assets/art-galaxy.js?v=fedaa550"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -124,9 +125,10 @@
         <p>What is measured is the digital copy of a work, not the canvas. Only public-domain and CC0 works are shown as images; the others are a dot in their own colour.</p>
       </div>
     </div>
-    <figure class="fig block-full">
-      <div class="frame"><a href="atlas/?lang=en&amp;ground=light#galaxy"><picture><source srcset="../../assets/img/art/atlas-galaxy.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/art/atlas-galaxy.webp" width="1600" height="900" alt="The Galaxy room: a cloud of 92,378 dots, each in the colour of one work, dark on the left and pale on the right, with Kandinsky's Improvisation 11 selected and its nearest works listed"></picture></a></div>
-      <figcaption>The Galaxy room. Each dot is a work, in its own average colour. Neighbours by colour and neighbours by subject hardly ever agree: only 12% of the works share even one of their 20 nearest.</figcaption>
+    <figure class="fig block-full galaxy" data-art-galaxy="../../assets/data/art-galaxy.bin">
+      <a class="galaxy-view" href="atlas/?lang=en&amp;ground=light#galaxy" aria-label="Open the Galaxy room in the Atlas"><img loading="lazy" decoding="async" src="../../assets/img/art/atlas-galaxy.webp" width="1600" height="800" alt="The Galaxy room: 92,378 dots, each in the mean colour of one work, arranged by colour"><canvas aria-hidden="true"></canvas></a>
+      <div class="top-bar" hidden><button type="button">Pause</button><b>Same colours</b><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Position between the two arrangements"><b>Same subject and style</b></div>
+      <figcaption>The Galaxy room. Each dot is a work, in its own average colour. The same 92,378 works go back and forth between two arrangements: by colour, and by SigLIP 2, a model that recognises what a picture shows. The two hardly ever agree: only 12% of the works share even one of their 20 nearest.</figcaption>
     </figure>
   </div>
 </section>

@@ -42,3 +42,20 @@
   .top-stream .layers { animation: top-pour 1.6s cubic-bezier(.22, 1, .36, 1) both; }
   @keyframes top-pour { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 }
+
+/* the Atlas picture, moving (assets/art-galaxy.js) */
+.galaxy-view { position: relative; display: block; aspect-ratio: 2 / 1; }
+.galaxy-view img, .galaxy-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.galaxy-view canvas { opacity: 0; }
+.live .galaxy-view canvas { opacity: 1; }
+.live .galaxy-view img { visibility: hidden; }
+figure.fig.galaxy .top-bar { max-width: 44rem; margin-inline: auto; }
+figure.fig.galaxy .top-bar b { font-weight: 500; color: var(--ink-2); }
+figure.fig.galaxy .top-bar b.on { font-weight: 700; color: var(--ink); }
+@media (max-width: 56rem) { .galaxy-view { aspect-ratio: 1; } .galaxy-view img { object-fit: cover; } }
+@media (max-width: 40rem) {
+  figure.fig.galaxy .top-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-3); }
+  figure.fig.galaxy .top-bar button { grid-column: 1 / -1; justify-self: start; }
+  figure.fig.galaxy .top-bar input { grid-column: 1 / -1; grid-row: 2; }
+  figure.fig.galaxy .top-bar b + input + b { text-align: right; }
+}
