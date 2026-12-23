@@ -1,0 +1,44 @@
+/* The top of the art-movement page (assets/art-top.js): two drawings on the page itself, no frame. */
+.top-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: repeat(6, auto); gap: 0 clamp(1.5rem, 4vw, 3.5rem); margin-top: var(--space-5); }
+.top-pair > figure { margin: 0; display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; min-width: 0; }
+.top-head { margin: 0 0 var(--space-4); font-size: 1.02rem; line-height: 1.35; font-weight: 600; color: var(--ink); max-width: 30rem; }
+.top-head .yr { display: block; margin-bottom: .3rem; font: 600 .7rem/1.4 var(--font); text-transform: uppercase; letter-spacing: .05em; }
+.top-head .then { color: var(--then); }
+.top-head .now { color: var(--now); }
+.top-stream, .top-years { position: relative; height: clamp(38rem, 84vh, 46rem); }
+.top-stream svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.top-stream text { font: 500 .74rem/1 var(--font); fill: var(--ink-2); }
+.top-stream text.on { fill: var(--ink); font-weight: 700; }
+.top-stream path { transition: opacity .2s; }
+.top-stream .lit path { opacity: .28; }
+.top-stream .lit path.on { opacity: 1; stroke: var(--ink); stroke-width: .6; }
+.top-stream .marker { stroke: var(--ink); stroke-width: 1; opacity: 0; pointer-events: none; }
+.top-stream .lit .marker { opacity: .55; }
+.top-years canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.top-years canvas:active { cursor: grabbing; }
+.top-when { position: absolute; left: 0; top: 0; margin: 0; pointer-events: none; }
+.top-when b { display: block; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.05; font-weight: 700; font-stretch: 88%; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.top-when span { font-size: .82rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.top-readout, .top-bar { min-height: 2.75rem; margin: var(--space-2) 0 0; display: flex; align-items: center; gap: var(--space-3); font-size: .82rem; color: var(--ink); }
+.top-bar[hidden] { visibility: hidden; display: flex; }
+.top-readout i { width: 1.1rem; height: 1.1rem; box-shadow: inset 0 0 0 1px rgb(20 28 32 / .2); }
+.top-bar button { font: 600 .8rem/1 var(--font); min-height: 2.75rem; min-width: 5.6rem; padding: 0 1rem; border: 1px solid var(--line-strong); border-radius: 99px; background: none; color: var(--ink); cursor: pointer; }
+.top-bar button:hover { border-color: var(--ink); }
+.top-bar input { flex: 1; min-width: 0; height: 2.75rem; accent-color: var(--now); cursor: pointer; }
+.top-bar :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.top-links { margin: .25rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; font-size: .86rem; font-weight: 600; }
+.top-links a { padding: .35rem 0; }
+.top-pair noscript img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.top-pair figcaption { font-size: .78rem; line-height: 1.5; color: var(--ink-2); padding: .5rem 0 0; max-width: 34rem; }
+@media (max-width: 56rem) {
+  .top-pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--space-7); }
+  .top-pair > figure { grid-row: auto; grid-template-rows: none; }
+  .top-stream { height: 38rem; }
+  .top-years { height: auto; display: flex; flex-direction: column; }
+  .top-when { position: static; order: -1; }
+  .top-years canvas { position: static; display: block; height: auto; aspect-ratio: 1; max-height: 38rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top-stream .layers { animation: top-pour 1.6s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes top-pour { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+}

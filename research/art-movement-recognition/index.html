@@ -32,8 +32,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/site.css?v=5d532c9c">
 <link rel="stylesheet" href="../../assets/min.css?v=818ee049">
+<link rel="stylesheet" href="../../assets/art-top.css?v=68a6f0a5">
 <script defer src="../../assets/site.js?v=6a3636c3"></script>
 <script defer src="../../assets/menu.js?v=cebd9dfc"></script>
+<script defer src="colour/streamgraph-2015/data.js?v=31172f11"></script>
+<script defer src="../../assets/art-top.js?v=9bcbd2ab"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,12 +66,24 @@
       <div><dt>Now</dt><dd>2015 method rebuilt in Python, SigLIP 2</dd></div>
       <div><dt>Report</dt><dd><a href="https://drive.google.com/file/d/1OWjLIiJRwavm9N4HhKyTUiYwAw59hdgQ/view">Data visualization report</a> (Portuguese, 3 pages)</dd></div>
       <div><dt>Code</dt><dd><a href="https://github.com/ruthkb/art-movement-recognition">ruthkb/art-movement-recognition</a></dd></div>
-      <div><dt>Atlas</dt><dd><a href="atlas/?lang=en">Colour in 92,000 works</a>, interactive</dd></div>
+      <div><dt>Atlas</dt><dd><a href="atlas/?lang=en&amp;ground=light">Colour in 92,000 works</a>, interactive</dd></div>
     </dl>
-    <figure class="hero-figure">
-      <div class="frame white"><iframe src="colour/streamgraph-2015/index.html" title="Interactive streamgraph: colour across art history, 2015 data" height="820" data-autoheight></iframe></div>
-      <figcaption>The 2015 streamgraph, running again on its original data: the share of works per colour across 29 movements. Hover a stream for its share and an example work; click to isolate a colour. <a href="colour/streamgraph-2015/index.html">Open it full screen</a>, or see <a href="colour/compare.html">2015 and 2026 side by side</a>.</figcaption>
-    </figure>
+    <div class="top-pair" data-art-top data-atlas="atlas/">
+      <figure>
+        <p class="top-head"><span class="yr then">2015 · the original streamgraph</span>The colours of 29 movements, from prehistory to hyperrealism</p>
+        <div class="top-stream" role="img" aria-label="Standing 2015 streamgraph: share of works per colour in 29 movements"><noscript><img src="../../assets/img/art/top-stream.webp" alt=""></noscript></div>
+        <p class="top-readout" aria-hidden="true"></p>
+        <p class="top-links"><a href="colour/streamgraph-2015/index.html">Open the 2015 version</a> <a href="colour/compare.html">2015 and 2026 side by side</a></p>
+        <figcaption>The original 2015 data, now standing up: each band is a colour, and its width is the share of the movement's works with that mean colour. Hover to read it.</figcaption>
+      </figure>
+      <figure>
+        <p class="top-head"><span class="yr now">2026 · six centuries of colour</span>The colours of painting, 25 years at a time</p>
+        <div class="top-years"><canvas role="img" aria-label="Cloud of dots with the colours of painting in each 25-year period, from 1425 to 2013"></canvas><p class="top-when"><b></b><span></span></p><noscript><img src="../../assets/img/art/top-years.webp" alt=""></noscript></div>
+        <div class="top-bar" hidden><button type="button">Pause</button><input type="range" min="0" max="23" step="1" value="0"></div>
+        <p class="top-links"><a href="atlas/?lang=en&amp;ground=light#cloud?by=time&amp;show=whole">Explore time in the Atlas</a></p>
+        <figcaption>Each dot is a colour, and its area is the share of the period's pixels that have it. Light is at the top, dark at the bottom, greys in the middle. Colour recedes in the 1500s and grows again from the 1800s on. Every artist weighs the same; what is measured is the digital copy.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -96,7 +111,7 @@
       <div class="text">
         <h2 id="atlas-title"><span class="yr now">2026 · the atlas</span>An atlas of colour in 92,000 works</h2>
         <p>The 2015 question, how colour changes across art history, asked again with more works and other tools. The atlas covers the same 29 movements, measures colour in OKLab, a space built to match how we see differences, and gives every artist the same weight, so that a prolific painter does not speak for a whole movement.</p>
-        <p class="links"><a class="btn solid" href="atlas/?lang=en">Open the atlas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        <p class="links"><a class="btn solid" href="atlas/?lang=en&amp;ground=light">Open the atlas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
       <div class="text">
         <ul>
@@ -110,7 +125,7 @@
       </div>
     </div>
     <figure class="fig block-full">
-      <div class="frame"><a href="atlas/?lang=en#galaxy"><picture><source srcset="../../assets/img/art/atlas-galaxy.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/art/atlas-galaxy.webp" width="1600" height="900" alt="The Galaxy room: a cloud of 92,378 dots, each in the colour of one work, dark on the left and pale on the right, with Kandinsky's Improvisation 11 selected and its nearest works listed"></picture></a></div>
+      <div class="frame"><a href="atlas/?lang=en&amp;ground=light#galaxy"><picture><source srcset="../../assets/img/art/atlas-galaxy.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../assets/img/art/atlas-galaxy.webp" width="1600" height="900" alt="The Galaxy room: a cloud of 92,378 dots, each in the colour of one work, dark on the left and pale on the right, with Kandinsky's Improvisation 11 selected and its nearest works listed"></picture></a></div>
       <figcaption>The Galaxy room. Each dot is a work, in its own average colour. Neighbours by colour and neighbours by subject hardly ever agree: only 12% of the works share even one of their 20 nearest.</figcaption>
     </figure>
   </div>
