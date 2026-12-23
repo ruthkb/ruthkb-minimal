@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>De que movimento artístico é esta pintura? · Ruth Keglevich</title>
-<meta name="description" content="Meu classificador de movimentos artísticos e a visualização de cores de 2015, reconstruídos a partir dos relatórios com imagens de licença livre e comparados com o SigLIP 2 na mesma divisão.">
+<title>Medindo a pintura: cor, textura e estilo ao longo da história · Ruth Keglevich</title>
+<meta name="description" content="Cor e conteúdo visual extraídos de 92.378 obras de 29 movimentos artísticos, e como mudam ao longo de seis séculos. Tudo começou em 2015, com um classificador e uma visualização na UFMG.">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://ruthkb.github.io/pt/research/art-movement-recognition/">
 <!-- i18n -->
@@ -18,12 +18,12 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ruth Keglevich">
 <meta property="og:url" content="https://ruthkb.github.io/pt/research/art-movement-recognition/">
-<meta property="og:title" content="De que movimento artístico é esta pintura?">
-<meta property="og:description" content="Meu classificador de movimentos artísticos e a visualização de cores de 2015, reconstruídos a partir dos relatórios com imagens de licença livre e comparados com o SigLIP 2 na mesma divisão.">
+<meta property="og:title" content="Medindo a pintura: cor, textura e estilo ao longo da história">
+<meta property="og:description" content="Cor e conteúdo visual extraídos de 92.378 obras de 29 movimentos artísticos, e como mudam ao longo de seis séculos. Tudo começou em 2015, com um classificador e uma visualização na UFMG.">
 <meta property="og:image" content="https://ruthkb.github.io/assets/og/pt/art-movement-recognition.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="De que movimento artístico é esta pintura? (Ruth Keglevich)">
+<meta property="og:image:alt" content="Medindo a pintura: cor, textura e estilo ao longo da história (Ruth Keglevich)">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="../../../assets/favicon.svg?v=62e4f6cf" type="image/svg+xml">
@@ -32,11 +32,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../../assets/site.css?v=5d532c9c">
 <link rel="stylesheet" href="../../../assets/min.css?v=818ee049">
-<link rel="stylesheet" href="../../../assets/art-top.css?v=aa92dbc1">
+<link rel="stylesheet" href="../../../assets/art-top.css?v=619659b7">
 <script defer src="../../../assets/site.js?v=6a3636c3"></script>
-<script defer src="../../../assets/menu.js?v=cebd9dfc"></script>
+<script defer src="../../../assets/menu.js?v=8bd97348"></script>
 <script defer src="../../../research/art-movement-recognition/colour/streamgraph-2015/data.js?v=31172f11"></script>
-<script defer src="../../../assets/art-top.js?v=6696ca49"></script>
+<script defer src="../../../assets/art-top.js?v=dbd25266"></script>
 <script defer src="../../../assets/art-galaxy.js?v=fedaa550"></script>
 </head>
 <body>
@@ -59,23 +59,23 @@
 <section class="p-hero plate" aria-labelledby="title">
   <div class="wrap">
     <a class="crumb" href="../../research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Pesquisa</a>
-    <h1 id="title">De que movimento artístico é esta pintura?</h1>
-    <p class="sub">Em 2015 duas disciplinas da UFMG compartilharam um dataset de 38.833 pinturas. Uma as classificava em 25 movimentos artísticos; a outra mostrava como a cor muda ao longo da história da arte. O código e as imagens se perderam. Reconstruí o método a partir dos relatórios, rodei-o em imagens novas de licença livre e coloquei um modelo moderno de imagem e texto ao lado dele, na mesma divisão.</p>
+    <h1 id="title">Medindo a pintura: cor, textura e estilo ao longo da história</h1>
+    <p class="sub">Extraí a cor e o conteúdo visual de 92.378 obras de 29 movimentos e procurei o que muda com o tempo, o que se repete e o que é só acaso. Tudo começou em 2015, em duas disciplinas da UFMG, com uma pergunta menor: de que movimento artístico é esta pintura?</p>
     <dl class="facts">
-      <div><dt>Disciplinas</dt><dd>Aprendizado de Máquina · Visualização de Dados, UFMG 2015</dd></div>
-      <div><dt>Antes</dt><dd>Descritores BIC + Unser, conjunto de SVMs, D3</dd></div>
-      <div><dt>Agora</dt><dd>Método de 2015 reconstruído em Python, SigLIP 2</dd></div>
+      <div><dt>Acervo</dt><dd>92.378 obras, 29 movimentos, da Pré-história ao Hiper-realismo</dd></div>
+      <div><dt>O que se mede</dt><dd>Cor em OKLab; assunto e estilo com o SigLIP 2</dd></div>
+      <div><dt>Como se testa</dt><dd>Todo artista pesa o mesmo; todo padrão é comparado com o acaso</dd></div>
+      <div><dt>Origem</dt><dd>Aprendizado de Máquina · Visualização de Dados, UFMG 2015</dd></div>
       <div><dt>Relatório</dt><dd><a href="https://drive.google.com/file/d/1OWjLIiJRwavm9N4HhKyTUiYwAw59hdgQ/view">Relatório de visualização de dados</a> (em português, 3 páginas)</dd></div>
       <div><dt>Código</dt><dd><a href="https://github.com/ruthkb/art-movement-recognition">ruthkb/art-movement-recognition</a></dd></div>
-      <div><dt>Atlas</dt><dd><a href="../../../research/art-movement-recognition/atlas/?lang=pt&amp;ground=light">A cor em 92 mil obras</a>, interativo</dd></div>
     </dl>
     <div class="top-pair" data-art-top data-atlas="../../../research/art-movement-recognition/atlas/">
       <figure>
         <p class="top-head"><span class="yr then">2015 · o streamgraph original</span>As cores de 29 movimentos, da pré-história ao hiper-realismo</p>
         <div class="top-stream" role="img" aria-label="Streamgraph vertical de 2015: a fração das obras por cor em 29 movimentos"><noscript><img src="../../../assets/img/art/top-stream-pt.webp" alt=""></noscript></div>
-        <p class="top-readout" aria-hidden="true"></p>
+        <p class="top-readout"></p>
         <p class="top-links"><a href="colour/streamgraph-2015/index.html">Abrir a versão de 2015</a> <a href="colour/compare.html">2015 e 2026 lado a lado</a></p>
-        <figcaption>Os dados originais de 2015, agora de pé: cada faixa é uma cor, e a largura é a fração das obras do movimento com aquela cor média. Passe o mouse para ler.</figcaption>
+        <figcaption>Os dados originais de 2015, agora de pé: cada faixa é uma cor, e a largura é a fração das obras do movimento com aquela cor média. O jeito como as cores descem é só desenho; a forma final é o dado. Passe o mouse numa cor para ver uma obra que tem essa cor.</figcaption>
       </figure>
       <figure>
         <p class="top-head"><span class="yr now">2026 · seis séculos de cor</span>As cores da pintura, de 25 em 25 anos</p>
@@ -88,21 +88,16 @@
   </div>
 </section>
 
-<section class="summary" aria-label="Resumo">
-  <div class="wrap summary-grid">
-    <div>
-      <p class="lead">Histogramas de cor e textura, um conjunto de SVMs e uma votação chegaram a 66,4% em 25 movimentos em 2015. Reconstruído e rodado em 16.894 imagens de licença livre de 18 movimentos, o mesmo método chega a 37,4%. Um linear probe sobre os embeddings de imagem do SigLIP 2, treinado com as mesmas 160 imagens por movimento, chega a 76,0%.</p>
-    </div>
-    <div>
-      <div class="tn three">
-        <div class="side then"><span class="label">2015 · como relatado</span><b>66,4%</b><small>25 movimentos, imagens perdidas, não reexecutado</small></div>
-        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-        <div class="side now"><span class="label">2026 · método de 2015, reconstruído</span><b>37,4%</b><small>18 movimentos, imagens novas, mesma votação</small></div>
-        <div class="sep" aria-hidden="true"></div>
-        <div class="side now modern"><span class="label">2026 · SigLIP 2 + linear probe</span><b>78,9%</b><small>os mesmos 18 movimentos e 720 imagens de validação</small></div>
-      </div>
-      <p class="note">São dois testes diferentes. 66,4% é o relatório de 2015: 25 movimentos, outras imagens, uma divisão desconhecida e, possivelmente, imagens de validação usadas no ajuste. 37,4% e 78,9% compartilham um mesmo teste, então podem ser comparados diretamente.</p>
-    </div>
+<section class="summary" aria-label="O que as medidas mostram">
+  <div class="wrap">
+    <p class="lead finds-lead">A pintura perde cor no século XVI, quase não muda por dois séculos e volta a ganhá-la do XIX em diante. É uma das coisas que as medidas mostram.</p>
+    <ul class="finds">
+      <li><a href="../../../research/art-movement-recognition/atlas/?lang=pt&amp;ground=light#cloud?by=time&amp;show=whole"><b>1,6×</b><span>a intensidade de cor de 2000–2013 em relação à de 1650–1674, o período mais apagado em seis séculos</span><small>Nuvem <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small></a></li>
+      <li><a href="../../../research/art-movement-recognition/atlas/?lang=pt&amp;ground=light#cloud?by=time&amp;show=whole"><b>5,5% → 26%</b><span>de azuis e violetas, no total de cores quentes e frias, de 1850–1874 a 2000–2013</span><small>Nuvem <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small></a></li>
+      <li><a href="../../../research/art-movement-recognition/atlas/?lang=pt&amp;ground=light#harmony"><b>0,79×</b><span>é quanto azul e laranja, cores opostas, se encontram numa mesma obra, em relação ao que o acaso daria</span><small>Harmonias <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small></a></li>
+      <li><a href="../../../research/art-movement-recognition/atlas/?lang=pt&amp;ground=light#galaxy"><b>12%</b><span>das obras têm ao menos uma das 20 vizinhas em comum quando “perto” quer dizer cor e quando quer dizer assunto e estilo</span><small>Galáxia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small></a></li>
+    </ul>
+    <p class="note finds-note">O que se mede é a cópia digital de cada obra, com o verniz, o desbotamento e a fotografia. Quase todo o século XX vem de uma fonte só, o WikiArt.</p>
   </div>
 </section>
 
@@ -111,7 +106,7 @@
     <div class="block-grid">
       <div class="text">
         <h2 id="atlas-title"><span class="yr now">2026 · o atlas</span>Um atlas da cor em 92 mil obras</h2>
-        <p>A pergunta de 2015, como a cor muda ao longo da história da arte, feita de novo com mais obras e outras ferramentas. O atlas cobre os mesmos 29 movimentos, mede a cor em OKLab, um espaço feito para acompanhar as diferenças que o olho percebe, e dá o mesmo peso a cada artista, para que um pintor muito produtivo não fale pelo movimento inteiro.</p>
+        <p>Todo resultado desta página pode ser explorado no Atlas. Ele abre os mesmos 29 movimentos de 2015 em cinco salas, e cada sala responde a uma pergunta que a cor média não responde.</p>
         <p class="links"><a class="btn solid" href="../../../research/art-movement-recognition/atlas/?lang=pt&amp;ground=light">Abrir o atlas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
       <div class="text">
@@ -120,33 +115,73 @@
           <li><b>Galáxia</b>: 92.378 obras dispostas pelas cores, ou pelo assunto e pelo estilo.</li>
           <li><b>Harmonias</b>: as cores que se encontram numa mesma obra mais do que o acaso explicaria.</li>
           <li><b>Origem</b>: o streamgraph e o gráfico de dispersão de 2015, ao lado dos de hoje.</li>
-          <li><b>Elementos</b>: a cor do céu e da vegetação. Em construção.</li>
+          <li><b>Elementos</b>: a cor do céu e das árvores. Em construção.</li>
         </ul>
-        <p>O que se mede é a cópia digital da obra, não a tela. Só obras em domínio público e CC0 aparecem como imagem; as outras são um ponto na própria cor.</p>
+        <p>Só obras em domínio público e CC0 aparecem como imagem. As outras são um círculo na própria cor média, por causa da licença da imagem.</p>
       </div>
     </div>
-    <figure class="fig block-full galaxy" data-art-galaxy="../../../assets/data/art-galaxy.bin">
-      <a class="galaxy-view" href="../../../research/art-movement-recognition/atlas/?lang=pt&amp;ground=light#galaxy" aria-label="Abrir a sala Galáxia no Atlas"><img loading="lazy" decoding="async" src="../../../assets/img/art/atlas-galaxy.webp" width="1600" height="800" alt="A sala Galáxia: 92.378 pontos, cada um na cor média de uma obra, arrumados pela cor"><canvas aria-hidden="true"></canvas></a>
-      <div class="top-bar" hidden><button type="button">Pausar</button><b>Mesmas cores</b><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Posição entre os dois arranjos"><b>Mesmo assunto e estilo</b></div>
-      <figcaption>A sala Galáxia. Cada ponto é uma obra, na sua cor média. As mesmas 92.378 obras vão e voltam entre dois arranjos: pela cor e pelo SigLIP 2, um modelo que reconhece o que a imagem mostra. Os dois quase nunca concordam: só 12% das obras têm alguma das 20 vizinhas mais próximas em comum.</figcaption>
-    </figure>
+    <div class="maps">
+      <figure class="fig galaxy" data-art-galaxy="../../../assets/data/art-galaxy.bin">
+        <a class="galaxy-view" href="../../../research/art-movement-recognition/atlas/?lang=pt&amp;ground=light#galaxy" aria-label="Abrir a sala Galáxia no Atlas"><img loading="lazy" decoding="async" src="../../../assets/img/art/atlas-galaxy.webp" width="1600" height="800" alt="A sala Galáxia: 92.378 pontos, cada um na cor média de uma obra, arrumados pela cor"><canvas aria-hidden="true"></canvas></a>
+        <div class="top-bar" hidden><button type="button">Pausar</button><b>Mesmas cores</b><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Posição entre os dois arranjos"><b>Mesmo assunto e estilo</b></div>
+        <figcaption>A sala Galáxia. Cada ponto é uma obra, na sua cor média. As mesmas 92.378 obras vão e voltam entre dois arranjos: pela cor e pelo SigLIP 2, um modelo que reconhece o que a imagem mostra.</figcaption>
+      </figure>
+      <figure class="fig then-map">
+        <picture><source srcset="../../../assets/img/art/scatter-2015.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/art/scatter-2015.webp" width="1800" height="870" alt="O gráfico de dispersão de 2015: milhares de miniaturas de pinturas por luminância e vermelho"></picture>
+        <figcaption><b>2015</b> A mesma ideia: cada imagem por luminância e vermelho.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
-<section class="block" aria-labelledby="then-title">
-  <div class="wrap block-grid">
-    <div class="text">
-      <h2 id="then-title"><span class="yr then">2015 · o método original</span>Cor, textura e uma votação</h2>
-      <ul>
+<section class="block" id="method" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="how-head">
+      <h2 id="how-title"><span class="yr now">2026 · o método</span>Como uma pintura vira dado</h2>
+      <p>Em 2015 cada imagem virava uma cor média, ou uma lista curta de números projetados à mão. Hoje cada obra guarda todas as suas cores, e um modelo descreve o que ela mostra. A maior parte do trabalho está em tornar a comparação justa.</p>
+    </div>
+    <ol class="how">
+      <li><h3>Reunir</h3><p>149.167 imagens do Wikimedia Commons, do Wikidata, do The Met e do WikiArt viram 140.344 obras: uma pintura fotografada duas vezes conta uma vez só.</p></li>
+      <li><h3>Limpar</h3><p>Quase 2 mil fotos suspeitas foram vistas uma a uma, e as que mostram parede, sala, moldura ou objeto ficam de fora. Desenhos, gravuras e imagens em preto e branco também. Restam 92.378 obras nos 29 movimentos.</p></li>
+      <li><h3>Medir a cor</h3><p>As cores são convertidas para o OKLab, um espaço feito para acompanhar as diferenças que o olho percebe. Em vez de uma cor média, cada obra guarda a distribuição inteira das suas cores.</p></li>
+      <li><h3>Ler o conteúdo</h3><p>O SigLIP 2 transforma cada imagem em números que descrevem assunto e estilo. Ele também percebia de que acervo a foto vinha. Medi esse rastro em 963 obras fotografadas por duas fontes e retirei a maior parte: a gêmea de uma obra agora é a vizinha mais próxima em 96% dos casos, contra 15,5% antes.</p></li>
+      <li><h3>Comparar com justiça</h3><p>Todo artista pesa o mesmo, para que um pintor muito produtivo não fale pelo movimento inteiro. O tempo é a data da obra, não a do movimento: 85.005 pinturas em 24 períodos de 25 anos.</p></li>
+      <li><h3>Duvidar do resultado</h3><p>Cada padrão é comparado com o que o acaso daria e corrigido pela quantidade de testes. Com as datas embaralhadas, nenhuma tendência sobra. As fotos do WikiArt são cerca de 7% mais saturadas que as outras, então uma diferença desse tamanho não é chamada de achado.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="origin" aria-labelledby="then-title">
+  <div class="wrap">
+    <div class="block-grid">
+      <div>
+        <h2 id="then-title"><span class="yr then">2015 · onde começou</span>De que movimento artístico é esta pintura?</h2>
+        <p>Duas disciplinas da UFMG compartilharam um dataset de 38.833 pinturas. Em Aprendizado de Máquina, descritores de cor e textura e uma votação entre SVMs separavam 25 movimentos. Em Visualização de Dados, as cores médias viraram o streamgraph do topo desta página.</p>
+        <p>O código e as imagens se perderam; os relatórios e os dados do streamgraph sobreviveram. Em 2026 reconstruí o classificador a partir dos relatórios e o rodei em 16.894 imagens de licença livre de 18 movimentos, um conjunto menor, mantido só para esta comparação, com o SigLIP 2 na mesma divisão.</p>
+      </div>
+      <div>
+      <div class="tn three">
+        <div class="side then"><span class="label">2015 · como relatado</span><b>66,4%</b><small>25 movimentos, imagens perdidas, não reexecutado</small></div>
+        <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="side now"><span class="label">2026 · método de 2015, reconstruído</span><b>37,4%</b><small>18 movimentos, imagens novas, mesma votação</small></div>
+        <div class="sep" aria-hidden="true"></div>
+        <div class="side now modern"><span class="label">2026 · SigLIP 2 + linear probe</span><b>78,9%</b><small>os mesmos 18 movimentos e 720 imagens de validação</small></div>
+      </div>
+      <p class="note">São dois testes diferentes. 66,4% é o relatório de 2015: 25 movimentos, outras imagens, uma divisão desconhecida e, possivelmente, imagens de validação usadas no ajuste. 37,4% e 78,9% compartilham um mesmo teste, então podem ser comparados diretamente.</p>
+      </div>
+    </div>
+    <div class="pasts">
+      <details class="past"><summary>O método de 2015 e os números dele</summary>
+        <div class="past-in">
+          <div><ul>
         <li><b>BIC</b> (cor): 64 cores, cada pixel contado como borda ou interior. 128 valores.</li>
         <li><b>Unser</b> (textura): 8 estatísticas de histogramas de soma e diferença em 4 direções. 32 valores.</li>
         <li><b>SVMs com kernel RBF</b>: cinco treinados com BIC em subconjuntos (bagging) de 160 imagens por movimento, um com Unser e um com BIC e Unser juntos (<code>D_mix</code>).</li>
         <li><b>Votação V2</b>: maioria dos cinco modelos BIC; quando o vencedor tem dois votos ou menos, o <code>D_mix</code> decide.</li>
       </ul>
       <p>Melhores movimentos: Pré-história, Barroco, Realismo, De Stijl, Pop art, Op art. Piores: Pós-impressionismo, Futurismo, Dadaísmo, Surrealismo, que se diferenciam mais por significado, época ou região do que por cor e pincelada.</p>
-      <p>Reconstruir a votação revelou um detalhe: com cinco votantes, qualquer empate já significa que o vencedor tem dois votos ou menos, então o desempate da V2 pelo menor erro nunca decide nada. O <code>D_mix</code> sempre assume antes.</p>
-    </div>
-    <figure class="chart">
+      <p>Reconstruir a votação revelou um detalhe: com cinco votantes, qualquer empate já significa que o vencedor tem dois votos ou menos, então o desempate da V2 pelo menor erro nunca decide nada. O <code>D_mix</code> sempre assume antes.</p></div>
+          <figure class="chart">
       <p class="chart-title">Acurácia em 25 movimentos, como relatada em 2015</p>
       <p class="chart-sub">1.000 imagens de validação, 40 por movimento; o acaso é 4%</p>
       <table class="bars">
@@ -161,23 +196,14 @@
       </table>
       <figcaption class="note">Em dois movimentos bem diferentes, com 200 imagens cada, só o BIC chegou a 98%.</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="block" aria-labelledby="data-title">
-  <div class="wrap">
-    <div class="block-grid">
-      <div class="text">
-        <h2 id="data-title"><span class="yr then">2015 · os dados</span>29 movimentos, 183 artistas</h2>
-        <p>As imagens vieram da Web Gallery of Art, do The Metropolitan Museum of Art e da National Gallery of Art, além de buscas de imagens de artistas específicos, limpas à mão. Pré-história e Antiguidade não têm movimentos, então as imagens delas são agrupadas por lugar ou cultura.</p>
+        </div>
+      </details>
+      <details class="past"><summary>Os dados de 2015: 38.833 imagens, 29 movimentos</summary>
+        <div class="past-in">
+          <div><p>As imagens vieram da Web Gallery of Art, do The Metropolitan Museum of Art e da National Gallery of Art, além de buscas de imagens de artistas específicos, limpas à mão. Pré-história e Antiguidade não têm movimentos, então as imagens delas são agrupadas por lugar ou cultura.</p>
         <p>A visualização usou os 29 movimentos. A classificação deixou de fora quatro que tiveram resultados ruins demais e usou 25.043 imagens.</p>
-      </div>
-      <div class="text">
-        <h2 class="visually-hidden">A visualização de 2015</h2>
-        <p>Para a disciplina de visualização, cada imagem recebeu uma cor dominante, uma cor média, uma luminância e um matiz. Cerca de 9.000 cores médias distintas foram encaixadas numa paleta de 512 cores, e um streamgraph em D3 mostrava a fração de obras de cada cor ao longo dos movimentos, em ordem histórica. O gráfico de dispersão mais abaixo posicionava cada imagem pela sua luminância e pelo seu vermelho.</p>
-      </div>
-    </div>
-    <figure class="chart block-full">
+        <p>Para a disciplina de visualização, cada imagem recebeu uma cor dominante, uma cor média, uma luminância e um matiz. Cerca de 9.000 cores médias distintas foram encaixadas numa paleta de 512 cores, e um streamgraph em D3 mostrava a fração de obras de cada cor ao longo dos movimentos, em ordem histórica.</p></div>
+          <figure class="chart block-full">
       <p class="chart-title">Imagens por movimento, em ordem histórica</p>
       <p class="chart-sub">Da planilha de 2015 de artistas por movimento. Cinza: não usado na classificação.</p>
       <ol class="cols" style="--n:29;--scale:2700" aria-label="Imagens por movimento">
@@ -243,42 +269,15 @@
           <li>Hiper-realismo</li>
       </ol>
     </figure>
-  </div>
-</section>
-
-<section class="block" aria-labelledby="colour-title">
-  <div class="wrap">
-    <div class="block-grid">
-      <div class="text">
-        <h2 id="colour-title"><span class="yr then">2015 · a visualização</span>A cor ao longo da história da arte</h2>
-        <p>A página do streamgraph e os dados dela sobreviveram. Ela foi portada do D3 v2 para SVG puro e desenha os dados de 2015 sem alteração: 133 cores da paleta em 29 movimentos. As três coisas que ainda faltavam em junho de 2015 foram concluídas: a dica segue o mouse, mostra uma obra de exemplo para cada cor, e o eixo nomeia os movimentos. Ela roda no topo desta página.</p>
-        <p>As imagens de 2015 se perderam, então as obras de exemplo vêm da reconstrução de 2026, e a dica avisa isso.</p>
-      </div>
-      <div class="text">
-        <p>A reconstrução desenha o mesmo gráfico a partir de 16.894 imagens de licença livre de 18 movimentos. Os movimentos do século XX ainda protegidos por direitos autorais ficaram de fora. Lado a lado, algumas cores contam a mesma história nos dois anos: o quase preto é 8,8% das obras barrocas em 2015 e 8,9% em 2026.</p>
-        <p class="links">
-          <a class="btn ghost" href="colour/compare.html">2015 e 2026 lado a lado <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn ghost" href="colour/">A recriação de 2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </p>
-      </div>
-    </div>
-    <figure class="fig scatter">
-      <div class="frame white"><picture><source srcset="../../../assets/img/art/scatter-2015.avif" type="image/avif"><img loading="lazy" decoding="async" src="../../../assets/img/art/scatter-2015.webp" width="1800" height="870" alt="Gráfico de dispersão com milhares de miniaturas de pinturas, luminância no eixo x e vermelho no eixo y: marrons escuros embaixo à esquerda, vermelhos acima, azuis abaixo, amarelos claros em cima à direita"></picture></div>
-      <figcaption>O gráfico de dispersão de 2015: cada imagem como uma miniatura de 10 × 10, luminância contra vermelho. Era pesado demais para o navegador e para o site da disciplina, então só esta captura de tela chegou a ser publicada.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="block" aria-labelledby="res-title">
-  <div class="wrap block-grid flip">
-    <div class="text">
-      <h2 id="res-title"><span class="yr now">2026 · mesmas imagens, mesma divisão</span>O método de 2015 ao lado do SigLIP 2</h2>
-      <p>As imagens de 2015 se perderam, então a reconstrução usa os mesmos artistas a partir de fontes de licença livre: o Wikimedia Commons, via Wikidata, e o acervo de acesso aberto do The Met para a Antiguidade. Cada artista fica limitado à quantidade de imagens que tinha em 2015. Sete movimentos ficam de fora porque as obras ainda são protegidas por direitos autorais: Surrealismo, Expressionismo abstrato, Dadaísmo, Pop art, Op art, Hiper-realismo e Futurismo.</p>
+        </div>
+      </details>
+      <details class="past"><summary>O mesmo teste em 2026, método por método</summary>
+        <div class="past-in">
+          <div><p>As imagens de 2015 se perderam, então a reconstrução usa os mesmos artistas a partir de fontes de licença livre: o Wikimedia Commons, via Wikidata, e o acervo de acesso aberto do The Met para a Antiguidade. Cada artista fica limitado à quantidade de imagens que tinha em 2015. Sete movimentos ficam de fora porque as obras ainda são protegidas por direitos autorais: Surrealismo, Expressionismo abstrato, Dadaísmo, Pop art, Op art, Hiper-realismo e Futurismo.</p>
       <p>Isso deixa 16.894 imagens em 18 movimentos, divididas como em 2015: 40 imagens de validação aleatórias por movimento e o resto para treino. Todos os métodos usam exatamente essa divisão.</p>
       <p>A ordem de 2015 se mantém. Cor vence textura, e a votação de cinco modelos BIC acrescenta cerca de 4 pontos, como em 2015 (de 39,6% para 44,4% na época, de 33,9% para 37,8% agora). O salto da V2 não se repete: a V2 empata com a V1. Dois terços das imagens já são decididos por uma maioria de 3 em 5, e o D_mix de reserva é fraco, porque em BIC + Unser os valores de textura dominam a distância.</p>
-      <p>O teste de 2015 não pode ser repetido, então isso não mostra que os 66,4% estavam errados. Mostra que o método, como descrito, não produz esse salto nestes dados.</p>
-    </div>
-    <figure class="chart">
+      <p>O teste de 2015 não pode ser repetido, então isso não mostra que os 66,4% estavam errados. Mostra que o método, como descrito, não produz esse salto nestes dados.</p></div>
+          <figure class="chart">
       <p class="chart-title">Acurácia em 18 movimentos, tudo rodado em 2026</p>
       <p class="chart-sub">720 imagens de validação, 40 por movimento; o acaso é 5,6%</p>
       <table class="bars">
@@ -297,18 +296,14 @@
       </table>
       <figcaption class="note">Com 720 imagens de validação, a margem de 95% é de cerca de ±3,6 pontos perto de 40% e ±3,0 perto de 78%. Em dois movimentos, Barroco contra Impressionismo com 200 imagens cada, o BIC chega a 75,5% e o Unser a 64,8%; o relatório de 2015 dava 98% e 71% num par que ele não nomeia.</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="block" aria-labelledby="modern-title">
-  <div class="wrap block-grid">
-    <div class="text">
-      <h2 id="modern-title"><span class="yr now">2026 · o lado moderno</span>As features eram a parte difícil</h2>
-      <p>O SigLIP 2 sem treino nenhum, com três prompts de texto por movimento, empata com o pipeline inteiro de 2015, com 38,6%. Ele reconhece o que as palavras descrevem bem: Pré-história, Antiguidade, Grafite e Renascimento ficam entre 70% e 83%. Ele falha onde movimentos vizinhos se parecem. Responde “Impressionismo” uma vez em 720 imagens e “Pós-impressionismo” 162 vezes.</p>
+        </div>
+      </details>
+      <details class="past"><summary>O resultado de 2026, movimento por movimento</summary>
+        <div class="past-in">
+          <div><p>O SigLIP 2 sem treino nenhum, com três prompts de texto por movimento, empata com o pipeline inteiro de 2015, com 38,6%. Ele reconhece o que as palavras descrevem bem: Pré-história, Antiguidade, Grafite e Renascimento ficam entre 70% e 83%. Ele falha onde movimentos vizinhos se parecem. Responde “Impressionismo” uma vez em 720 imagens e “Pós-impressionismo” 162 vezes.</p>
       <p>Treinado com as mesmas 160 imagens por movimento que os SVMs de 2015 viram, um modelo linear sobre os embeddings do SigLIP 2 chega a 76,0%, o dobro do método de 2015 na mesma divisão. Todas as 16.174 imagens de treino acrescentam só mais 3 pontos. Em 2015 os descritores precisavam ser projetados; em 2026 eles vêm prontos.</p>
-      <p>O De Stijl fica em 42,5% porque os rótulos vêm dos artistas, não das obras. As primeiras paisagens de Mondrian e de van Doesburg contam como De Stijl. Das 23 obras De Stijl que o melhor modelo errou, 22 são pinturas figurativas do tipo que os dois faziam antes de 1917.</p>
-    </div>
-    <figure class="chart">
+      <p>O De Stijl fica em 42,5% porque os rótulos vêm dos artistas, não das obras. As primeiras paisagens de Mondrian e de van Doesburg contam como De Stijl. Das 23 obras De Stijl que o melhor modelo errou, 22 são pinturas figurativas do tipo que os dois faziam antes de 1917.</p></div>
+          <figure class="chart">
       <p class="chart-title">Acurácia por movimento, %</p>
       <p class="chart-sub">40 imagens de validação cada</p>
       <div class="table-wrap">
@@ -338,6 +333,15 @@
       </div>
       <figcaption class="note">Por imagem, as features de 2015 levaram 392 ms e o embedding do SigLIP 2 levou 1,1 s numa CPU de notebook com pouca memória: um limite superior, não um benchmark.</figcaption>
     </figure>
+        </div>
+      </details>
+      <details class="past"><summary>O streamgraph, antes e agora</summary>
+        <div class="past-in wide">
+          <div><p>A página do streamgraph e os dados dela sobreviveram. Ela foi portada do D3 v2 para SVG puro e desenha os dados de 2015 sem alteração: 133 cores da paleta em 29 movimentos. As obras de exemplo vêm do acervo de hoje, porque as imagens de 2015 se perderam.</p><p>A reconstrução de 2026 desenha o mesmo gráfico com os 18 movimentos cujas obras já não têm direitos autorais. Algumas cores contam a mesma história nos dois anos: o quase preto é 8,8% das obras barrocas em 2015 e 8,9% em 2026.</p><p class="top-links"><a href="colour/compare.html">2015 e 2026 lado a lado</a> <a href="colour/">A recriação de 2026</a></p></div>
+          
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -346,7 +350,8 @@
     <h2 id="run-title" class="read">Rode você mesmo</h2>
     <div class="block-grid">
       <div class="text">
-        <p>Python 3.11 em CPU; não precisa de GPU nem de API key. O repositório lista cada imagem com autor, licença e página de origem, mas não armazena nenhuma: as miniaturas, cerca de 1,5 GB, são baixadas do Wikimedia Commons e do The Met. O SigLIP 2, outros 1,5 GB, é baixado do Hugging Face no primeiro uso. O <a href="https://github.com/ruthkb/art-movement-recognition/blob/main/METHOD.md">METHOD.md</a> diz de onde vem cada detalhe do método de 2015 e quais precisaram ser presumidos.</p>
+        <p>Estes comandos refazem o teste de 2015. Python 3.11 em CPU; não precisa de GPU nem de API key. O repositório lista cada imagem com autor, licença e página de origem, mas não armazena nenhuma: as miniaturas, cerca de 1,5 GB, são baixadas do Wikimedia Commons e do The Met. O SigLIP 2, outros 1,5 GB, é baixado do Hugging Face no primeiro uso. O <a href="https://github.com/ruthkb/art-movement-recognition/blob/main/METHOD.md">METHOD.md</a> diz de onde vem cada detalhe do método de 2015 e quais precisaram ser presumidos.</p>
+        <p>O Atlas tem os próprios passos, de reunir as obras a montar as salas: <a href="https://github.com/ruthkb/art-movement-recognition/tree/main/atlas">atlas/README.md</a>. As imagens do WikiArt que ele mede não estão no repositório.</p>
         <p><a class="btn ghost" href="https://github.com/ruthkb/art-movement-recognition">Abrir o repositório</a></p>
       </div>
       <pre class="code"><code>pip install -r requirements.txt

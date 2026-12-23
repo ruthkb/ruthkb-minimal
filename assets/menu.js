@@ -20,7 +20,7 @@
     research: [
       ["2015 · Libras", "Traduzindo a Língua Brasileira de Sinais", "research/libras-action-recognition/"],
       ["2026 · Demo", "Sinalize para a sua webcam", "research/libras-action-recognition/live/"],
-      ["2015 · Arte", "Pesquisa, extração de características e análise em Artes Plásticas", "research/art-movement-recognition/"],
+      ["2015 → 2026 · Arte", "Cor, textura e estilo ao longo da história da arte", "research/art-movement-recognition/"],
       ["2013 · Pets", "Reconhecimento de ações em pets", "research/pet-action-recognition/"],
       ["2014 · Rede social", "Amigo ou inimigo numa rede social", "research/slashdot-zoo-signs/"],
     ],
@@ -40,7 +40,7 @@
     research: [
       ["2015 · Libras", "Translating Brazilian Sign Language", "research/libras-action-recognition/"],
       ["2026 · Demo", "Sign to your webcam", "research/libras-action-recognition/live/"],
-      ["2015 · Art", "Research, feature extraction and analysis in fine arts", "research/art-movement-recognition/"],
+      ["2015 → 2026 · Art", "Colour, texture and style through art history", "research/art-movement-recognition/"],
       ["2013 · Pets", "Action recognition in pets", "research/pet-action-recognition/"],
       ["2014 · Social network", "Friend or foe in a social network", "research/slashdot-zoo-signs/"],
     ],
@@ -83,7 +83,7 @@
     "research/pet-action-recognition/": { v: "pets/replay-2013" },
     "research/slashdot-zoo-signs/": { i: "slashdot/mds-dark" },
     "research/libras-action-recognition/": { v: "libras/feliz" },
-    "research/art-movement-recognition/": { i: "art/scatter-2015-dark" },
+    "research/art-movement-recognition/": { v: "art/galaxy" },
     "research/libras-action-recognition/live/": { v: "libras/webcam-2026-signing" },
     "work/sap-cap-agent-harness/": { term: "cap" },
     "work/mcp-sap-odata/": { term: "mcp" },

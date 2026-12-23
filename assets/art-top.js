@@ -1,7 +1,11 @@
 /* The top of the art-movement page: the 2015 streamgraph standing up, and the colours of painting
    through time. No library.
    - streamgraph: colour/streamgraph-2015/data.js (window.STREAM_2015, the 2015 file as it is), same
-     order, same centring and same curve as the 2015 page; only turned, so the movements read downwards
+     order, same centring and same curve as the 2015 page; only turned, so the movements read downwards.
+     It comes in once, one colour at a time, each at its own speed (the sway is drawing, the final shape
+     is the data), then the chart itself takes over and answers to the pointer
+   - the example works: assets/data/stream-examples.json, public domain and CC0, asked for on the first
+     hover (scripts/atlas/origin/stream_examples.py in the art-movement-recognition repository)
    - time: atlas/data/time.json, time_bins.bin, time_clouds.bin, the files of the Atlas's Cloud room.
      The cloud stops at periods; what is between two stops is drawing, not data
    Plays only while on screen; under reduced motion it waits for the visitor and nothing turns. */
@@ -11,13 +15,28 @@
   if (!root) return;
   const pt = document.documentElement.lang.startsWith("pt"), locale = pt ? "pt-BR" : "en-GB";
   const T = pt
-    ? { play: "Tocar", pause: "Pausar", time: "Período", sample: (w, a) => `${w} obras de ${a} artistas`, upTo: "até 0,1%", failed: "Os dados não carregaram. A animação também está no Atlas." }
-    : { play: "Play", pause: "Pause", time: "Period", sample: (w, a) => `${w} works by ${a} artists`, upTo: "up to 0.1%", failed: "The data did not load. The animation is also in the Atlas." };
+    ? { play: "Tocar", pause: "Pausar", time: "Período", sample: (w, a) => `${w} obras de ${a} artistas`, upTo: "até 0,1%", none: "Sem obra em domínio público desta cor.", again: "Rever a animação", count: (n, all) => `${n} de ${all} cores`, skip: "Pular", today: "Exemplo do acervo de hoje: as imagens de 2015 se perderam.", other: (m) => `Exemplo em outro movimento, ${m}: neste não há obra em domínio público desta cor.`, failed: "Os dados não carregaram. A animação também está no Atlas." }
+    : { play: "Play", pause: "Pause", time: "Period", sample: (w, a) => `${w} works by ${a} artists`, upTo: "up to 0.1%", none: "No public-domain work of this colour.", again: "Play again", count: (n, all) => `${n} of ${all} colours`, skip: "Skip", today: "Example from today's collection: the 2015 images are lost.", other: (m) => `Example from another movement, ${m}: this one has no public-domain work of this colour.`, failed: "The data did not load. The animation is also in the Atlas." };
   const NAMES = {"Prehistory": "Pré-história", "Antiquity": "Antiguidade", "Gothic": "Gótico", "Renaissance": "Renascimento", "Chinese Modern": "Chinês moderno", "Mannerism": "Maneirismo", "Baroque": "Barroco", "Rococo": "Rococó", "Neoclassicism": "Neoclassicismo", "Romanticism": "Romantismo", "Realism": "Realismo", "Impressionism": "Impressionismo", "Symbolism": "Simbolismo", "Post-Impressionism": "Pós-impressionismo", "Neo-Impressionism": "Neoimpressionismo", "Art Nouveau": "Art Nouveau", "Russian Avant-garde": "Vanguarda russa", "Fauvism": "Fauvismo", "Expressionism": "Expressionismo", "Cubism": "Cubismo", "Futurism": "Futurismo", "Dada": "Dadaísmo", "De Stijl": "De Stijl", "Surrealism": "Surrealismo", "Abstract Expressionism": "Expressionismo abstrato", "Pop Art": "Pop art", "Op Art": "Op art", "Graffiti": "Grafite", "Hyperrealism": "Hiper-realismo"};
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const script = document.currentScript.src, calm = matchMedia("(prefers-reduced-motion: reduce)");
   const int = (n) => n.toLocaleString(locale);
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
   /* ------------------------------------------------------------ 2015 */
+  const RAIN = 11000, FALL = [1500, 4400]; // ms over which the colours set off; the fastest and the slowest descent
+  const TAIL = 2.4, BACK = 9, SWING = 0.045; // movements a head takes to swell, and its sway to die down; the sway, in widths
+  const FINE = 5; // points per movement along the curve
+
+  /* the short addresses of stream-examples.json */
+  const COMMONS = "https://commons.wikimedia.org/wiki/File:", THUMB = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
+  function picture(short) {
+    const at = short.indexOf(":"), kind = short.slice(0, at), rest = short.slice(at + 1), name = rest.split("/")[2];
+    if (kind === "t") return [`${THUMB}${rest}/250px-${name}`, COMMONS + name];
+    if (kind === "T") return [THUMB + rest, COMMONS + name];
+    if (kind === "o") return [`https://upload.wikimedia.org/wikipedia/commons/${rest}`, COMMONS + name];
+    return [kind === "m" ? rest.slice(rest.indexOf("|") + 1) : rest, null];
+  }
+
   function streamgraph(host, readout) {
     const D = window.STREAM_2015;
     if (!D) return;
@@ -31,7 +50,7 @@
     const paths = D.colours.map((c, k) => el("path", { fill: c, "data-k": k }, g));
     const line = el("line", { class: "marker" }, svg);
     const labels = names.map((n) => { const e = el("text", { "text-anchor": "end", dy: ".35em" }, svg); e.textContent = n; return e; });
-    let ys = [], left = 0, width = 0;
+    let ys = [], left = 0, width = 0, fine = null;
 
     /* d3 v2 "cardinal", tension 0.7, as in 2015 */
     const curve = (p) => {
@@ -51,32 +70,167 @@
         paths[i].setAttribute("d", `M${a[0].map((v) => v.toFixed(1)).join(" ")}${curve(a)}L${b[0].map((v) => v.toFixed(1)).join(" ")}${curve(b)}Z`);
       });
       labels.forEach((e, j) => { e.setAttribute("x", left - 14); e.setAttribute("y", ys[j]); });
+      /* the same curves as points: one row per edge between two colours */
+      const edges = [layers[0][0], ...layers.map((l) => l[1])], at = (v, i) => v[Math.min(M - 1, Math.max(0, i))], n = (M - 1) * FINE + 1;
+      const along = (v, s) => {
+        const i = Math.min(M - 2, Math.floor(s / FINE)), t = s / FINE - i, u = 1 - t, a = v[i], b = v[i + 1];
+        return u * u * u * a + 3 * u * u * t * (a + 0.15 * (b - at(v, i - 1))) + 3 * u * t * t * (b - 0.15 * (at(v, i + 2) - a)) + t * t * t * b;
+      };
+      fine = { W, H, mid, n, y: Float32Array.from({ length: n }, (_, s) => along(ys, s)), x: edges.map((e) => { const v = e.map((q) => q * k); return Float32Array.from({ length: n }, (_, s) => along(v, s)); }) };
+    }
+
+    /* ---- the waves */
+    /* two sheets: what has come to rest is drawn once on the first, only the moving ends again and again on the second */
+    const sheets = [make("canvas"), make("canvas")], [rest, pen] = sheets.map((c) => c.getContext("2d")), button = make("button", "", T.skip), said = make("span");
+    sheets.forEach((c) => c.setAttribute("aria-hidden", "true"));
+    button.type = "button";
+    let run = 0, clock = 0, before = 0, playing = false, seen = false, bands = [], landed = 0;
+    const weight = D.values.map((v) => v.reduce((a, b) => a + b));
+    /* wide colours tend to come first, so they set the shape and the thin ones run down between them */
+    function deal() {
+      const rank = weight.map((w, k) => [w * (0.15 + Math.random()), k]).sort((p, q) => q[0] - p[0]);
+      bands = rank.map(([, k], i) => ({ k, start: RAIN * (i / rank.length) ** 0.62, fall: FALL[0] + (FALL[1] - FALL[0]) * Math.random(), turn: Math.random() * 6.28, sway: 0.5 + Math.random(), still: 0 }));
+    }
+    function thread(cx, { k, turn, sway }, front, from, until) {
+      if (until - from < 2) return;
+      const { mid, y, x } = fine, calmer = Math.max(0, 1 - Math.max(0, front - (M - 1)) / TAIL) ** 2, back = [];
+      cx.fillStyle = D.colours[k];
+      cx.beginPath();
+      for (let s = from; s < until; s++) {
+        const d = Math.max(0, front - s / FINE), g = Math.min(1, d / TAIL), grow = g * g * (3 - 2 * g), far = Math.max(0, 1 - d / BACK) ** 1.5;
+        const a = x[k][s], b = x[k + 1][s], half = Math.max((b - a) / 2, 0.9 * far) * grow + 0.3;
+        const c = mid + (a + b) / 2 + width * SWING * sway * far * calmer * Math.sin(s / FINE * 0.8 - clock * 0.0026 + turn);
+        cx.lineTo(c - half, y[s]);
+        back.push(c + half);
+      }
+      for (let s = until - 1; s >= from; s--) cx.lineTo(back[s - from], y[s]);
+      cx.closePath();
+      cx.fill();
+    }
+    function step(time) {
+      run = 0;
+      if (!playing || !seen || document.hidden) return;
+      const ms = Math.min(120, time - before);
+      before = time; clock += ms;
+      if (fine) {
+        const { W, H, n } = fine, dpr = Math.min(1.5, devicePixelRatio || 1), w = Math.round(W * dpr), h = Math.round(H * dpr);
+        if (rest.canvas.width !== w || rest.canvas.height !== h) {
+          for (const c of sheets) { c.width = w; c.height = h; c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0); }
+          for (const b of bands) { b.still = 0; if (b.done) thread(rest, b, 2 * M, 0, n); }
+        }
+        pen.clearRect(0, 0, W, H);
+        let lead = -1, count = 0;
+        for (const b of bands) {
+          const front = ((clock - b.start) / b.fall) * (M - 1);
+          if (front <= 0) continue;
+          count++;
+          lead = Math.max(lead, front);
+          if (b.done) continue;
+          b.done = front >= M - 1 + TAIL;
+          const still = b.done ? n : Math.max(0, Math.floor((front - BACK) * FINE));
+          if (still > b.still + 1) { thread(rest, b, b.done ? 2 * M : front, Math.max(0, b.still - 1), still); b.still = still - 1; }
+          if (b.done) landed++;
+          else thread(pen, b, front, b.still, Math.min(n, Math.ceil(front * FINE) + 1));
+        }
+        labels.forEach((e, j) => e.classList.toggle("wait", j > lead));
+        said.textContent = T.count(count, bands.length);
+        if (landed === bands.length) return finish();
+      }
+      run = requestAnimationFrame(step);
+    }
+    function go() { if (playing && !run && seen) { before = performance.now(); run = requestAnimationFrame(step); } }
+    function finish() {
+      playing = false;
+      host.classList.remove("pouring");
+      labels.forEach((e) => e.classList.remove("on", "wait"));
+      button.textContent = T.again;
+      readout.replaceChildren(button);
+    }
+    function pour() {
+      leave();
+      deal();
+      clock = 0; landed = 0; playing = true;
+      rest.canvas.width = 0; // both sheets start clean
+      host.classList.add("pouring");
+      button.textContent = T.skip;
+      readout.replaceChildren(said, button);
+      go();
+    }
+    button.addEventListener("click", () => (playing ? finish() : pour()));
+
+    /* ---- the work under the pointer */
+    const tip = make("div", "top-tip"), chip = make("i"), what = make("p"), shot = make("img"), line1 = make("p", "tip-work"), line2 = make("p", "tip-note");
+    tip.hidden = true;
+    shot.referrerPolicy = "no-referrer"; shot.alt = "";
+    what.append(chip, make("b"), document.createTextNode(""));
+    tip.append(what, shot, line1, line2);
+    shot.addEventListener("error", () => { shot.hidden = true; });
+    let examples = null, asked = null, late = 0, key = "", last = null;
+    const load = () => (asked ||= fetch(new URL("data/stream-examples.json", script)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { examples = d; }).catch((e) => console.error(e)));
+    function example(k, j) {
+      if (!examples) { shot.hidden = true; line1.textContent = line2.textContent = ""; return; }
+      /* most of the 20th century is in copyright: then the closest movement that has a work of this colour */
+      const row = examples.at[k], near = row.map((w, i) => i).filter((i) => row[i] >= 0).sort((a, b) => Math.abs(a - j) - Math.abs(b - j))[0], w = examples.works[row[near]];
+      shot.hidden = true;
+      if (!w || D.values[k][j] <= 0.001) { line1.textContent = ""; line2.textContent = w ? "" : T.none; return; }
+      line1.textContent = [w[0], w[1], w[2] || ""].filter(Boolean).join(" · ");
+      line2.textContent = near === j ? T.today : T.other(names[near]);
+      clearTimeout(late);
+      late = setTimeout(() => { shot.src = picture(w[3])[0]; shot.hidden = false; }, 90); // not one request per colour crossed
+    }
+    shot.addEventListener("load", () => { if (last) place(last); }); // the picture makes the note taller
+    function place(ev) {
+      last = ev;
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      let x = ev.clientX + 16, y = ev.clientY + 16;
+      if (x + w > innerWidth - 8) x = Math.max(8, ev.clientX - w - 16);
+      if (y + h > innerHeight - 8) y = Math.max(8, innerHeight - h - 8);
+      tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
     }
     function leave() {
       svg.classList.remove("lit");
       svg.querySelectorAll(".on").forEach((e) => e.classList.remove("on"));
-      readout.replaceChildren();
+      tip.hidden = true;
+      key = "";
+      clearTimeout(late);
     }
-    host.addEventListener("pointermove", (ev) => {
+    function point(ev) {
+      if (playing) return;
       const k = ev.target.dataset && ev.target.dataset.k;
       if (k === undefined) return leave();
       const y = ev.clientY - svg.getBoundingClientRect().top;
       const j = ys.reduce((best, v, i) => (Math.abs(v - y) < Math.abs(ys[best] - y) ? i : best), 0), v = D.values[k][j];
-      leave();
-      svg.classList.add("lit");
-      paths[k].classList.add("on");
-      labels[j].classList.add("on");
-      for (const [a, b] of [["x1", left], ["x2", left + width], ["y1", ys[j]], ["y2", ys[j]]]) line.setAttribute(a, b);
-      const chip = document.createElement("i");
-      chip.style.background = D.colours[k];
-      /* the 2015 file wrote zero as 0.001 */
-      const share = v <= 0.001 ? T.upTo : `${(v * 100).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
-      readout.append(chip, `${names[j]}: ${share}`);
-    });
-    host.addEventListener("pointerleave", leave);
+      if (key !== `${k}:${j}`) {
+        leave();
+        key = `${k}:${j}`;
+        svg.classList.add("lit");
+        paths[k].classList.add("on");
+        labels[j].classList.add("on");
+        for (const [a, b] of [["x1", left], ["x2", left + width], ["y1", ys[j]], ["y2", ys[j]]]) line.setAttribute(a, b);
+        chip.style.background = D.colours[k];
+        what.children[1].textContent = names[j];
+        /* the 2015 file wrote zero as 0.001 */
+        what.lastChild.data = v <= 0.001 ? T.upTo : `${(v * 100).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+        const mine = key;
+        example(k, j);
+        if (!examples) load().then(() => { if (key === mine && examples) { example(k, j); place(ev); } });
+        tip.hidden = false;
+      }
+      place(ev);
+    }
+    host.addEventListener("pointermove", point);
+    host.addEventListener("pointerdown", point);
+    host.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") leave(); });
+    document.addEventListener("pointerdown", (ev) => { if (!host.contains(ev.target)) leave(); });
+    addEventListener("scroll", leave, { passive: true });
+    host.append(...sheets);
+    document.body.append(tip);
     new ResizeObserver(draw).observe(host);
     document.fonts && document.fonts.ready.then(draw);
     draw();
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: 0.2 }).observe(host);
+    document.addEventListener("visibilitychange", go);
+    if (calm.matches) finish(); else pour();
   }
 
   /* ------------------------------------------------------------ OKLab (Björn Ottosson, 2020) */

@@ -21,11 +21,10 @@
 .top-when span { font-size: .82rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .top-readout, .top-bar { min-height: 2.75rem; margin: var(--space-2) 0 0; display: flex; align-items: center; gap: var(--space-3); font-size: .82rem; color: var(--ink); }
 .top-bar[hidden] { visibility: hidden; display: flex; }
-.top-readout i { width: 1.1rem; height: 1.1rem; box-shadow: inset 0 0 0 1px rgb(20 28 32 / .2); }
-.top-bar button { font: 600 .8rem/1 var(--font); min-height: 2.75rem; min-width: 5.6rem; padding: 0 1rem; border: 1px solid var(--line-strong); border-radius: 99px; background: none; color: var(--ink); cursor: pointer; }
-.top-bar button:hover { border-color: var(--ink); }
+.top-bar button, .top-readout button { font: 600 .8rem/1 var(--font); min-height: 2.75rem; min-width: 5.6rem; padding: 0 1rem; border: 1px solid var(--line-strong); border-radius: 99px; background: none; color: var(--ink); cursor: pointer; }
+.top-bar button:hover, .top-readout button:hover { border-color: var(--ink); }
 .top-bar input { flex: 1; min-width: 0; height: 2.75rem; accent-color: var(--now); cursor: pointer; }
-.top-bar :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.top-bar :focus-visible, .top-readout :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .top-links { margin: .25rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; font-size: .86rem; font-weight: 600; }
 .top-links a { padding: .35rem 0; }
 .top-pair noscript img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -38,10 +37,25 @@
   .top-when { position: static; order: -1; }
   .top-years canvas { position: static; display: block; height: auto; aspect-ratio: 1; max-height: 38rem; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .top-stream .layers { animation: top-pour 1.6s cubic-bezier(.22, 1, .36, 1) both; }
-  @keyframes top-pour { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-}
+/* one colour at a time: two canvases draw it, then the chart takes over */
+.top-stream canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.top-stream.pouring canvas { opacity: 1; }
+.top-stream.pouring .layers { visibility: hidden; }
+.top-stream text { transition: opacity .5s; }
+.top-stream text.wait { opacity: .3; }
+.top-readout { justify-content: space-between; }
+.top-readout span { font-variant-numeric: tabular-nums; }
+.top-readout button { margin-inline-start: auto; }
+
+/* the work of the colour under the pointer */
+.top-tip { position: fixed; z-index: 60; left: 0; top: 0; width: 15.5rem; padding: .7rem; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: 0 8px 28px rgb(20 28 32 / .16); pointer-events: none; font-size: .8rem; line-height: 1.4; }
+.top-tip p { margin: 0; }
+.top-tip p:first-child { display: flex; align-items: center; gap: .45rem; font-size: .86rem; }
+.top-tip i { flex: none; width: 1.1rem; height: 1.1rem; box-shadow: inset 0 0 0 1px rgb(20 28 32 / .2); }
+.top-tip img { display: block; width: 100%; height: 11rem; object-fit: contain; object-position: left; margin: .6rem 0 .5rem; }
+.top-tip img[hidden], .top-tip p:empty { display: none; }
+.top-tip .tip-work { margin-top: .4rem; overflow-wrap: anywhere; }
+.top-tip .tip-note { margin-top: .2rem; color: var(--ink-2); font-size: .74rem; }
 
 /* the Atlas picture, moving (assets/art-galaxy.js) */
 .galaxy-view { position: relative; display: block; aspect-ratio: 2 / 1; }
@@ -59,3 +73,48 @@ figure.fig.galaxy .top-bar b.on { font-weight: 700; color: var(--ink); }
   figure.fig.galaxy .top-bar input { grid-column: 1 / -1; grid-row: 2; }
   figure.fig.galaxy .top-bar b + input + b { text-align: right; }
 }
+
+/* what the measurements show */
+.finds-lead { max-width: 46rem; }
+.finds { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5) clamp(1.25rem, 3vw, 2.5rem); }
+.finds a { display: grid; grid-template-rows: auto 1fr auto; height: 100%; padding-top: .8rem; border-top: 2px solid var(--now); color: inherit; text-decoration: none; box-shadow: none; }
+.finds b { font-size: clamp(1.7rem, 2.7vw, 2.3rem); line-height: 1.1; font-weight: 700; font-stretch: 88%; letter-spacing: -.015em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.finds span { margin-top: .45rem; font-size: .9rem; line-height: 1.45; color: var(--ink-2); }
+.finds small { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.2rem; margin-top: .4rem; font-size: .8rem; font-weight: 600; color: var(--now); }
+.finds small svg { width: .95rem; height: .95rem; transition: transform .2s; }
+.finds a:hover small svg { transform: translateX(3px); }
+.finds a:hover b { color: var(--now); }
+.finds-note { margin-top: var(--space-5); max-width: 46rem; }
+
+/* the Galaxy, and the small 2015 scatterplot beside it */
+.maps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: end; margin-top: var(--space-6); }
+.maps > figure.fig { margin: 0; }
+.then-map img { display: block; width: 100%; height: auto; }
+
+/* the method, step by step */
+.how-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4) var(--space-8); align-items: start; }
+.how-head h2, .how-head p { margin: 0; }
+@media (min-width: 56.01rem) { .how-head p { padding-top: 1.5rem; } }
+.how { list-style: none; counter-reset: how; margin: var(--space-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) clamp(1.5rem, 4vw, 3.5rem); }
+.how li { counter-increment: how; padding-top: .8rem; border-top: 1px solid var(--line-strong); }
+.how h3 { margin: 0 0 .4rem; font-size: 1.08rem; line-height: 1.3; }
+.how h3::before { content: counter(how); margin-right: .6rem; color: var(--now); font-variant-numeric: tabular-nums; }
+.how p { margin: 0; font-size: .92rem; line-height: 1.55; color: var(--ink-2); }
+
+/* 2015, folded */
+.pasts { margin-top: var(--space-6); border-bottom: 1px solid var(--line); }
+.past { border-top: 1px solid var(--line); }
+.past > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; cursor: pointer; list-style: none; font-weight: 600; font-size: .98rem; }
+.past > summary::-webkit-details-marker { display: none; }
+.past > summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; line-height: 1; color: var(--then); }
+.past[open] > summary::after { content: "−"; }
+.past > summary:hover { color: var(--then); }
+.past > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.past-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5) var(--space-8); padding: var(--space-3) 0 var(--space-6); font-size: .94rem; }
+.past-in.wide, .past-in:has(> .block-full) { grid-template-columns: minmax(0, 1fr); }
+.past-in > div { max-width: 40rem; }
+.past-in > figure { margin: 0; min-width: 0; }
+@media (max-width: 62rem) { .finds { grid-template-columns: repeat(2, minmax(0, 1fr)); } .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 56rem) { .maps, .how-head, .past-in { grid-template-columns: minmax(0, 1fr); } .then-map { max-width: 17rem; } }
+@media (max-width: 40rem) { .how { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 26rem) { .finds { grid-template-columns: minmax(0, 1fr); } }

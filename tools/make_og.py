@@ -34,8 +34,8 @@ CARDS = {
                  then="89.2%", thenLabel="2015 · published", now="85.6%", nowLabel="2026 · same data, re-run", img="/assets/img/libras/thumb.webp"),
     "slashdot-zoo-signs": dict(kicker="Research · 2014 → 2026", title="Friend or foe in a social network",
                  then="76.8%", thenLabel="2014 · reported", now="0.72 → 0.918", nowLabel="2026 · foe AUC", img="/assets/img/slashdot/thumb.webp", contain=True),
-    "art-movement-recognition": dict(kicker="Research · 2015 → 2026", title="Which art movement is this painting?",
-                 then="66.4%", thenLabel="2015 · reported", now="37% → 79%", nowLabel="2026 · rebuilt → SigLIP 2", img="/assets/img/art/thumb.webp", contain=True),
+    "art-movement-recognition": dict(kicker="Research · 2015 → 2026", title="Measuring painting through history",
+                 then="38,833", thenLabel="2015 · images", now="92,378", nowLabel="2026 · works", img="/assets/img/art/video/galaxy.webp"),
 }
 
 PT = dict(site="ruthkb.github.io/pt", lang="pt-BR")
@@ -58,8 +58,8 @@ CARDS_PT = {
                  then="89,2%", thenLabel="2015 · publicado", now="85,6%", nowLabel="2026 · mesmos dados, de novo", **PT),
     "slashdot-zoo-signs": dict(CARDS["slashdot-zoo-signs"], kicker="Pesquisa · 2014 → 2026", title="Amigo ou inimigo numa rede social",
                  then="76,8%", thenLabel="2014 · relatado", now="0,72 → 0,918", nowLabel="2026 · AUC de inimigo", **PT),
-    "art-movement-recognition": dict(CARDS["art-movement-recognition"], kicker="Pesquisa · 2015 → 2026", title="De que movimento artístico é esta pintura?",
-                 then="66,4%", thenLabel="2015 · relatado", nowLabel="2026 · reconstruído → SigLIP 2", **PT),
+    "art-movement-recognition": dict(CARDS["art-movement-recognition"], kicker="Pesquisa · 2015 → 2026", title="Medindo a pintura ao longo da história",
+                 then="38.833", thenLabel="2015 · imagens", now="92.378", nowLabel="2026 · obras", **PT),
 }
 
 
