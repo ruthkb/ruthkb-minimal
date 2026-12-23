@@ -22,6 +22,19 @@
   const int = (n) => n.toLocaleString(locale);
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
+  /* What was happening: [year, text, where on the 2015 axis (its movements have an order, not dates)] */
+  const MARKS = (pt ? [
+    [1435, "Alberti descreve a perspectiva linear em um tratado", 2.5], [1789, "Revolução Francesa", 8],
+    [1826, "O azul ultramarino passa a ser feito em laboratório"], [1839, "A fotografia é anunciada em Paris", 9.5], [1841, "A tinta a óleo ganha o tubo de metal"],
+    [1874, "Primeira exposição dos impressionistas", 11], [1914, "Começa a Primeira Guerra", 20.5], [1917, "Revolução Russa"],
+    [1937, "O nazismo expõe a arte moderna como “degenerada”", 22.6], [1945, "Fim da Segunda Guerra", 23.5], [1969, "Pintores copiam fotografias: o fotorrealismo ganha nome", 28], [1989, "Cai o Muro de Berlim"],
+  ] : [
+    [1435, "Alberti describes linear perspective in a treatise", 2.5], [1789, "French Revolution", 8],
+    [1826, "Ultramarine blue starts to be made in a laboratory"], [1839, "Photography is announced in Paris", 9.5], [1841, "Oil paint gets the metal tube"],
+    [1874, "First exhibition of the Impressionists", 11], [1914, "The First World War begins", 20.5], [1917, "Russian Revolution"],
+    [1937, "The Nazis exhibit modern art as “degenerate”", 22.6], [1945, "The Second World War ends", 23.5], [1969, "Painters copy photographs: Photorealism gets its name", 28], [1989, "The Berlin Wall falls"],
+  ]).map(([year, text, at]) => ({ year, text, at }));
+
   /* ------------------------------------------------------------ 2015 */
   const RAIN = 11000, FALL = [1500, 4400]; // ms over which the colours set off; the fastest and the slowest descent
   const TAIL = 2.4, BACK = 9, SWING = 0.045; // movements a head takes to swell, and its sway to die down; the sway, in widths
@@ -50,6 +63,10 @@
     const paths = D.colours.map((c, k) => el("path", { fill: c, "data-k": k }, g));
     const line = el("line", { class: "marker" }, svg);
     const labels = names.map((n) => { const e = el("text", { "text-anchor": "end", dy: ".35em" }, svg); e.textContent = n; return e; });
+    const marks = MARKS.filter((m) => m.at !== undefined).map((m) => {
+      const e = el("g", { class: "mark" }, svg);
+      return { ...m, e, dash: el("line", {}, e), tag: Object.assign(el("text", { "text-anchor": "end", dy: ".35em" }, e), { textContent: m.year }) };
+    });
     let ys = [], left = 0, width = 0, fine = null;
 
     /* d3 v2 "cardinal", tension 0.7, as in 2015 */
@@ -62,7 +79,7 @@
       if (W < 60 || H < 60) return;
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       left = Math.max(...labels.map((e) => e.getComputedTextLength())) + 14;
-      width = W - left;
+      width = W - left - 40; // the years stand on the right
       const step = (H - 20) / (M - 1), mid = left + width / 2, k = width / most;
       ys = names.map((_, j) => 10 + j * step);
       layers.forEach(([lo, hi], i) => {
@@ -70,6 +87,11 @@
         paths[i].setAttribute("d", `M${a[0].map((v) => v.toFixed(1)).join(" ")}${curve(a)}L${b[0].map((v) => v.toFixed(1)).join(" ")}${curve(b)}Z`);
       });
       labels.forEach((e, j) => { e.setAttribute("x", left - 14); e.setAttribute("y", ys[j]); });
+      for (const { at, dash, tag } of marks) {
+        const y = 10 + at * step;
+        for (const [a, b] of [["x1", left], ["x2", W - 34], ["y1", y], ["y2", y]]) dash.setAttribute(a, b);
+        tag.setAttribute("x", W); tag.setAttribute("y", y);
+      }
       /* the same curves as points: one row per edge between two colours */
       const edges = [layers[0][0], ...layers.map((l) => l[1])], at = (v, i) => v[Math.min(M - 1, Math.max(0, i))], n = (M - 1) * FINE + 1;
       const along = (v, s) => {
@@ -133,6 +155,7 @@
           else thread(pen, b, front, b.still, Math.min(n, Math.ceil(front * FINE) + 1));
         }
         labels.forEach((e, j) => e.classList.toggle("wait", j > lead));
+        for (const m of marks) m.e.classList.toggle("wait", m.at > lead);
         said.textContent = T.count(count, bands.length);
         if (landed === bands.length) return finish();
       }
@@ -142,7 +165,7 @@
     function finish() {
       playing = false;
       host.classList.remove("pouring");
-      labels.forEach((e) => e.classList.remove("on", "wait"));
+      [...labels, ...marks.map((m) => m.e)].forEach((e) => e.classList.remove("on", "wait"));
       button.textContent = T.again;
       readout.replaceChildren(button);
     }
@@ -195,7 +218,17 @@
       clearTimeout(late);
     }
     function point(ev) {
+      const mark = marks.find((m) => m.e.contains(ev.target));
+      if (mark) {
+        leave();
+        mark.e.classList.add("on");
+        chip.style.display = "none"; what.children[1].textContent = mark.year; what.lastChild.data = ""; shot.hidden = true;
+        line1.textContent = mark.text; line2.textContent = "";
+        tip.hidden = false;
+        return place(ev);
+      }
       if (playing) return;
+      chip.style.display = "";
       const k = ev.target.dataset && ev.target.dataset.k;
       if (k === undefined) return leave();
       const y = ev.clientY - svg.getBoundingClientRect().top;
@@ -250,10 +283,13 @@
   /* ------------------------------------------------------------ the years */
   const AREA = 0.36, SPREAD = 1.6, FAR = 2.75, PITCH = 0.2, ZOOM = 1.25; // as in the Atlas (rooms/cloud/layer.js)
   const PACE = 1100, QUICK = 340, SLOW_FROM = 1900; // ms per period; little changes before 1900, so those pass quickly
+  const READ = 1100; // ms more on a period for each event to read, up to two
   const HOLD = 4200, TURN = 0.00011; // ms on the last period, radians per ms
 
   async function years(host, bar) {
     const canvas = host.querySelector("canvas"), when = host.querySelector("b"), who = host.querySelector("span");
+    const events = make("ul", "top-events");
+    canvas.after(events);
     const play = bar.querySelector("button"), slider = bar.querySelector("input");
     const base = root.dataset.atlas + "data/";
     const get = async (f, as) => { const r = await fetch(base + f); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r[as](); };
@@ -321,13 +357,15 @@
       period = k;
       when.textContent = `${p.from}–${p.to}`;
       who.textContent = T.sample(int(p.works), int(p.artists));
+      const here = MARKS.filter((m) => m.year >= p.from && m.year <= p.to);
+      events.replaceChildren(...here.map((m) => { const e = make("li"); e.append(make("b", "", String(m.year)), ` ${m.text}`); return e; }));
       slider.value = k;
-      slider.setAttribute("aria-valuetext", `${when.textContent}, ${who.textContent}`);
+      slider.setAttribute("aria-valuetext", `${when.textContent}, ${who.textContent}${here.map((m) => `. ${m.year}: ${m.text}`).join("")}`);
     }
     function show(k, ms) { say(k); aim(row(k), calm.matches ? 0 : ms); }
     function next() {
       if (stage === "empty") { stage = "years"; show(0, PACE); wait = 0; return; }
-      if (period < last) { show(period + 1, info.periods[period + 1].from < SLOW_FROM ? QUICK : PACE); wait = calm.matches ? PACE : period === last ? HOLD : 0; return; }
+      if (period < last) { show(period + 1, info.periods[period + 1].from < SLOW_FROM ? QUICK : PACE); wait = calm.matches ? PACE : period === last ? HOLD : events.childElementCount ? READ * Math.min(2, events.childElementCount) : 0; return; }
       stage = "empty"; // empties, then fills again from the first period
       aim(none, calm.matches ? 0 : 700); wait = 0;
     }

@@ -47,6 +47,26 @@
 .top-readout span { font-variant-numeric: tabular-nums; }
 .top-readout button { margin-inline-start: auto; }
 
+/* what was happening */
+.top-stream .mark { cursor: help; transition: opacity .5s; }
+.top-stream .mark.wait { opacity: 0; }
+.top-stream .mark line { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 1 4; opacity: .55; }
+.top-stream .mark text { font-weight: 700; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.top-stream .mark:hover line, .top-stream .mark.on line { stroke-dasharray: none; opacity: .9; }
+.top-events { position: absolute; left: 0; bottom: .25rem; margin: 0; padding: 0; list-style: none; max-width: 15rem; font-size: .84rem; line-height: 1.4; pointer-events: none; }
+.top-events li { margin-top: .25rem; }
+.top-events b { font-variant-numeric: tabular-nums; color: var(--now); }
+@media (max-width: 56rem) { .top-events { position: static; order: 1; min-height: 5.4rem; max-width: none; } }
+
+/* the history around the paintings, fact by fact */
+.era { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 3.5rem); }
+.era li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 0 1rem; padding: 1rem 0 1.1rem; border-top: 1px solid var(--line-strong); font-size: .94rem; line-height: 1.5; }
+.era li > b { font-size: 1.12rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.era p { margin: 0; }
+.era p + p { margin-top: .35rem; font-size: .88rem; color: var(--now); }
+.era-end { max-width: 44rem; margin: var(--space-5) 0 0; }
+@media (max-width: 56rem) { .era { grid-template-columns: minmax(0, 1fr); } }
+
 /* the work of the colour under the pointer */
 .top-tip { position: fixed; z-index: 60; left: 0; top: 0; width: 15.5rem; padding: .7rem; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: 0 8px 28px rgb(20 28 32 / .16); pointer-events: none; font-size: .8rem; line-height: 1.4; }
 .top-tip p { margin: 0; }
