@@ -402,4 +402,12 @@
 
   streamgraph(root.querySelector(".top-stream"), root.querySelector(".top-readout"));
   years(root.querySelector(".top-years"), root.querySelector(".top-bar"));
+
+  /* ------------------------------------------------------------ how much of the world painting shows */
+  for (const box of document.querySelectorAll("[data-decades]")) {
+    const say = box.querySelector(".decades-say"), bars = [...box.querySelectorAll(".decades-bars li")];
+    const show = (li) => { bars.forEach((b) => b.classList.toggle("on", b === li)); say.textContent = li.querySelector("span").textContent; };
+    for (const li of bars) for (const e of ["pointerenter", "pointerdown", "focus"]) li.addEventListener(e, () => show(li));
+    show(bars[10]);
+  }
 })();
