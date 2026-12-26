@@ -2,11 +2,11 @@
 const PT = document.documentElement.lang.startsWith("pt");
 const T = PT ? {
   bad: "Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG.", loading: (p) => `Baixando o modelo: ${p}%`, opening: "Preparando o modelo…", looking: "Olhando a pintura…",
-  fail: "O modelo não abriu. Confira a conexão e tente de novo.", again: "Analisar de novo", done: "Pronto.",
+  fail: "O modelo não abriu. Confira a conexão e tente de novo.", again: "Analisar de novo", done: "Pronto.", named: "O círculo é a cor média da obra: a imagem não está em domínio público.",
   bc: "a.C.", kinds: ["Retrata a realidade", "Retrata em parte", "Nada reconhecível"], handle: ["Canto de cima, à esquerda", "Canto de cima, à direita", "Canto de baixo, à direita", "Canto de baixo, à esquerda"],
 } : {
   bad: "This picture could not be opened. Try a JPG or PNG photo.", loading: (p) => `Downloading the model: ${p}%`, opening: "Preparing the model…", looking: "Looking at the painting…",
-  fail: "The model did not open. Check the connection and try again.", again: "Analyse again", done: "Done.",
+  fail: "The model did not open. Check the connection and try again.", again: "Analyse again", done: "Done.", named: "The circle is the mean colour of the work: its picture is not in the public domain.",
   bc: "BC", kinds: ["Depicts reality", "Depicts it in part", "Nothing recognisable"], handle: ["Top left corner", "Top right corner", "Bottom right corner", "Bottom left corner"],
 };
 const HERE = new URL("./", import.meta.url), $ = (s) => document.querySelector(s);
@@ -23,22 +23,24 @@ function learn() {
     const all = Float32Array.from(new Uint16Array(model), half), M = info.movements.length;
     let at = 0;
     const take = (n) => all.subarray(at, at += n);
-    return { ...info, w: take(M * DIM), b: take(M), w2: take(2 * DIM), b2: take(2), mean: take(DIM), axes: take(AXES * DIM), near: new Int8Array(near) };
+    return { ...info, h: take(DIM * DIM), hb: take(DIM), w: take(M * DIM), b: take(M), w2: take(2 * DIM), b2: take(2), mean: take(DIM), axes: take(AXES * DIM), near: new Int8Array(near) };
   })().catch((e) => { learned = undefined; throw e; });
 }
 const dot = (a, b, from = 0) => { let s = 0; for (let i = 0; i < b.length; i++) s += a[from + i] * b[i]; return s; };
 
+const bend = (x) => 0.5 * x * (1 + Math.tanh(Math.sqrt(2 / Math.PI) * (x + 0.044715 * x ** 3)));  // GELU, as in learn.py
 function read(k, v) {
-  const s = Array.from(k.b, (b, m) => dot(k.w, v, m * DIM) + b), top = Math.max(...s), e = s.map((x) => Math.exp(x - top)), sum = e.reduce((a, b) => a + b);
+  const mid = Float32Array.from(k.hb, (b, i) => bend(dot(k.h, v, i * DIM) + b));
+  const s = Array.from(k.b, (b, m) => dot(k.w, mid, m * DIM) + b), top = Math.max(...s), e = s.map((x) => Math.exp(x - top)), sum = e.reduce((a, b) => a + b);
   const movements = e.map((x, m) => ({ m, p: x / sum })).sort((a, b) => b.p - a.p).slice(0, 3);
   const [none, partly] = [0, 1].map((i) => dot(k.w2, v, i * DIM) + k.b2[i] > 0);
   const c = v.map((x, i) => x - k.mean[i]), q = Float32Array.from({ length: AXES }, (_, i) => dot(k.axes, c, i * DIM));
-  const score = k.works.map((w, i) => ({ w, i, s: dot(k.near, q, i * AXES) })).sort((a, b) => b.s - a.s), near = [], who = {};
-  for (const x of score) {  // at most two of the same painter
-    if (x.w[1] && (who[x.w[1]] = (who[x.w[1]] ?? 0) + 1) > 2) continue;
-    if (near.push(x) === 6) break;
+  const score = k.works.map((w, i) => ({ w, i, s: dot(k.near, q, i * AXES) })).sort((a, b) => b.s - a.s);
+  for (const x of movements) {  // the nearest works of each movement, one per painter; those with a picture first
+    const who = new Set();
+    x.near = score.filter(({ w }) => w[3] === x.m && !(w[1] && who.has(w[1])) && who.add(w[1])).slice(0, 3).sort((a, b) => !a.w[4] - !b.w[4]);
   }
-  return { movements, kind: none ? 2 : partly ? 1 : 0, near };
+  return { movements, kind: none ? 2 : partly ? 1 : 0 };
 }
 
 /* ------------------------------------------------------------ the picture and its frame */
@@ -127,17 +129,20 @@ go.addEventListener("click", async () => {
   } catch (e) { console.warn(e); say.textContent = T.fail; }
   go.disabled = false;
 });
+function work({ w: [title, artist, year, , link, colour], i }) {
+  const li = make("li"), a = make(link ? "a" : "span", "work"), im = make(link ? "img" : "i");
+  if (link) { im.src = new URL(`im/${i}.webp`, HERE); im.alt = ""; im.loading = "lazy"; a.href = link; } else im.style.background = colour;
+  a.append(im, make("b", "", title), make("span", "", [artist, year < 0 ? `${-year} ${T.bc}` : year].filter(Boolean).join(" ·\u00a0"))); li.append(a); return li;
+}
 function tell(k, r) {
-  const list = $("#top3"), kind = $("#kind"), near = $("#near");
-  list.replaceChildren(...r.movements.map(({ m, p }) => {
-    const li = make("li", "", k.movements[m][PT ? "pt" : "en"]), i = make("i"); i.style.setProperty("--p", p / r.movements[0].p); li.append(i); return li;
+  const list = $("#top3"), kind = $("#kind");
+  list.replaceChildren(...r.movements.map(({ m, p, near }) => {
+    const li = make("li"), i = make("i"), ul = make("ul", "near"); i.style.setProperty("--p", p / r.movements[0].p);
+    ul.append(...near.map(work)); li.append(make("h3", "", k.movements[m][PT ? "pt" : "en"]), i, ul);
+    if (near.some(({ w }) => !w[4])) li.append(make("p", "hint", T.named));
+    return li;
   }));
   kind.textContent = T.kinds[r.kind]; kind.dataset.kind = r.kind;
-  near.replaceChildren(...r.near.map(({ w: [title, artist, year, m, link], i }) => {
-    const li = make("li"), a = make("a"), im = make("img");
-    im.src = new URL(`im/${i}.webp`, HERE); im.alt = ""; im.loading = "lazy"; a.href = link;
-    a.append(im, make("b", "", title), make("span", "", [artist, year < 0 ? `${-year} ${T.bc}` : year, k.movements[m][PT ? "pt" : "en"]].filter(Boolean).join(" · "))); li.append(a); return li;
-  }));
   result.hidden = false;
   if (innerWidth < 900) result.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }

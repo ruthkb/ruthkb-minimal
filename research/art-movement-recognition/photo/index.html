@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="../../../assets/min.css?v=818ee049">
 <script defer src="../../../assets/site.js?v=7828b8dd"></script>
 <script defer src="../../../assets/menu.js?v=8bd97348"></script>
-<link rel="stylesheet" href="photo.css?v=e36e561a">
+<link rel="stylesheet" href="photo.css?v=3989127c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -57,7 +57,7 @@
   <div class="wrap">
     <a class="crumb" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Measuring painting</a>
     <h1 id="title">Which movement does this painting look like?</h1>
-    <p class="sub" data-whole>Take a photo of a painting, or choose one you have. A model that learned from 14,430 works shows the three movements it looks most like. <strong>The photo never leaves your device.</strong></p>
+    <p class="sub" data-whole>Take a photo of a painting, or choose one you have. A model that learned from 110,000 works shows the three movements it looks most like. <strong>The photo never leaves your device.</strong></p>
     <div class="try">
       <div id="stage" data-state="empty">
         <div class="pick">
@@ -79,12 +79,10 @@
         <h2>It looks most like</h2>
         <ol id="top3"></ol>
         <p class="kind">Figurative or abstract: <b id="kind"></b></p>
-        <h2>Nearest works, in the public domain</h2>
-        <ul id="near"></ul>
       </div>
       <div class="aside">
         <h2>What the result shows</h2>
-        <p class="hint">The three movements it looks most like, whether it depicts reality, and six nearby works.</p>
+        <p class="hint">The three movements it looks most like, whether it depicts reality and the nearest works of each movement.</p>
       </div>
     </div>
   </div>
@@ -94,9 +92,9 @@
   <div class="wrap">
     <h2 id="expect-title">What to expect</h2>
     <ul>
-      <li><b>Three guesses, not one</b> In tests with artists the model had not seen, the right movement was among the three in 83% of clean images, and the first one in 55%.</li>
-      <li><b>The crop matters</b> In simulated phone photos, it was among the three in 74% of the cropped ones and in 62% of those with frame and wall. It has not been measured on real photos.</li>
-      <li><b>It always answers</b> Even for a photo of a cat. And the nearest works are only from the public domain, so there is almost nothing after the 1930s among them.</li>
+      <li><b>Three guesses, not one</b> In tests with artists the model knows, the right movement was among the three in 91% of the works, and the first one in 72%. With artists it had never seen, 84% and 57%.</li>
+      <li><b>The crop matters</b> In simulated phone photos of artists it knows, it was among the three in 87% of the cropped ones and in 74% of those with frame and wall. It has not been measured on real photos.</li>
+      <li><b>It always answers</b> Even for a photo of a cat. And in movements with next to nothing in the public domain, such as Pop Art, the nearest works show only their name and their mean colour.</li>
     </ul>
     <p class="note">Model: SigLIP 2 base (Google, Apache 2.0), in the 4-bit version by onnx-community, run by ONNX Runtime Web. In 150 works it did as well as the full model.</p>
   </div>
@@ -114,6 +112,6 @@
   </div>
   <div class="site-footer"><div class="wrap"><span>© 2026 Ruth Keglevich</span><span>SAP and other SAP products are trademarks of SAP SE. This site is independent and not affiliated with SAP.</span></div></div>
 </footer>
-<script type="module" src="photo.js?v=3ba876cf"></script>
+<script type="module" src="photo.js?v=5a02e06c"></script>
 </body>
 </html>
