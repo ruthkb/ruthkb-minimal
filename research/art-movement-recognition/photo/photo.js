@@ -3,11 +3,11 @@ const PT = document.documentElement.lang.startsWith("pt");
 const T = PT ? {
   bad: "Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG.", loading: (p) => `Baixando o modelo: ${p}%`, opening: "Preparando o modelo…", looking: "Olhando a pintura…",
   fail: "O modelo não abriu. Confira a conexão e tente de novo.", again: "Analisar de novo", done: "Pronto.", named: "O círculo é a cor média da obra: a imagem não está em domínio público.",
-  bc: "a.C.", kinds: ["Retrata a realidade", "Retrata em parte", "Nada reconhecível"], handle: ["Canto de cima, à esquerda", "Canto de cima, à direita", "Canto de baixo, à direita", "Canto de baixo, à esquerda"],
+  bc: "a.C.", century: (n) => `século ${roman(n)}`, decade: (y) => `década de ${y}`, about: (y) => `cerca de ${y}`, kinds: ["Retrata a realidade", "Retrata em parte", "Nada reconhecível"], handle: ["Canto de cima, à esquerda", "Canto de cima, à direita", "Canto de baixo, à direita", "Canto de baixo, à esquerda"],
 } : {
   bad: "This picture could not be opened. Try a JPG or PNG photo.", loading: (p) => `Downloading the model: ${p}%`, opening: "Preparing the model…", looking: "Looking at the painting…",
   fail: "The model did not open. Check the connection and try again.", again: "Analyse again", done: "Done.", named: "The circle is the mean colour of the work: its picture is not in the public domain.",
-  bc: "BC", kinds: ["Depicts reality", "Depicts it in part", "Nothing recognisable"], handle: ["Top left corner", "Top right corner", "Bottom right corner", "Bottom left corner"],
+  bc: "BC", century: (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"} century`, decade: (y) => `${y}s`, about: (y) => `about ${y}`, kinds: ["Depicts reality", "Depicts it in part", "Nothing recognisable"], handle: ["Top left corner", "Top right corner", "Bottom right corner", "Bottom left corner"],
 };
 const HERE = new URL("./", import.meta.url), $ = (s) => document.querySelector(s);
 const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -129,10 +129,19 @@ go.addEventListener("click", async () => {
   } catch (e) { console.warn(e); say.textContent = T.fail; }
   go.disabled = false;
 });
+const roman = (n) => "X".repeat(n / 10) + ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n % 10];
+
+function when(v) {  // a year, or [year, how well it is known]
+  if (v == null) return "";
+  const [y, how] = [v].flat(), n = Math.abs(y);
+  const text = how === "c" && n < 3000 ? T.century(Math.ceil(n / 100)) : how === "d" && y > 0 ? T.decade(Math.floor(n / 10) * 10) : how ? T.about(n) : `${n}`;
+  return y < 0 ? `${text} ${T.bc}` : text;
+}
+
 function work({ w: [title, artist, year, , link, colour], i }) {
   const li = make("li"), a = make(link ? "a" : "span", "work"), im = make(link ? "img" : "i");
   if (link) { im.src = new URL(`im/${i}.webp`, HERE); im.alt = ""; im.loading = "lazy"; a.href = link; } else im.style.background = colour;
-  a.append(im, make("b", "", title), make("span", "", [artist, year < 0 ? `${-year} ${T.bc}` : year].filter(Boolean).join(" ·\u00a0"))); li.append(a); return li;
+  a.append(im, make("b", "", title), make("span", "", [artist, when(year)].filter(Boolean).join(" ·\u00a0"))); li.append(a); return li;
 }
 function tell(k, r) {
   const list = $("#top3"), kind = $("#kind");
