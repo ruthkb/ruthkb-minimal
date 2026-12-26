@@ -23,6 +23,7 @@ PAGES = [
     "research/libras-action-recognition/live/index.html",
     "research/slashdot-zoo-signs/index.html",
     "research/art-movement-recognition/index.html",
+    "research/art-movement-recognition/photo/index.html",
     "research/art-movement-recognition/colour/index.html",
     "research/art-movement-recognition/colour/compare.html",
     "research/art-movement-recognition/colour/streamgraph-2015/index.html",

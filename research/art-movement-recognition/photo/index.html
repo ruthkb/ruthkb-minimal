@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Which movement does this painting look like? · Ruth Keglevich</title>
+<meta name="description" content="Take a photo of a painting and see which of 29 art movements it resembles, and the nearest works in the public domain. It runs in your browser: the photo never leaves your device.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ruthkb.github.io/research/art-movement-recognition/photo/">
+<!-- i18n -->
+<link rel="alternate" hreflang="en" href="https://ruthkb.github.io/research/art-movement-recognition/photo/">
+<link rel="alternate" hreflang="pt-BR" href="https://ruthkb.github.io/pt/research/art-movement-recognition/photo/">
+<link rel="alternate" hreflang="x-default" href="https://ruthkb.github.io/research/art-movement-recognition/photo/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<!-- /i18n -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ruth Keglevich">
+<meta property="og:url" content="https://ruthkb.github.io/research/art-movement-recognition/photo/">
+<meta property="og:title" content="Which movement does this painting look like?">
+<meta property="og:description" content="Take a photo of a painting and see which of 29 art movements it resembles, and the nearest works in the public domain. It runs in your browser: the photo never leaves your device.">
+<meta property="og:image" content="https://ruthkb.github.io/assets/og/art-movement-recognition.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Which movement does this painting look like?">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="../../../assets/favicon.svg?v=62e4f6cf" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css?v=5d532c9c">
+<link rel="stylesheet" href="../../../assets/min.css?v=818ee049">
+<script defer src="../../../assets/site.js?v=7828b8dd"></script>
+<script defer src="../../../assets/menu.js?v=8bd97348"></script>
+<link rel="stylesheet" href="photo.css?v=e36e561a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../">Ruth Keglevich <span>· SAP BTP &amp; Business AI</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../research/" aria-current="true">Research</a></li>
+        <li><a href="../../../work/">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="../../../pt/research/art-movement-recognition/photo/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="p-hero plate" aria-labelledby="title">
+  <div class="wrap">
+    <a class="crumb" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Measuring painting</a>
+    <h1 id="title">Which movement does this painting look like?</h1>
+    <p class="sub" data-whole>Take a photo of a painting, or choose one you have. A model that learned from 14,430 works shows the three movements it looks most like. <strong>The photo never leaves your device.</strong></p>
+    <div class="try">
+      <div id="stage" data-state="empty">
+        <div class="pick">
+          <label class="btn solid file">Choose a photo<input type="file" accept="image/*"></label>
+          <p class="drop">or drag it here</p>
+          <p>Or try one of these:</p>
+          <div class="samples"><button type="button" data-sample aria-label="The Musicians, Caravaggio" title="The Musicians, Caravaggio"><img src="sample/musicians.webp" width="400" height="400" alt=""></button><button type="button" data-sample aria-label="Olive Orchard, Vincent van Gogh" title="Olive Orchard, Vincent van Gogh"><img src="sample/olive.webp" width="400" height="400" alt=""></button><button type="button" data-sample aria-label="Dynamic Suprematism No. 38, Kazimir Malevich" title="Dynamic Suprematism No. 38, Kazimir Malevich"><img src="sample/suprematism.webp" width="400" height="400" alt=""></button></div>
+        </div>
+        <div class="cutter"><canvas id="view" role="img" aria-label="The chosen photo"></canvas><div id="frame" role="group" aria-label="The part of the photo to analyse"></div></div>
+        <div class="act">
+          <p class="hint">Drag the corners to the edges of the painting, leaving the frame and the wall out.</p>
+          <div class="row"><button id="go" class="btn solid" type="button" data-first="Analyse">Analyse</button><label class="btn ghost file">Another photo<input type="file" accept="image/*"></label></div>
+          <p id="size" class="hint" data-whole>The first time, it downloads 75 MB: the model from Hugging Face and the program that runs it from jsDelivr. It then stays in this browser.</p>
+        </div>
+        <progress id="bar" max="1" value="0" hidden></progress>
+        <p id="say" class="hint" role="status"></p>
+      </div>
+      <div id="result" hidden>
+        <h2>It looks most like</h2>
+        <ol id="top3"></ol>
+        <p class="kind">Figurative or abstract: <b id="kind"></b></p>
+        <h2>Nearest works, in the public domain</h2>
+        <ul id="near"></ul>
+      </div>
+      <div class="aside">
+        <h2>What the result shows</h2>
+        <p class="hint">The three movements it looks most like, whether it depicts reality, and six nearby works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block expect" aria-labelledby="expect-title">
+  <div class="wrap">
+    <h2 id="expect-title">What to expect</h2>
+    <ul>
+      <li><b>Three guesses, not one</b> In tests with artists the model had not seen, the right movement was among the three in 83% of clean images, and the first one in 55%.</li>
+      <li><b>The crop matters</b> In simulated phone photos, it was among the three in 74% of the cropped ones and in 62% of those with frame and wall. It has not been measured on real photos.</li>
+      <li><b>It always answers</b> Even for a photo of a cat. And the nearest works are only from the public domain, so there is almost nothing after the 1930s among them.</li>
+    </ul>
+    <p class="note">Model: SigLIP 2 base (Google, Apache 2.0), in the 4-bit version by onnx-community, run by ONNX Runtime Web. In 150 works it did as well as the full model.</p>
+  </div>
+</section>
+</main>
+
+<footer class="plate" id="contact">
+  <div class="wrap contact">
+    <h2>Let's build something you can measure.</h2>
+    <p>Open to remote and international roles and projects: SAP BTP architecture, AI agents for SAP and other ERPs, and evals for LLM features.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ruth-keglevich-14004622">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/ruthkb">GitHub</a>
+    </div>
+  </div>
+  <div class="site-footer"><div class="wrap"><span>© 2026 Ruth Keglevich</span><span>SAP and other SAP products are trademarks of SAP SE. This site is independent and not affiliated with SAP.</span></div></div>
+</footer>
+<script type="module" src="photo.js?v=3ba876cf"></script>
+</body>
+</html>

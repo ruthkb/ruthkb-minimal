@@ -67,7 +67,7 @@
   ];
   const toggles = [];
   CLAMP.forEach(([sel, lines]) => document.querySelectorAll(sel).forEach((p) => {
-    if (p.closest("a, .lightbox, .kinds") || p.classList.contains("clamp")) return;
+    if (p.closest("a, .lightbox, .kinds, [data-whole]") || p.classList.contains("clamp")) return;
     if (p.textContent.trim().length < 90) return;
     p.classList.add("clamp"); p.style.setProperty("--lines", lines);
     const b = document.createElement("button");
